@@ -1,0 +1,83 @@
+{
+  "$format": 1,
+  "menu": {
+    "$label": "Menus and product shelves",
+    "$notes": {
+      "pickup_only": "Badge on a product that can only be picked up (the product carries the tag set on the section)",
+      "subscribe_save": "Hint on a product sold by subscription; {percent} is the best plan's saving",
+      "subscribe": "Hint on a product sold by subscription when no plan costs less than buying once"
+    },
+    "pickup_only": "Pickup only",
+    "subscribe_save": "Subscribe & save {percent}%",
+    "subscribe": "Available by subscription"
+  },
+  "subscribe": {
+    "$label": "Subscribe and save",
+    "$notes": {
+      "save_up_to": "Badge on the subscription product's card; {percent} is the best plan's saving"
+    },
+    "save_up_to": "Save up to {percent}%"
+  },
+  "visit": {
+    "$label": "Shops, pickup and delivery",
+    "$notes": {
+      "pickup_here": "Badge on a shop where orders can be picked up",
+      "directions": "Link to a map of a shop's address",
+      "new_tab": "Read after the directions link (screen readers)",
+      "questions": "Heading of the contact card when no shop is entered",
+      "ships_within": "Shipping fact when the store ships to one country; {country} is filled in",
+      "ships_to": "Shipping fact when the store ships to several countries; {count} is filled in",
+      "bar_label": "Name of the pickup and delivery bar (screen readers)"
+    },
+    "pickup_here": "Pickup here",
+    "directions": "Get directions",
+    "new_tab": "opens in a new tab",
+    "questions": "Questions? We're here to help",
+    "ships_within": "Ships within {country}",
+    "ships_to": {
+      "one": "Ships to {count} country",
+      "other": "Ships to {count} countries"
+    },
+    "bar_label": "Ways to get your order"
+  },
+  "tasting": {
+    "$label": "Tasting notes and facts",
+    "$notes": {
+      "step": "Read after a scale's value (screen readers); {step} and {steps} are filled in"
+    },
+    "step": "{step} of {steps}"
+  },
+  "product_page": {
+    "$label": "Product page: food details",
+    "$notes": {
+      "ingredients": "Fold with the product's ingredients",
+      "allergens": "Fold with the product's allergens",
+      "see_shops": "Link after the pickup-only line",
+      "goes_well": "Heading of the product's up-sells in the buy box",
+      "photos": "Name of the list of a product's photos (screen readers)"
+    },
+    "ingredients": "Ingredients",
+    "allergens": "Allergens",
+    "see_shops": "See our shops",
+    "goes_well": "Goes well with",
+    "photos": "Product photos"
+  },
+  "gift": {
+    "$label": "Gift cards",
+    "$notes": {
+      "card": "Label on the drawn gift card",
+      "amounts": "Name of the list of gift card amounts (screen readers)"
+    },
+    "card": "Gift card",
+    "amounts": "Amounts"
+  },
+  "kitchen": {
+    "$label": "Recipes and journal",
+    "$notes": {
+      "read_more": "Link under the featured post",
+      "shop": "Heading of the products beside the featured post"
+    },
+    "read_more": "Read more",
+    "shop": "Shop the ingredients"
+  }
+}

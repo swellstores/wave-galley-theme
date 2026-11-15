@@ -1,0 +1,198 @@
+[
+  {
+    "groups": ["header"],
+    "sections": {
+      "announcement": {
+        "text": "Order by 2pm for tomorrow's pickup"
+      },
+      "service-bar": {
+        "items": [
+          { "icon": "pin", "text": "Order ahead, pick up at Quarry Lane", "href": "/pages/visit" },
+          { "icon": "sparkle", "text": "Coffee subscriptions: save 10%", "href": "/pages/subscriptions" }
+        ],
+        "shipping": "show"
+      }
+    }
+  },
+  {
+    "groups": ["footer"],
+    "sections": {
+      "footer": {
+        "tagline": "Slow bread and small-batch coffee from Quarry Lane.",
+        "note": "41 Quarry Lane, Port Alden, ME"
+      }
+    }
+  },
+  {
+    "templates": ["home"],
+    "sections": {
+      "hero": {
+        "image": { "$image": "hero" },
+        "eyebrow": "Wrenfold Bakehouse & Roastery",
+        "heading": "Bread from 4am, coffee roasted Tuesday",
+        "text": "Order by 2pm and pick it up warm tomorrow, or have coffee delivered on a schedule that suits you.",
+        "primary_href": "/categories/pastries",
+        "secondary_label": "Visit us",
+        "secondary_href": "/pages/visit",
+        "points": [
+          { "icon": "clock", "text": "Order by 2pm for tomorrow" },
+          { "icon": "truck", "text": "Coffee ships Mon and Thu" }
+        ],
+        "stamp": "Baked daily since 2014"
+      },
+      "menu": {
+        "group1_heading": "Coffee",
+        "group1_products": { "from": "collection", "collection": "coffee", "limit": 4 },
+        "group2_heading": "Pastries",
+        "group2_products": { "from": "collection", "collection": "pastries", "limit": 4 },
+        "group3_heading": "Bread",
+        "group3_products": { "from": "collection", "collection": "bread", "limit": 4 },
+        "group4_heading": "Pantry",
+        "group4_products": { "from": "collection", "collection": "pantry", "limit": 4 }
+      },
+      "subscribe": {
+        "product": "huila-washed",
+        "perks": [{ "text": "Roasted the week it ships" }],
+        "link_label": "All subscriptions",
+        "link_href": "/pages/subscriptions"
+      },
+      "story": {
+        "image": { "$image": "origin" },
+        "heading": "Coffee from people we know",
+        "text": "We visit the growers we buy from and pay well above the market for ripe, carefully dried coffee.",
+        "quote": "We wait for every cherry to turn deep red before we pick.",
+        "quote_by": "Marisol, La Ceiba growers group",
+        "facts": [
+          { "label": "Region", "value": "Huila, Colombia" },
+          { "label": "Altitude", "value": "1,750 m" },
+          { "label": "Partners since", "value": "2019" }
+        ],
+        "link_label": "Shop single origins",
+        "link_href": "/categories/single-origin"
+      },
+      "gift-cards": {
+        "product": "gift-card"
+      },
+      "visit": {
+        "shops": [
+          {
+            "name": "Quarry Lane bakehouse",
+            "image": { "$image": "shop_quarry_lane" },
+            "address": "41 Quarry Lane\nPort Alden, ME 04699",
+            "hours": "Tue–Fri | 7am – 3pm\nSat–Sun | 7am – 1pm\nMonday | Closed",
+            "phone": "(207) 555-0142",
+            "note": "Order pickup at the side window. Free parking behind the bakehouse.",
+            "pickup": "yes",
+            "map_href": ""
+          },
+          {
+            "name": "Harbor Street café",
+            "image": { "$image": "shop_harbor_street" },
+            "address": "7 Harbor Street\nPort Alden, ME 04699",
+            "hours": "Daily | 7am – 4pm",
+            "phone": "(207) 555-0187",
+            "note": "Coffee, pastries and window seats by the water. No order pickup here.",
+            "pickup": "no",
+            "map_href": ""
+          }
+        ]
+      },
+      "journal": {
+        "shop": "show",
+        "products": { "from": "products", "products": ["huila-washed", "ceramic-dripper", "paper-filters"] }
+      }
+    }
+  },
+  {
+    "templates": ["product"],
+    "sections": {
+      "overview": {
+        "points": [
+          { "icon": "clock", "text": "Bakes ready for pickup from 7am" },
+          { "icon": "truck", "text": "Coffee ships Monday and Thursday" }
+        ],
+        "details": [
+          { "title": "Pickup and delivery", "body": "Bakes: pickup at Quarry Lane or local delivery within 5 miles, Tuesday to Saturday. Coffee and pantry goods ship within the US." }
+        ]
+      }
+    }
+  },
+  {
+    "templates": ["page.visit"],
+    "sections": {
+      "shops": {
+        "shops": [
+          {
+            "name": "Quarry Lane bakehouse",
+            "image": { "$image": "shop_quarry_lane" },
+            "address": "41 Quarry Lane\nPort Alden, ME 04699",
+            "hours": "Tue–Fri | 7am – 3pm\nSat–Sun | 7am – 1pm\nMonday | Closed",
+            "phone": "(207) 555-0142",
+            "note": "Order pickup at the side window. Free parking behind the bakehouse.",
+            "pickup": "yes",
+            "map_href": ""
+          },
+          {
+            "name": "Harbor Street café",
+            "image": { "$image": "shop_harbor_street" },
+            "address": "7 Harbor Street\nPort Alden, ME 04699",
+            "hours": "Daily | 7am – 4pm",
+            "phone": "(207) 555-0187",
+            "note": "Coffee, pastries and window seats by the water. No order pickup here.",
+            "pickup": "no",
+            "map_href": ""
+          }
+        ]
+      },
+      "how": {
+        "pickup_note": "Ready in about 2 hours",
+        "delivery_text": "We deliver within 5 miles of Quarry Lane, Tuesday to Saturday, 9am to noon.",
+        "delivery_note": "Free over $40",
+        "shipping_note": "Coffee ships Monday and Thursday"
+      }
+    }
+  },
+  {
+    "templates": ["page.about"],
+    "sections": {
+      "story": {
+        "image": { "$image": "origin" },
+        "heading": "Coffee from people we know",
+        "text": "We visit the growers we buy from and pay well above the market for ripe, carefully dried coffee.",
+        "quote": "We wait for every cherry to turn deep red before we pick.",
+        "quote_by": "Marisol, La Ceiba growers group",
+        "facts": [
+          { "label": "Region", "value": "Huila, Colombia" },
+          { "label": "Altitude", "value": "1,750 m" },
+          { "label": "Partners since", "value": "2019" }
+        ],
+        "link_label": "Shop single origins",
+        "link_href": "/categories/single-origin"
+      },
+      "shops": {
+        "shops": [
+          {
+            "name": "Quarry Lane bakehouse",
+            "image": { "$image": "shop_quarry_lane" },
+            "address": "41 Quarry Lane\nPort Alden, ME 04699",
+            "hours": "Tue–Fri | 7am – 3pm\nSat–Sun | 7am – 1pm\nMonday | Closed",
+            "phone": "(207) 555-0142",
+            "note": "Order pickup at the side window. Free parking behind the bakehouse.",
+            "pickup": "yes",
+            "map_href": ""
+          },
+          {
+            "name": "Harbor Street café",
+            "image": { "$image": "shop_harbor_street" },
+            "address": "7 Harbor Street\nPort Alden, ME 04699",
+            "hours": "Daily | 7am – 4pm",
+            "phone": "(207) 555-0187",
+            "note": "Coffee, pastries and window seats by the water. No order pickup here.",
+            "pickup": "no",
+            "map_href": ""
+          }
+        ]
+      }
+    }
+  }
+]

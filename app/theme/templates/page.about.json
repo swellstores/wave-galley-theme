@@ -1,0 +1,40 @@
+{
+  "title": "About us",
+  "sections": [
+    {
+      "id": "content",
+      "type": "page_content",
+      "props": {
+        "page": "current",
+        "width": "narrow"
+      }
+    },
+    {
+      "id": "story",
+      "type": "origin_story",
+      "props": {
+        "eyebrow": "Where it comes from",
+        "heading": "Know who grows it",
+        "text": "We buy from people we know by name, and we tell you where everything comes from.",
+        "facts": [],
+        "layout": "right",
+        "tone": "oat"
+      }
+    },
+    {
+      "id": "shops",
+      "type": "locations",
+      "props": {
+        "eyebrow": "Visit us",
+        "heading": "Come by the shop",
+        "shops": [],
+        "anchor": "visit",
+        "tone": "page",
+        "text": "",
+        "directions": "show",
+        "columns": "3",
+        "contact": "show"
+      }
+    }
+  ]
+}

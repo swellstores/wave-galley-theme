@@ -1,0 +1,74 @@
+{
+  "fields": [
+    {
+      "type": "field_group",
+      "label": "Product cards and menus",
+      "description": "Every shelf of cards and every menu row: the home page, categories, the subscriptions page and related products.",
+      "fields": [
+        {
+          "id": "card_photo_hover", "label": "Show the second photo on hover", "type": "toggle", "default": true,
+          "description": "On cards, when the product has a second photo."
+        },
+        {
+          "id": "quick_add", "label": "Quick add", "type": "toggle", "default": true,
+          "description": "An Add button on each shelf card and menu row. A product with options gets a Choose options link instead."
+        },
+        {
+          "id": "subscribe_hint", "label": "Subscribe and save line", "type": "toggle", "default": true,
+          "description": "On products with subscription plans, with Swell's best saving, such as Subscribe & save 10%."
+        }
+      ]
+    },
+    {
+      "type": "field_group",
+      "label": "Product facts",
+      "description": "The product attributes shown on cards, menu rows and the product page.",
+      "fields": [
+        {
+          "id": "diet_attribute", "label": "Diet tags", "type": "text", "default": "Dietary",
+          "description": "A product attribute's name. Its values show as tags, such as Vegan or Gluten-free. Leave it empty for none."
+        },
+        {
+          "id": "notes_attribute", "label": "Tasting notes", "type": "text", "default": "Tasting notes",
+          "description": "A product attribute's name. Its values show under the product's name, and as flavour chips on the product page. Leave it empty for none."
+        }
+      ]
+    },
+    {
+      "type": "field_group",
+      "label": "Product page",
+      "fields": [
+        {
+          "id": "purchase_default", "label": "Chosen first when a product sells both ways", "type": "radio", "default": "subscription",
+          "options": [
+            { "value": "subscription", "label": "Subscribe" },
+            { "value": "standard", "label": "Buy once" }
+          ],
+          "description": "The product page's buy box starts on this choice. The Subscribe and save band has its own."
+        },
+        { "id": "quantity_box", "label": "Quantity box", "type": "toggle", "default": true }
+      ]
+    },
+    {
+      "type": "field_group",
+      "label": "Pickup and ordering",
+      "fields": [
+        {
+          "id": "pickup_tag", "label": "Pickup-only tag", "type": "text", "default": "pickup-only",
+          "description": "Products with this tag say Pickup only on cards and menu rows, and their page says where to collect them. Leave it empty for none."
+        },
+        {
+          "id": "order_cutoff", "label": "Order cutoff line", "type": "text", "default": "",
+          "description": "Your own words, such as Order by 2pm for next-day pickup, shown as written (no countdown) under the product page's buy button and in the Pickup, delivery and shipping section."
+        }
+      ]
+    },
+    {
+      "type": "field_group",
+      "label": "Header",
+      "fields": [
+        { "id": "sticky_header", "label": "Keep the header in view while scrolling", "type": "toggle", "default": true }
+      ]
+    }
+  ]
+}

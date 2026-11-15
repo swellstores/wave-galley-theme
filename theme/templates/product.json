@@ -1,0 +1,72 @@
+{
+  "title": "Product",
+  "sections": [
+    {
+      "id": "overview",
+      "type": "product_overview",
+      "props": {
+        "product": "current",
+        "pairs": {
+          "from": "up_sells",
+          "limit": 3
+        },
+        "addons": {
+          "from": "cross_sells",
+          "limit": 2
+        },
+        "ingredients_attribute": "Ingredients",
+        "allergens_attribute": "Allergens",
+        "pickup_text": "Collect it from our shop.",
+        "pickup_href": "/#visit",
+        "points": [],
+        "details": []
+      }
+    },
+    {
+      "id": "tasting",
+      "type": "tasting_notes",
+      "props": {
+        "product": "current",
+        "heading": "The details",
+        "facts": "all",
+        "exclude": "Dietary, Ingredients, Allergens",
+        "tone": "oat",
+        "scales": [
+          {
+            "attribute": "Roast",
+            "steps": "Light, Medium-light, Medium, Medium-dark, Dark",
+            "low": "Light",
+            "high": "Dark"
+          },
+          {
+            "attribute": "Acidity",
+            "steps": "Low, Medium, High",
+            "low": "Mellow",
+            "high": "Bright"
+          }
+        ],
+        "fact_names": ""
+      }
+    },
+    {
+      "id": "related",
+      "type": "product_shelf",
+      "props": {
+        "heading": "You might also like",
+        "products": {
+          "from": "related",
+          "limit": 4
+        },
+        "layout": "grid",
+        "columns": "4",
+        "details": "show",
+        "images": "show",
+        "only": "all",
+        "tone": "page",
+        "show_filters": "hide",
+        "show_sort": "hide",
+        "show_count": "hide"
+      }
+    }
+  ]
+}

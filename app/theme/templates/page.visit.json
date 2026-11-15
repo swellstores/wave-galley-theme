@@ -1,0 +1,49 @@
+{
+  "title": "Visit us",
+  "sections": [
+    {
+      "id": "content",
+      "type": "page_content",
+      "props": {
+        "page": "current",
+        "width": "narrow"
+      }
+    },
+    {
+      "id": "shops",
+      "type": "locations",
+      "props": {
+        "eyebrow": "Our shops",
+        "heading": "Opening hours and directions",
+        "shops": [],
+        "anchor": "visit",
+        "tone": "oat",
+        "text": "",
+        "directions": "show",
+        "columns": "3",
+        "contact": "show"
+      }
+    },
+    {
+      "id": "how",
+      "type": "pickup_delivery",
+      "props": {
+        "heading": "How to get your order",
+        "pickup_title": "Pick up",
+        "pickup_text": "Order online and collect it from our shop. Choose pickup at checkout.",
+        "delivery_title": "Local delivery",
+        "shipping": "show",
+        "shipping_title": "Shipping",
+        "tone": "page",
+        "eyebrow": "",
+        "text": "",
+        "pickup_note": "",
+        "delivery_text": "",
+        "delivery_note": "",
+        "shipping_note": "",
+        "link_label": "",
+        "link_href": ""
+      }
+    }
+  ]
+}

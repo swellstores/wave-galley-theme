@@ -1,0 +1,2995 @@
+{
+  "format": 1,
+  "theme": "theme-food",
+  "store": {
+    "name": "Wrenfold",
+    "tagline": "Slow bread and small-batch coffee from Quarry Lane",
+    "currency": "USD",
+    "locale": "en-US",
+    "email": "hello@wrenfold.example",
+    "phone": "(207) 555-0142",
+    "address": {
+      "address1": "41 Quarry Lane",
+      "city": "Port Alden",
+      "state": "ME",
+      "zip": "04699",
+      "country": "US"
+    },
+    "ship_to": [
+      "US"
+    ],
+    "voice": "Warm, plain-spoken and specific, like a baker talking across the counter: short sentences, real times and ingredients, a little dry humour, no hype.",
+    "policies": {
+      "refund": "<p>Bread, pastries and cakes are made fresh for you, so we can’t take them back. If something isn’t right, tell us the same day at hello@wrenfold.example and we’ll replace it or refund you.</p><p>Coffee, pantry goods and gifts can be returned unopened within 30 days. If a coffee isn’t to your taste, write to us within 14 days and we’ll swap it for another one.</p>",
+      "shipping": "<p>Bakes are pickup only from 41 Quarry Lane, or local delivery within 5 miles, Tuesday to Saturday. Order by 2pm for the next morning; cakes need two days.</p><p>Coffee, pantry goods and gifts ship within the US on Mondays and Thursdays, roasted that week. Standard shipping is $7, free over $50.</p>",
+      "privacy": "<p>We collect what we need to bake, roast and deliver your order: your name, contact details, address and order history. Payments are handled by our payment provider; we never see your full card number.</p><p>We email you about your orders and, only if you sign up, our news. You can unsubscribe at any time, and ask us to delete your details by writing to hello@wrenfold.example.</p>",
+      "terms": "<p>Wrenfold Bakehouse & Roastery sells bread, pastries, cakes, coffee and goods through this website. Prices are in US dollars and include everything but tax and shipping.</p><p>Subscriptions renew on their schedule until you pause or cancel them from your account. Gift cards don’t expire and can’t be exchanged for cash.</p>"
+    }
+  },
+  "art_direction": "Warm natural-light food photography for an artisan bakery and coffee roaster. Soft morning window light from one side, gentle shadows, a calm, honest, appetising mood. Palette of cream, oat, toasted crust brown, terracotta and deep forest green accents. Surfaces and backgrounds: pale limewashed plaster, warm oak boards, unbleached linen, cream speckled stoneware, parchment. 50mm lens look, shallow depth of field, eye-level or slightly overhead, crumbs and a little flour where natural. Real-photo style. Avoid: any text, letters, numbers, logos, labels with writing, packaging graphics or watermarks; faces or recognisable people (hands only when needed); plastic; neon; cold blue light; black moody backgrounds; heavy filters; oversaturated colour; clutter.",
+  "attributes": [
+    {
+      "id": "dietary",
+      "name": "Dietary",
+      "type": "select",
+      "visible": true,
+      "filterable": true,
+      "values": [
+        "Vegan",
+        "Vegetarian",
+        "Gluten-free",
+        "Dairy-free"
+      ]
+    },
+    {
+      "id": "tasting_notes",
+      "name": "Tasting notes",
+      "type": "text",
+      "visible": true,
+      "filterable": false,
+      "values": []
+    },
+    {
+      "id": "roast",
+      "name": "Roast",
+      "type": "select",
+      "visible": true,
+      "filterable": true,
+      "values": [
+        "Light",
+        "Medium-light",
+        "Medium",
+        "Medium-dark",
+        "Dark"
+      ]
+    },
+    {
+      "id": "acidity",
+      "name": "Acidity",
+      "type": "select",
+      "visible": true,
+      "filterable": false,
+      "values": [
+        "Low",
+        "Medium",
+        "High"
+      ]
+    },
+    {
+      "id": "origin",
+      "name": "Origin",
+      "type": "select",
+      "visible": true,
+      "filterable": true,
+      "values": [
+        "Colombia",
+        "Ethiopia",
+        "Kenya",
+        "Brazil",
+        "Indonesia",
+        "Blend"
+      ]
+    },
+    {
+      "id": "region",
+      "name": "Region",
+      "type": "text",
+      "visible": true,
+      "filterable": false,
+      "values": []
+    },
+    {
+      "id": "producer",
+      "name": "Producer",
+      "type": "text",
+      "visible": true,
+      "filterable": false,
+      "values": []
+    },
+    {
+      "id": "process",
+      "name": "Process",
+      "type": "select",
+      "visible": true,
+      "filterable": true,
+      "values": [
+        "Washed",
+        "Natural",
+        "Natural and washed",
+        "Wet-hulled",
+        "Sugarcane decaf"
+      ]
+    },
+    {
+      "id": "altitude",
+      "name": "Altitude",
+      "type": "text",
+      "visible": true,
+      "filterable": false,
+      "values": []
+    },
+    {
+      "id": "variety",
+      "name": "Variety",
+      "type": "text",
+      "visible": true,
+      "filterable": false,
+      "values": []
+    },
+    {
+      "id": "ingredients",
+      "name": "Ingredients",
+      "type": "textarea",
+      "visible": true,
+      "filterable": false,
+      "values": []
+    },
+    {
+      "id": "allergens",
+      "name": "Allergens",
+      "type": "text",
+      "visible": true,
+      "filterable": false,
+      "values": []
+    }
+  ],
+  "categories": [
+    {
+      "slug": "coffee",
+      "name": "Coffee",
+      "description": "Roasted every Tuesday in small batches and shipped Monday and Thursday. Every coffee comes whole bean or ground for your brewer, and by subscription.",
+      "parent": null,
+      "image": {
+        "alt": "Roasted coffee beans spilling from a paper bag across the oak counter",
+        "prompt": "Roasted coffee beans spilling from a kraft paper bag across an oak counter, a terracotta ceramic dripper softly out of focus behind",
+        "size": "1536x1024"
+      }
+    },
+    {
+      "slug": "single-origin",
+      "name": "Single origin",
+      "description": "One farm, group or region per bag, chosen on the cupping table for how clearly it tastes of where it grew.",
+      "parent": "coffee",
+      "image": {
+        "alt": "Ripe coffee cherries beside roasted beans in two small wooden trays",
+        "prompt": "Ripe red coffee cherries and roasted coffee beans side by side in two small wooden trays, overhead view",
+        "size": "1536x1024"
+      }
+    },
+    {
+      "slug": "blends",
+      "name": "Blends",
+      "description": "The coffees we pour at the counter all day: balanced, sweet and friendly to milk.",
+      "parent": "coffee",
+      "image": {
+        "alt": "A cup of black coffee, a jug of steamed milk and a scoop of beans",
+        "prompt": "A cream stoneware cup of black coffee and a small jug of steamed milk beside a scoop of roasted beans, on oak",
+        "size": "1536x1024"
+      }
+    },
+    {
+      "slug": "pastries",
+      "name": "Pastries",
+      "description": "Laminated, glazed and baked every morning from 4am. Pickup only; order by 2pm for the next morning.",
+      "parent": null,
+      "image": {
+        "alt": "A tray of butter croissants, cardamom buns and almond croissants",
+        "prompt": "A bakery sheet tray of golden croissants, cardamom knot buns and almond croissants on parchment, top-down",
+        "size": "1536x1024"
+      }
+    },
+    {
+      "slug": "bread",
+      "name": "Bread",
+      "description": "Long-fermented loaves with deep crusts, from our 12-year-old starter. Pickup only.",
+      "parent": null,
+      "image": {
+        "alt": "Sourdough, seeded rye and brioche loaves on the bakery shelves",
+        "prompt": "Rustic sourdough, seeded rye and brioche loaves on wooden bakery shelves, warm morning light",
+        "size": "1536x1024"
+      }
+    },
+    {
+      "slug": "cakes",
+      "name": "Cakes",
+      "description": "Whole cakes to order, with your message on top. Order two days ahead and choose your pickup date.",
+      "parent": null,
+      "image": {
+        "alt": "An olive oil citrus cake and a chocolate cake on cake stands",
+        "prompt": "A citrus olive oil cake and a chocolate cake on cream cake stands on a pale stone counter",
+        "size": "1536x1024"
+      }
+    },
+    {
+      "slug": "pantry",
+      "name": "Pantry",
+      "description": "Granola, honey and shortbread that travel well, plus our starter for your own loaves.",
+      "parent": null,
+      "image": {
+        "alt": "Jars of granola and honey beside a tin of shortbread on an oak shelf",
+        "prompt": "Jars of clustered granola and amber honey and a round tin of shortbread on an oak shelf",
+        "size": "1536x1024"
+      }
+    },
+    {
+      "slug": "gifts",
+      "name": "Gifts & goods",
+      "description": "Mugs, drippers, totes and gift cards for the coffee and bread people in your life.",
+      "parent": null,
+      "image": {
+        "alt": "An enamel mug, a ceramic dripper and a canvas tote on linen",
+        "prompt": "A speckled cream enamel mug, a terracotta ceramic dripper and a folded natural canvas tote arranged on linen",
+        "size": "1536x1024"
+      }
+    }
+  ],
+  "products": [
+    {
+      "slug": "huila-washed",
+      "name": "Huila Washed",
+      "description_html": "<p>Sweet and bright, from a group of smallholders who pick only the ripest cherries and dry them slowly on raised beds. Our everyday filter coffee.</p><h3>Tasting notes</h3><p>Red apple, panela, cocoa nib.</p><h3>How to brew</h3><p>Pour-over: 20 g coffee, 320 g water at 94°C, ground medium-fine, about 3 minutes. It also makes a lively, lighter espresso.</p><h3>Freshness</h3><p>Roasted on Tuesday and shipped on Monday or Thursday. Best from day 5 to day 30 after roasting; keep it sealed, cool and dark.</p>",
+      "price": 18,
+      "sale_price": null,
+      "categories": [
+        "coffee",
+        "single-origin"
+      ],
+      "tags": [
+        "coffee"
+      ],
+      "attributes": {
+        "tasting_notes": "Red apple, panela, cocoa nib",
+        "roast": "Medium-light",
+        "acidity": "High",
+        "origin": "Colombia",
+        "region": "Huila",
+        "producer": "La Ceiba growers group",
+        "process": "Washed",
+        "altitude": "1,750 m",
+        "variety": "Caturra, Castillo"
+      },
+      "options": [
+        {
+          "name": "Size",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "12 oz",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "2 lb",
+              "price": 26,
+              "color": null
+            }
+          ]
+        },
+        {
+          "name": "Grind",
+          "variant": false,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "Whole bean",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Espresso",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Filter",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "French press",
+              "price": 0,
+              "color": null
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": true,
+        "level": 40,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every week",
+          "interval": "weekly",
+          "interval_count": 1,
+          "price": 16.2,
+          "trial_days": 0
+        },
+        {
+          "name": "Every 2 weeks",
+          "interval": "weekly",
+          "interval_count": 2,
+          "price": 16.2,
+          "trial_days": 0
+        },
+        {
+          "name": "Every month",
+          "interval": "monthly",
+          "interval_count": 1,
+          "price": 16.2,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "ceramic-dripper"
+      ],
+      "cross_sells": [
+        {
+          "product": "butter-croissant",
+          "discount_percent": null
+        },
+        {
+          "product": "maple-pecan-granola",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A matte kraft-paper coffee bag with a folded top and a blank cream label, standing on a warm oak board beside a small heap of light-brown roasted coffee beans, a few red apple slices and broken shards of panela sugar",
+          "alt": "Huila Washed coffee",
+          "size": "1024x1024"
+        },
+        {
+          "prompt": "Pour-over coffee brewing: a terracotta ceramic dripper on a glass carafe, a thin stream of water from a gooseneck kettle, rising steam, oak counter",
+          "alt": "Huila Washed, brewed",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "guji-natural",
+      "name": "Guji Natural",
+      "description_html": "<p>Dried in the whole cherry for three weeks, so it tastes of ripe berries and flowers. A coffee people remember.</p><h3>Tasting notes</h3><p>Blueberry, jasmine, cacao.</p><h3>How to brew</h3><p>Pour-over or batch brew, 1:16, ground medium. Let it cool a little: the fruit opens up.</p><h3>Freshness</h3><p>Roasted on Tuesday and shipped on Monday or Thursday. Best from day 5 to day 30 after roasting; keep it sealed, cool and dark.</p>",
+      "price": 21,
+      "sale_price": null,
+      "categories": [
+        "coffee",
+        "single-origin"
+      ],
+      "tags": [
+        "coffee"
+      ],
+      "attributes": {
+        "tasting_notes": "Blueberry, jasmine, cacao",
+        "roast": "Light",
+        "acidity": "High",
+        "origin": "Ethiopia",
+        "region": "Guji",
+        "producer": "Smallholders near Shakiso",
+        "process": "Natural",
+        "altitude": "2,100 m",
+        "variety": "Ethiopian landraces"
+      },
+      "options": [
+        {
+          "name": "Size",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "12 oz",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "2 lb",
+              "price": 30,
+              "color": null
+            }
+          ]
+        },
+        {
+          "name": "Grind",
+          "variant": false,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "Whole bean",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Espresso",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Filter",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "French press",
+              "price": 0,
+              "color": null
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": true,
+        "level": 40,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every week",
+          "interval": "weekly",
+          "interval_count": 1,
+          "price": 18.9,
+          "trial_days": 0
+        },
+        {
+          "name": "Every 2 weeks",
+          "interval": "weekly",
+          "interval_count": 2,
+          "price": 18.9,
+          "trial_days": 0
+        },
+        {
+          "name": "Every month",
+          "interval": "monthly",
+          "interval_count": 1,
+          "price": 18.9,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "ceramic-dripper"
+      ],
+      "cross_sells": [
+        {
+          "product": "butter-croissant",
+          "discount_percent": null
+        },
+        {
+          "product": "maple-pecan-granola",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A matte kraft-paper coffee bag with a folded top and a blank cream label, on a pale limewashed plaster ledge with fresh blueberries and a sprig of white jasmine flowers, light roasted beans scattered",
+          "alt": "Guji Natural coffee",
+          "size": "1024x1024"
+        },
+        {
+          "prompt": "Extreme close-up of light-roast coffee beans in a speckled cream stoneware bowl, soft side light",
+          "alt": "Guji Natural, brewed",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "nyeri-peaberry",
+      "name": "Nyeri Peaberry",
+      "description_html": "<p>Only the small round peaberries from each harvest, sorted by hand: juicy, tart and sweet.</p><h3>Tasting notes</h3><p>Blackcurrant, grapefruit, cane sugar.</p><h3>How to brew</h3><p>Pour-over, 1:16, ground medium-fine, water just off the boil. Lovely iced, too.</p><h3>Freshness</h3><p>Roasted on Tuesday and shipped on Monday or Thursday. Best from day 5 to day 30 after roasting; keep it sealed, cool and dark.</p>",
+      "price": 22,
+      "sale_price": null,
+      "categories": [
+        "coffee",
+        "single-origin"
+      ],
+      "tags": [
+        "coffee"
+      ],
+      "attributes": {
+        "tasting_notes": "Blackcurrant, grapefruit, cane sugar",
+        "roast": "Light",
+        "acidity": "High",
+        "origin": "Kenya",
+        "region": "Nyeri",
+        "producer": "Kiamwangi farmers cooperative",
+        "process": "Washed",
+        "altitude": "1,800 m",
+        "variety": "SL28, SL34"
+      },
+      "options": [
+        {
+          "name": "Size",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "12 oz",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "2 lb",
+              "price": 30,
+              "color": null
+            }
+          ]
+        },
+        {
+          "name": "Grind",
+          "variant": false,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "Whole bean",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Espresso",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Filter",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "French press",
+              "price": 0,
+              "color": null
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": true,
+        "level": 40,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every week",
+          "interval": "weekly",
+          "interval_count": 1,
+          "price": 19.8,
+          "trial_days": 0
+        },
+        {
+          "name": "Every 2 weeks",
+          "interval": "weekly",
+          "interval_count": 2,
+          "price": 19.8,
+          "trial_days": 0
+        },
+        {
+          "name": "Every month",
+          "interval": "monthly",
+          "interval_count": 1,
+          "price": 19.8,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "ceramic-dripper"
+      ],
+      "cross_sells": [
+        {
+          "product": "butter-croissant",
+          "discount_percent": null
+        },
+        {
+          "product": "maple-pecan-granola",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A matte kraft-paper coffee bag with a folded top and a blank cream label, on unbleached linen with a small bowl of blackcurrants and a halved pink grapefruit",
+          "alt": "Nyeri Peaberry coffee",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "cerrado-natural",
+      "name": "Cerrado Natural",
+      "description_html": "<p>Round, sweet and low in acidity: the coffee for milk drinks and for people who like it mellow. On offer while this lot lasts.</p><h3>Tasting notes</h3><p>Milk chocolate, almond, toffee.</p><h3>How to brew</h3><p>Espresso: 18 g in, 36 g out in about 28 seconds. In a French press, 4 minutes, ground coarse.</p><h3>Freshness</h3><p>Roasted on Tuesday and shipped on Monday or Thursday. Best from day 5 to day 30 after roasting; keep it sealed, cool and dark.</p>",
+      "price": 17,
+      "sale_price": 15,
+      "categories": [
+        "coffee",
+        "single-origin"
+      ],
+      "tags": [
+        "coffee"
+      ],
+      "attributes": {
+        "tasting_notes": "Milk chocolate, almond, toffee",
+        "roast": "Medium",
+        "acidity": "Low",
+        "origin": "Brazil",
+        "region": "Cerrado Mineiro",
+        "producer": "Fazenda Boa Vista growers",
+        "process": "Natural",
+        "altitude": "1,100 m",
+        "variety": "Catuaí, Mundo Novo"
+      },
+      "options": [
+        {
+          "name": "Size",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "12 oz",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "2 lb",
+              "price": 26,
+              "color": null
+            }
+          ]
+        },
+        {
+          "name": "Grind",
+          "variant": false,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "Whole bean",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Espresso",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Filter",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "French press",
+              "price": 0,
+              "color": null
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": true,
+        "level": 40,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every week",
+          "interval": "weekly",
+          "interval_count": 1,
+          "price": 15.3,
+          "trial_days": 0
+        },
+        {
+          "name": "Every 2 weeks",
+          "interval": "weekly",
+          "interval_count": 2,
+          "price": 15.3,
+          "trial_days": 0
+        },
+        {
+          "name": "Every month",
+          "interval": "monthly",
+          "interval_count": 1,
+          "price": 15.3,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "ceramic-dripper"
+      ],
+      "cross_sells": [
+        {
+          "product": "butter-croissant",
+          "discount_percent": null
+        },
+        {
+          "product": "maple-pecan-granola",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A matte kraft-paper coffee bag with a folded top and a blank cream label, on a warm oak board with whole almonds and amber toffee pieces, medium-brown roasted beans",
+          "alt": "Cerrado Natural coffee",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "sumatra-gayo",
+      "name": "Sumatra Gayo",
+      "description_html": "<p>Earthy, deep and spicy. Back with the new harvest in the spring.</p><h3>Tasting notes</h3><p>Cedar, dark chocolate, black pepper.</p><h3>How to brew</h3><p>French press or cold brew, ground coarse, 1:12 for cold brew steeped 14 hours.</p><h3>Freshness</h3><p>Roasted on Tuesday and shipped on Monday or Thursday. Best from day 5 to day 30 after roasting; keep it sealed, cool and dark.</p>",
+      "price": 19,
+      "sale_price": null,
+      "categories": [
+        "coffee",
+        "single-origin"
+      ],
+      "tags": [
+        "coffee"
+      ],
+      "attributes": {
+        "tasting_notes": "Cedar, dark chocolate, black pepper",
+        "roast": "Medium-dark",
+        "acidity": "Low",
+        "origin": "Indonesia",
+        "region": "Gayo Highlands",
+        "producer": "Gayo highland growers",
+        "process": "Wet-hulled",
+        "altitude": "1,500 m",
+        "variety": "Ateng, Tim Tim"
+      },
+      "options": [
+        {
+          "name": "Size",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "12 oz",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "2 lb",
+              "price": 28,
+              "color": null
+            }
+          ]
+        },
+        {
+          "name": "Grind",
+          "variant": false,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "Whole bean",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Espresso",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Filter",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "French press",
+              "price": 0,
+              "color": null
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": true,
+        "level": 0,
+        "status": "out_of_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every week",
+          "interval": "weekly",
+          "interval_count": 1,
+          "price": 17.1,
+          "trial_days": 0
+        },
+        {
+          "name": "Every 2 weeks",
+          "interval": "weekly",
+          "interval_count": 2,
+          "price": 17.1,
+          "trial_days": 0
+        },
+        {
+          "name": "Every month",
+          "interval": "monthly",
+          "interval_count": 1,
+          "price": 17.1,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "ceramic-dripper"
+      ],
+      "cross_sells": [
+        {
+          "product": "butter-croissant",
+          "discount_percent": null
+        },
+        {
+          "product": "maple-pecan-granola",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A matte kraft-paper coffee bag with a folded top and a blank cream label, on a walnut board with cedar shavings and a square of dark chocolate, medium-dark beans",
+          "alt": "Sumatra Gayo coffee",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "morning-blend",
+      "name": "Morning Blend",
+      "description_html": "<p>Our house blend, poured all day at the counter: sweet, balanced and easy with or without milk.</p><h3>Tasting notes</h3><p>Caramel, red apple, cocoa.</p><h3>How to brew</h3><p>Any brewer. For drip, 60 g coffee per litre of water, ground medium.</p><h3>Freshness</h3><p>Roasted on Tuesday and shipped on Monday or Thursday. Best from day 5 to day 30 after roasting; keep it sealed, cool and dark.</p>",
+      "price": 16,
+      "sale_price": null,
+      "categories": [
+        "coffee",
+        "blends"
+      ],
+      "tags": [
+        "coffee"
+      ],
+      "attributes": {
+        "tasting_notes": "Caramel, red apple, cocoa",
+        "roast": "Medium",
+        "acidity": "Medium",
+        "origin": "Blend",
+        "region": "Brazil and Colombia",
+        "producer": "Fazenda Boa Vista and La Ceiba",
+        "process": "Natural and washed",
+        "altitude": "1,100–1,750 m",
+        "variety": "Catuaí, Caturra"
+      },
+      "options": [
+        {
+          "name": "Size",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "12 oz",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "2 lb",
+              "price": 24,
+              "color": null
+            }
+          ]
+        },
+        {
+          "name": "Grind",
+          "variant": false,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "Whole bean",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Espresso",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Filter",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "French press",
+              "price": 0,
+              "color": null
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": true,
+        "level": 40,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every week",
+          "interval": "weekly",
+          "interval_count": 1,
+          "price": 14.4,
+          "trial_days": 0
+        },
+        {
+          "name": "Every 2 weeks",
+          "interval": "weekly",
+          "interval_count": 2,
+          "price": 14.4,
+          "trial_days": 0
+        },
+        {
+          "name": "Every month",
+          "interval": "monthly",
+          "interval_count": 1,
+          "price": 14.4,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "ceramic-dripper"
+      ],
+      "cross_sells": [
+        {
+          "product": "butter-croissant",
+          "discount_percent": null
+        },
+        {
+          "product": "maple-pecan-granola",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A matte kraft-paper coffee bag with a folded top and a blank cream label, beside a cream speckled stoneware cup of black coffee on a linen napkin",
+          "alt": "Morning Blend coffee",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "house-espresso",
+      "name": "House Espresso",
+      "description_html": "<p>Built for milk: thick, sweet and chocolatey, the shot in every latte we pour.</p><h3>Tasting notes</h3><p>Dark chocolate, hazelnut, molasses.</p><h3>How to brew</h3><p>Espresso: 18 g in, 38 g out in 27 to 30 seconds. Moka pot: fill the basket loosely and use hot water in the base.</p><h3>Freshness</h3><p>Roasted on Tuesday and shipped on Monday or Thursday. Best from day 5 to day 30 after roasting; keep it sealed, cool and dark.</p>",
+      "price": 17,
+      "sale_price": null,
+      "categories": [
+        "coffee",
+        "blends"
+      ],
+      "tags": [
+        "coffee"
+      ],
+      "attributes": {
+        "tasting_notes": "Dark chocolate, hazelnut, molasses",
+        "roast": "Medium-dark",
+        "acidity": "Low",
+        "origin": "Blend",
+        "region": "Brazil and Guatemala",
+        "producer": "Partner farms in Minas Gerais and Huehuetenango",
+        "process": "Natural and washed",
+        "altitude": "1,100–1,600 m",
+        "variety": "Catuaí, Bourbon"
+      },
+      "options": [
+        {
+          "name": "Size",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "12 oz",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "2 lb",
+              "price": 26,
+              "color": null
+            }
+          ]
+        },
+        {
+          "name": "Grind",
+          "variant": false,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "Whole bean",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Espresso",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Filter",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "French press",
+              "price": 0,
+              "color": null
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": true,
+        "level": 40,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every week",
+          "interval": "weekly",
+          "interval_count": 1,
+          "price": 15.3,
+          "trial_days": 0
+        },
+        {
+          "name": "Every 2 weeks",
+          "interval": "weekly",
+          "interval_count": 2,
+          "price": 15.3,
+          "trial_days": 0
+        },
+        {
+          "name": "Every month",
+          "interval": "monthly",
+          "interval_count": 1,
+          "price": 15.3,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "ceramic-dripper"
+      ],
+      "cross_sells": [
+        {
+          "product": "butter-croissant",
+          "discount_percent": null
+        },
+        {
+          "product": "maple-pecan-granola",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A matte kraft-paper coffee bag with a folded top and a blank cream label, next to a small terracotta espresso cup with thick hazelnut crema on a saucer, on oak",
+          "alt": "House Espresso coffee",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "night-shift-decaf",
+      "name": "Night Shift Decaf",
+      "description_html": "<p>Decaffeinated with a natural sugarcane process that keeps the sweetness. Coffee after dinner, without the 3am thoughts.</p><h3>Tasting notes</h3><p>Brown sugar, plum, cocoa.</p><h3>How to brew</h3><p>Pour-over or French press, 1:16. It is forgiving: brew it the way you like.</p><h3>Freshness</h3><p>Roasted on Tuesday and shipped on Monday or Thursday. Best from day 5 to day 30 after roasting; keep it sealed, cool and dark.</p>",
+      "price": 18,
+      "sale_price": null,
+      "categories": [
+        "coffee",
+        "single-origin"
+      ],
+      "tags": [
+        "coffee"
+      ],
+      "attributes": {
+        "tasting_notes": "Brown sugar, plum, cocoa",
+        "roast": "Medium",
+        "acidity": "Low",
+        "origin": "Colombia",
+        "region": "Tolima",
+        "producer": "La Ceiba growers group",
+        "process": "Sugarcane decaf",
+        "altitude": "1,700 m",
+        "variety": "Castillo, Colombia"
+      },
+      "options": [
+        {
+          "name": "Size",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "12 oz",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "2 lb",
+              "price": 26,
+              "color": null
+            }
+          ]
+        },
+        {
+          "name": "Grind",
+          "variant": false,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "Whole bean",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Espresso",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Filter",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "French press",
+              "price": 0,
+              "color": null
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": true,
+        "level": 40,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every week",
+          "interval": "weekly",
+          "interval_count": 1,
+          "price": 16.2,
+          "trial_days": 0
+        },
+        {
+          "name": "Every 2 weeks",
+          "interval": "weekly",
+          "interval_count": 2,
+          "price": 16.2,
+          "trial_days": 0
+        },
+        {
+          "name": "Every month",
+          "interval": "monthly",
+          "interval_count": 1,
+          "price": 16.2,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "ceramic-dripper"
+      ],
+      "cross_sells": [
+        {
+          "product": "butter-croissant",
+          "discount_percent": null
+        },
+        {
+          "product": "maple-pecan-granola",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A matte kraft-paper coffee bag with a folded top and a blank cream label, on a pale limewashed plaster ledge with ripe purple plums and a halved cocoa pod",
+          "alt": "Night Shift Decaf coffee",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "butter-croissant",
+      "name": "Butter Croissant",
+      "description_html": "<p>Laminated over three days with cultured butter, then baked every morning until the layers shatter.</p><h3>Ingredients</h3><p>Wheat flour, cultured butter, whole milk, sugar, yeast, sea salt.</p><h3>Allergens</h3><p>Contains wheat (gluten), milk. Baked in a kitchen that handles wheat, milk, eggs, nuts and sesame.</p><h3>Keeping</h3><p>Best the day you buy it. Refresh in a hot oven for 4 minutes.</p><h3>Pickup</h3><p>Pickup only, from Quarry Lane. Order by 2pm for the next morning.</p>",
+      "price": 4.5,
+      "sale_price": null,
+      "categories": [
+        "pastries"
+      ],
+      "tags": [
+        "pickup-only"
+      ],
+      "attributes": {
+        "dietary": [
+          "Vegetarian"
+        ],
+        "ingredients": "Wheat flour, cultured butter, whole milk, sugar, yeast, sea salt",
+        "allergens": "Wheat (gluten), milk"
+      },
+      "options": [],
+      "stock": {
+        "tracking": false,
+        "level": null,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "morning-blend",
+          "discount_percent": null
+        },
+        {
+          "product": "house-espresso",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A golden, flaky butter croissant on a sheet of baking parchment over unbleached linen, a few flakes of crust around it",
+          "alt": "Butter Croissant",
+          "size": "1024x1024"
+        },
+        {
+          "prompt": "A croissant cut in half showing an airy honeycomb crumb, on a wooden board, soft side light",
+          "alt": "Butter Croissant, cut",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "almond-croissant",
+      "name": "Almond Croissant",
+      "description_html": "<p>Yesterday’s croissants, filled with almond cream, topped with flaked almonds and baked again.</p><h3>Ingredients</h3><p>Wheat flour, cultured butter, almonds, sugar, eggs, whole milk, yeast, sea salt.</p><h3>Allergens</h3><p>Contains wheat (gluten), milk, eggs, almonds. Baked in a kitchen that handles wheat, milk, eggs, nuts and sesame.</p><h3>Keeping</h3><p>Keeps a day in a paper bag; warm it before eating.</p><h3>Pickup</h3><p>Pickup only, from Quarry Lane. Order by 2pm for the next morning.</p>",
+      "price": 5.75,
+      "sale_price": null,
+      "categories": [
+        "pastries"
+      ],
+      "tags": [
+        "pickup-only"
+      ],
+      "attributes": {
+        "dietary": [
+          "Vegetarian"
+        ],
+        "ingredients": "Wheat flour, cultured butter, almonds, sugar, eggs, whole milk, yeast, sea salt",
+        "allergens": "Wheat (gluten), milk, eggs, almonds"
+      },
+      "options": [],
+      "stock": {
+        "tracking": false,
+        "level": null,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "morning-blend",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "An almond croissant dusted with powdered sugar and toasted flaked almonds on a speckled cream plate",
+          "alt": "Almond Croissant",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "cardamom-bun",
+      "name": "Cardamom Bun",
+      "description_html": "<p>A soft dough twisted into a knot with cardamom butter and finished with a syrup glaze and pearl sugar.</p><h3>Ingredients</h3><p>Wheat flour, butter, whole milk, sugar, cardamom, eggs, yeast, pearl sugar.</p><h3>Allergens</h3><p>Contains wheat (gluten), milk, eggs. Baked in a kitchen that handles wheat, milk, eggs, nuts and sesame.</p><h3>Keeping</h3><p>Best on the day; a few seconds in the microwave brings it back.</p><h3>Pickup</h3><p>Pickup only, from Quarry Lane. Order by 2pm for the next morning.</p>",
+      "price": 5,
+      "sale_price": null,
+      "categories": [
+        "pastries"
+      ],
+      "tags": [
+        "pickup-only"
+      ],
+      "attributes": {
+        "dietary": [
+          "Vegetarian"
+        ],
+        "ingredients": "Wheat flour, butter, whole milk, sugar, cardamom, eggs, yeast, pearl sugar",
+        "allergens": "Wheat (gluten), milk, eggs"
+      },
+      "options": [],
+      "stock": {
+        "tracking": false,
+        "level": null,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "morning-blend",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "Twisted cardamom knot buns, glazed and sprinkled with pearl sugar, on a parchment-lined baking tray",
+          "alt": "Cardamom Bun",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "morning-glory-muffin",
+      "name": "Morning Glory Muffin",
+      "description_html": "<p>Carrot, apple, oats and toasted walnuts in a tender, not-too-sweet muffin.</p><h3>Ingredients</h3><p>Wheat flour, carrot, apple, oats, raisins, walnuts, eggs, brown sugar, sunflower oil, cinnamon.</p><h3>Allergens</h3><p>Contains wheat (gluten), eggs, walnuts. Baked in a kitchen that handles wheat, milk, eggs, nuts and sesame.</p><h3>Keeping</h3><p>Keeps two days in an airtight tin.</p><h3>Pickup</h3><p>Pickup only, from Quarry Lane. Order by 2pm for the next morning.</p>",
+      "price": 4.25,
+      "sale_price": null,
+      "categories": [
+        "pastries"
+      ],
+      "tags": [
+        "pickup-only"
+      ],
+      "attributes": {
+        "dietary": [
+          "Vegetarian"
+        ],
+        "ingredients": "Wheat flour, carrot, apple, oats, raisins, walnuts, eggs, brown sugar, sunflower oil, cinnamon",
+        "allergens": "Wheat (gluten), eggs, walnuts"
+      },
+      "options": [],
+      "stock": {
+        "tracking": false,
+        "level": null,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "morning-blend",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A morning glory muffin with grated carrot, raisins and oats, its paper liner peeled back, on a cream stoneware plate",
+          "alt": "Morning Glory Muffin",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "vegan-chocolate-chip-cookie",
+      "name": "Vegan Chocolate Chip Cookie",
+      "description_html": "<p>Thick, chewy and full of dark chocolate, finished with flaky salt. Nobody guesses it is vegan.</p><h3>Ingredients</h3><p>Wheat flour, dark chocolate, brown sugar, coconut oil, oat milk, vanilla, flaky salt.</p><h3>Allergens</h3><p>Contains wheat (gluten). Baked in a kitchen that handles wheat, milk, eggs, nuts and sesame.</p><h3>Keeping</h3><p>Keeps three days in a tin.</p><h3>Pickup</h3><p>Pickup only, from Quarry Lane. Order by 2pm for the next morning.</p>",
+      "price": 3.5,
+      "sale_price": null,
+      "categories": [
+        "pastries"
+      ],
+      "tags": [
+        "pickup-only"
+      ],
+      "attributes": {
+        "dietary": [
+          "Vegan",
+          "Dairy-free"
+        ],
+        "ingredients": "Wheat flour, dark chocolate, brown sugar, coconut oil, oat milk, vanilla, flaky salt",
+        "allergens": "Wheat (gluten)"
+      },
+      "options": [],
+      "stock": {
+        "tracking": false,
+        "level": null,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "morning-blend",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A small stack of thick chocolate chip cookies with flaky salt on linen, one broken open to show melted chocolate",
+          "alt": "Vegan Chocolate Chip Cookie",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "country-sourdough",
+      "name": "Country Sourdough",
+      "description_html": "<p>Our 36-hour loaf: a deep, crackly crust and an open, tangy crumb. It sells out most mornings, so order ahead.</p><h3>Ingredients</h3><p>Wheat flour, whole wheat flour, water, sea salt, levain.</p><h3>Allergens</h3><p>Contains wheat (gluten). Baked in a kitchen that handles wheat, milk, eggs, nuts and sesame.</p><h3>Keeping</h3><p>Keeps four days cut side down on a board; freezes well sliced.</p><h3>Pickup</h3><p>Pickup only, from Quarry Lane. Order by 2pm for the next morning.</p>",
+      "price": 9,
+      "sale_price": null,
+      "categories": [
+        "bread"
+      ],
+      "tags": [
+        "pickup-only"
+      ],
+      "attributes": {
+        "dietary": [
+          "Vegan",
+          "Dairy-free"
+        ],
+        "ingredients": "Wheat flour, whole wheat flour, water, sea salt, levain",
+        "allergens": "Wheat (gluten)"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 0,
+        "status": "out_of_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "morning-blend",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A round country sourdough loaf with a dark blistered crust and a pronounced ear, on a floured oak board",
+          "alt": "Country Sourdough",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "seeded-rye",
+      "name": "Seeded Rye",
+      "description_html": "<p>Dense, moist and packed with seeds; slice it thin. Also as a weekly loaf share, picked up every Saturday.</p><h3>Ingredients</h3><p>Rye flour, wheat flour, sunflower seeds, pumpkin seeds, flaxseed, water, sea salt, levain.</p><h3>Allergens</h3><p>Contains wheat (gluten), rye. Baked in a kitchen that handles wheat, milk, eggs, nuts and sesame.</p><h3>Keeping</h3><p>Keeps a week wrapped in linen.</p><h3>Pickup</h3><p>Pickup only, from Quarry Lane. Order by 2pm for the next morning.</p>",
+      "price": 10,
+      "sale_price": null,
+      "categories": [
+        "bread"
+      ],
+      "tags": [
+        "pickup-only"
+      ],
+      "attributes": {
+        "dietary": [
+          "Vegan",
+          "Dairy-free"
+        ],
+        "ingredients": "Rye flour, wheat flour, sunflower seeds, pumpkin seeds, flaxseed, water, sea salt, levain",
+        "allergens": "Wheat (gluten), rye"
+      },
+      "options": [],
+      "stock": {
+        "tracking": false,
+        "level": null,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every week (Saturday pickup)",
+          "interval": "weekly",
+          "interval_count": 1,
+          "price": 9,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "morning-blend",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A dense seeded rye loaf with a few slices cut, sunflower and pumpkin seeds visible, on a linen cloth",
+          "alt": "Seeded Rye",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "brioche-loaf",
+      "name": "Brioche Loaf",
+      "description_html": "<p>Rich, golden and soft, baked in a tall tin: the best toast and French toast you will make this year.</p><h3>Ingredients</h3><p>Wheat flour, butter, eggs, whole milk, sugar, yeast, sea salt.</p><h3>Allergens</h3><p>Contains wheat (gluten), milk, eggs. Baked in a kitchen that handles wheat, milk, eggs, nuts and sesame.</p><h3>Keeping</h3><p>Keeps three days in a bag; toasts well for a week.</p><h3>Pickup</h3><p>Pickup only, from Quarry Lane. Order by 2pm for the next morning.</p>",
+      "price": 11,
+      "sale_price": null,
+      "categories": [
+        "bread"
+      ],
+      "tags": [
+        "pickup-only"
+      ],
+      "attributes": {
+        "dietary": [
+          "Vegetarian"
+        ],
+        "ingredients": "Wheat flour, butter, eggs, whole milk, sugar, yeast, sea salt",
+        "allergens": "Wheat (gluten), milk, eggs"
+      },
+      "options": [],
+      "stock": {
+        "tracking": false,
+        "level": null,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "morning-blend",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A tall glossy golden brioche loaf baked in a pullman tin shape, on a cooling rack over parchment",
+          "alt": "Brioche Loaf",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "rosemary-focaccia",
+      "name": "Rosemary Focaccia",
+      "description_html": "<p>A whole slab of olive-oil focaccia, dimpled with rosemary and flaky salt. Feeds six as a side.</p><h3>Ingredients</h3><p>Wheat flour, water, olive oil, rosemary, flaky sea salt, yeast.</p><h3>Allergens</h3><p>Contains wheat (gluten). Baked in a kitchen that handles wheat, milk, eggs, nuts and sesame.</p><h3>Keeping</h3><p>Best the day you buy it; warm it in the oven.</p><h3>Pickup</h3><p>Pickup only, from Quarry Lane. Order by 2pm for the next morning.</p>",
+      "price": 8,
+      "sale_price": null,
+      "categories": [
+        "bread"
+      ],
+      "tags": [
+        "pickup-only"
+      ],
+      "attributes": {
+        "dietary": [
+          "Vegan",
+          "Dairy-free"
+        ],
+        "ingredients": "Wheat flour, water, olive oil, rosemary, flaky sea salt, yeast",
+        "allergens": "Wheat (gluten)"
+      },
+      "options": [],
+      "stock": {
+        "tracking": false,
+        "level": null,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "morning-blend",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A rectangle of olive-oil focaccia dimpled with rosemary and flaky salt in a dark metal baking pan",
+          "alt": "Rosemary Focaccia",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "olive-oil-citrus-cake",
+      "name": "Olive Oil Citrus Cake",
+      "description_html": "<p>A moist olive oil cake with orange and lemon, topped with candied citrus. Order two days ahead.</p><h3>Ingredients</h3><p>Wheat flour, olive oil, sugar, eggs, oranges, lemons, almond flour, yogurt.</p><h3>Allergens</h3><p>Contains wheat (gluten), eggs, milk, almonds. Baked in a kitchen that handles wheat, milk, eggs, nuts and sesame.</p><h3>Keeping</h3><p>Keeps three days covered at room temperature.</p><h3>Pickup</h3><p>Pickup only, from Quarry Lane. Order by 2pm for the next morning.</p>",
+      "price": 34,
+      "sale_price": null,
+      "categories": [
+        "cakes"
+      ],
+      "tags": [
+        "pickup-only"
+      ],
+      "attributes": {
+        "dietary": [
+          "Vegetarian"
+        ],
+        "ingredients": "Wheat flour, olive oil, sugar, eggs, oranges, lemons, almond flour, yogurt",
+        "allergens": "Wheat (gluten), eggs, milk, almonds"
+      },
+      "options": [
+        {
+          "name": "Size",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "6 inch (serves 6)",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "8 inch (serves 10)",
+              "price": 12,
+              "color": null
+            }
+          ]
+        },
+        {
+          "name": "Pickup date",
+          "variant": false,
+          "required": true,
+          "input_type": "text",
+          "values": []
+        },
+        {
+          "name": "Message on the cake",
+          "variant": false,
+          "required": false,
+          "input_type": "text",
+          "values": []
+        }
+      ],
+      "stock": {
+        "tracking": false,
+        "level": null,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "house-espresso",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A round olive oil cake topped with glossy candied orange and lemon slices on a cream cake stand",
+          "alt": "Olive Oil Citrus Cake",
+          "size": "1024x1024"
+        },
+        {
+          "prompt": "A slice of olive oil citrus cake on a small stoneware plate with a fork and a few crumbs, on linen",
+          "alt": "Olive Oil Citrus Cake, cut",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "chocolate-rye-cake",
+      "name": "Chocolate Rye Cake",
+      "description_html": "<p>A deep, fudgy chocolate cake made with rye flour, dusted with cocoa. Order two days ahead.</p><h3>Ingredients</h3><p>Dark chocolate, rye flour, butter, eggs, sugar, cocoa, sea salt.</p><h3>Allergens</h3><p>Contains rye (gluten), milk, eggs. Baked in a kitchen that handles wheat, milk, eggs, nuts and sesame.</p><h3>Keeping</h3><p>Keeps four days covered in a cool place.</p><h3>Pickup</h3><p>Pickup only, from Quarry Lane. Order by 2pm for the next morning.</p>",
+      "price": 38,
+      "sale_price": null,
+      "categories": [
+        "cakes"
+      ],
+      "tags": [
+        "pickup-only"
+      ],
+      "attributes": {
+        "dietary": [
+          "Vegetarian"
+        ],
+        "ingredients": "Dark chocolate, rye flour, butter, eggs, sugar, cocoa, sea salt",
+        "allergens": "Rye (gluten), milk, eggs"
+      },
+      "options": [
+        {
+          "name": "Size",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "6 inch (serves 6)",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "8 inch (serves 10)",
+              "price": 14,
+              "color": null
+            }
+          ]
+        },
+        {
+          "name": "Pickup date",
+          "variant": false,
+          "required": true,
+          "input_type": "text",
+          "values": []
+        },
+        {
+          "name": "Message on the cake",
+          "variant": false,
+          "required": false,
+          "input_type": "text",
+          "values": []
+        }
+      ],
+      "stock": {
+        "tracking": false,
+        "level": null,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "house-espresso",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A dark chocolate rye cake dusted with cocoa powder, one slice removed, on a speckled stoneware plate",
+          "alt": "Chocolate Rye Cake",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "seasonal-fruit-galette",
+      "name": "Seasonal Fruit Galette",
+      "description_html": "<p>A rustic, open-faced tart with whatever fruit is best this week; right now plums and pears. Order a day ahead.</p><h3>Ingredients</h3><p>Wheat flour, butter, plums, pears, sugar, cornmeal, sea salt.</p><h3>Allergens</h3><p>Contains wheat (gluten), milk. Baked in a kitchen that handles wheat, milk, eggs, nuts and sesame.</p><h3>Keeping</h3><p>Best on the day; keeps two days in the fridge.</p><h3>Pickup</h3><p>Pickup only, from Quarry Lane. Order by 2pm for the next morning.</p>",
+      "price": 28,
+      "sale_price": null,
+      "categories": [
+        "cakes"
+      ],
+      "tags": [
+        "pickup-only"
+      ],
+      "attributes": {
+        "dietary": [
+          "Vegetarian"
+        ],
+        "ingredients": "Wheat flour, butter, plums, pears, sugar, cornmeal, sea salt",
+        "allergens": "Wheat (gluten), milk"
+      },
+      "options": [
+        {
+          "name": "Pickup date",
+          "variant": false,
+          "required": true,
+          "input_type": "text",
+          "values": []
+        }
+      ],
+      "stock": {
+        "tracking": false,
+        "level": null,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "morning-blend",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A rustic galette with sliced plums and pears, a golden folded crust and sparkling sugar, on parchment",
+          "alt": "Seasonal Fruit Galette",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "maple-pecan-granola",
+      "name": "Maple Pecan Granola",
+      "description_html": "<p>Slow-baked oats with maple syrup, toasted pecans and a pinch of salt, in big clusters. Ships anywhere we ship coffee.</p><h3>Ingredients</h3><p>Gluten-free oats, maple syrup, pecans, sunflower oil, coconut sugar, sea salt.</p><h3>Allergens</h3><p>Contains pecans (tree nuts). Packed in a kitchen that handles wheat, milk, eggs, nuts and sesame.</p>",
+      "price": 12,
+      "sale_price": null,
+      "categories": [
+        "pantry"
+      ],
+      "tags": [],
+      "attributes": {
+        "dietary": [
+          "Vegan",
+          "Gluten-free"
+        ],
+        "ingredients": "Gluten-free oats, maple syrup, pecans, sunflower oil, coconut sugar, sea salt",
+        "allergens": "Pecans (tree nuts)"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 25,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every month",
+          "interval": "monthly",
+          "interval_count": 1,
+          "price": 10.2,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "morning-blend",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A clear glass jar of clustered maple pecan granola with a blank cream paper label, a bowl of granola with yogurt beside it",
+          "alt": "Maple Pecan Granola",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "wildflower-honey",
+      "name": "Wildflower Honey",
+      "description_html": "<p>Raw, unfiltered honey from hives on the farms around town. It sets slowly; warm the jar to loosen it.</p><h3>Ingredients</h3><p>Raw wildflower honey. Not for infants under one year.</p>",
+      "price": 14,
+      "sale_price": null,
+      "categories": [
+        "pantry"
+      ],
+      "tags": [],
+      "attributes": {
+        "dietary": [
+          "Vegetarian",
+          "Gluten-free",
+          "Dairy-free"
+        ],
+        "ingredients": "Raw wildflower honey",
+        "allergens": "None"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 25,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "seeded-rye",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A glass jar of amber wildflower honey with a blank lid and a wooden dipper dripping honey, on an oak board",
+          "alt": "Wildflower Honey",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "sourdough-starter-kit",
+      "name": "Sourdough Starter Kit",
+      "description_html": "<p>A jar of our 12-year-old starter, a bag of our flour blend and a printed guide to your first loaf. Pickup only: it is alive.</p><h3>Feeding</h3><p>Feed it equal weights of flour and water once a day, or keep it in the fridge and feed it weekly.</p>",
+      "price": 18,
+      "sale_price": null,
+      "categories": [
+        "pantry"
+      ],
+      "tags": [
+        "pickup-only"
+      ],
+      "attributes": {
+        "dietary": [
+          "Vegan",
+          "Dairy-free"
+        ],
+        "ingredients": "Wheat flour, whole wheat flour, rye flour, water",
+        "allergens": "Wheat (gluten), rye"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 6,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "country-sourdough",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A glass jar of bubbly sourdough starter with a linen cover tied with twine, a small paper bag of flour beside it, blank labels",
+          "alt": "Sourdough Starter Kit",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "brown-butter-shortbread",
+      "name": "Brown Butter Shortbread",
+      "description_html": "<p>Sandy, salty shortbread made with browned butter, in a tin of twelve. Travels well, so it ships.</p><h3>Ingredients</h3><p>Wheat flour, butter, sugar, rice flour, sea salt.</p><h3>Allergens</h3><p>Contains wheat (gluten) and milk.</p>",
+      "price": 15,
+      "sale_price": null,
+      "categories": [
+        "pantry"
+      ],
+      "tags": [],
+      "attributes": {
+        "dietary": [
+          "Vegetarian"
+        ],
+        "ingredients": "Wheat flour, butter, sugar, rice flour, sea salt",
+        "allergens": "Wheat (gluten), milk"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 25,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "house-espresso",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A round tin of brown butter shortbread rounds with the lid off and a blank lid beside it, on linen",
+          "alt": "Brown Butter Shortbread",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "enamel-camp-mug",
+      "name": "Enamel Camp Mug",
+      "description_html": "<p>A speckled cream enamel mug with a dark rim: light, tough and good for the trail or the counter. 12 oz.</p>",
+      "price": 16,
+      "sale_price": 12,
+      "categories": [
+        "gifts"
+      ],
+      "tags": [],
+      "attributes": {},
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 25,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "morning-blend",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A speckled cream enamel camp mug with a dark rim and steam rising from coffee, on a weathered wooden table outdoors in soft morning light",
+          "alt": "Enamel Camp Mug",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "ceramic-dripper",
+      "name": "Ceramic Pour-over Dripper",
+      "description_html": "<p>Our terracotta-glazed pour-over cone, thrown by a local potter. Fits any mug and the standard cone filters.</p>",
+      "price": 28,
+      "sale_price": null,
+      "categories": [
+        "gifts"
+      ],
+      "tags": [],
+      "attributes": {},
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 25,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "pour-over-starter-set"
+      ],
+      "cross_sells": [
+        {
+          "product": "paper-filters",
+          "discount_percent": null
+        },
+        {
+          "product": "huila-washed",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A terracotta-glazed ceramic pour-over dripper on its own, three-quarter view, on pale limewashed plaster",
+          "alt": "Ceramic Pour-over Dripper",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "paper-filters",
+      "name": "Unbleached Paper Filters",
+      "description_html": "<p>A box of 100 unbleached cone filters that fit our dripper. Rinse once before brewing.</p>",
+      "price": 8,
+      "sale_price": null,
+      "categories": [
+        "gifts"
+      ],
+      "tags": [],
+      "attributes": {},
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 60,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "A neat stack of unbleached cone-shaped paper coffee filters on a linen cloth",
+          "alt": "Unbleached Paper Filters",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "canvas-market-tote",
+      "name": "Canvas Market Tote",
+      "description_html": "<p>A heavy natural canvas tote with long handles, big enough for two loaves and the week’s coffee.</p>",
+      "price": 24,
+      "sale_price": null,
+      "categories": [
+        "gifts"
+      ],
+      "tags": [],
+      "attributes": {},
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 25,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "A natural canvas market tote bag with a loaf of bread and a bunch of flowers peeking out, hanging from a wooden peg, plain fabric with no print",
+          "alt": "Canvas Market Tote",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "gift-card",
+      "name": "Gift Card",
+      "description_html": "<p>Sent by email, to spend on anything at Wrenfold: bread, cakes, coffee or a subscription.</p>",
+      "price": 25,
+      "sale_price": null,
+      "categories": [
+        "gifts"
+      ],
+      "tags": [],
+      "attributes": {},
+      "options": [
+        {
+          "name": "Amount",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "$25",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "$50",
+              "price": 25,
+              "color": null
+            },
+            {
+              "name": "$100",
+              "price": 75,
+              "color": null
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": false,
+        "level": null,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "A blank kraft-paper greeting card tied with cotton twine and a small sprig of rosemary, on cream linen, no writing",
+          "alt": "Gift Card",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null,
+      "type": "giftcard"
+    },
+    {
+      "slug": "pour-over-starter-set",
+      "name": "Pour-over Starter Set",
+      "description_html": "<p>Everything to start brewing better coffee at home: our ceramic dripper, a box of filters and a bag of Huila Washed.</p><h3>In the set</h3><p>One Ceramic Pour-over Dripper, one box of Unbleached Paper Filters and one 12 oz bag of Huila Washed, whole bean or ground for pour-over.</p>",
+      "price": 52,
+      "sale_price": null,
+      "categories": [
+        "gifts"
+      ],
+      "tags": [],
+      "attributes": {},
+      "options": [],
+      "stock": {
+        "tracking": false,
+        "level": null,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [
+        {
+          "product": "huila-washed",
+          "quantity": 1
+        },
+        {
+          "product": "ceramic-dripper",
+          "quantity": 1
+        },
+        {
+          "product": "paper-filters",
+          "quantity": 1
+        }
+      ],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "enamel-camp-mug",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A pour-over kit arranged on an oak board: a terracotta ceramic dripper, a kraft coffee bag with a blank label and a stack of unbleached paper filters",
+          "alt": "Pour-over Starter Set",
+          "size": "1024x1024"
+        },
+        {
+          "prompt": "The pour-over set in use on a kitchen counter in morning light, a gooseneck kettle pouring into the terracotta dripper over a mug",
+          "alt": "Pour-over Starter Set in use",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    }
+  ],
+  "pages": [
+    {
+      "slug": "visit",
+      "title": "Visit us",
+      "template": "visit",
+      "content_html": "<p>Find us at the bakehouse on Quarry Lane, where the ovens start at four, or at our café on Harbor Street by the water. Order online and pick up at Quarry Lane, or have it brought to your door if you live within five miles.</p><p>There is free parking behind the bakehouse and a bike rack by the door.</p>"
+    },
+    {
+      "slug": "subscriptions",
+      "title": "Subscriptions",
+      "template": "subscriptions",
+      "content_html": "<p>Coffee roasted the week it ships, granola every month, or a seeded rye every Saturday. Choose how often it comes; pause or cancel from your account.</p>"
+    },
+    {
+      "slug": "about",
+      "title": "Our story",
+      "template": "about",
+      "content_html": "<p>Wrenfold started in 2014 with one deck oven, a borrowed mixer and a sourdough starter that is now twelve years old. Nell baked; Tom roasted coffee in the back on a small drum roaster he rebuilt himself.</p><p>We still mix by hand, ferment our loaves for 36 hours and roast every Tuesday. We buy our coffee from growers we visit and our flour from a mill an hour inland. Most mornings the sourdough is gone by ten, which is why we’d love you to order ahead.</p>"
+    },
+    {
+      "slug": "allergens",
+      "title": "Allergens and ingredients",
+      "template": null,
+      "content_html": "<p>Every product page lists its ingredients and allergens. Our kitchen handles wheat, rye, milk, eggs, tree nuts, peanuts and sesame, so we can’t promise anything is free of traces.</p><h3>Vegan and gluten-free</h3><p>Look for the Vegan and Gluten-free tags, or filter the menu by them. Our granola is made with certified gluten-free oats; nothing we bake is gluten-free.</p>"
+    }
+  ],
+  "blog": {
+    "slug": "kitchen",
+    "title": "From the kitchen",
+    "posts": [
+      {
+        "slug": "pour-over-at-home",
+        "title": "A better pour-over at home",
+        "date": "2026-11-06",
+        "tags": [
+          "brew guide",
+          "coffee"
+        ],
+        "content_html": "<p>You don’t need much: a dripper, a filter, a kettle and fresh coffee. This is how we brew Huila Washed at the counter.</p><h3>You’ll need</h3><ul><li>20 g coffee, ground medium-fine</li><li>320 g water just off the boil (about 94°C)</li><li>A dripper, a paper filter and a mug or carafe</li></ul><h3>Steps</h3><ol><li>Rinse the filter with hot water and pour it away.</li><li>Add the coffee, pour 50 g of water and wait 30 seconds while it blooms.</li><li>Pour slowly in circles to 320 g by about 1:30.</li><li>Let it drain; it should finish around 3 minutes.</li></ol><p>Too bitter? Grind coarser. Sour and thin? Grind finer.</p>",
+        "image": {
+          "prompt": "Overhead view of a pour-over brew in progress on an oak counter: a gooseneck kettle pouring into a terracotta ceramic dripper on a glass carafe, a small scale and a scatter of beans",
+          "size": "1536x1024"
+        }
+      },
+      {
+        "slug": "cardamom-buns",
+        "title": "Cardamom buns, step by step",
+        "date": "2026-10-28",
+        "tags": [
+          "recipe",
+          "baking"
+        ],
+        "content_html": "<p>Our most-asked-for recipe, scaled down for a home oven. Makes 12.</p><h3>Dough</h3><p>500 g flour, 250 g warm milk, 75 g sugar, 75 g soft butter, 1 egg, 7 g yeast, 1 tsp salt and 2 tsp ground cardamom. Knead until smooth and let it double, about 90 minutes.</p><h3>Filling and shaping</h3><p>Beat 100 g butter with 80 g sugar and 2 tsp cardamom. Roll the dough out, spread, fold in thirds, cut strips and twist each into a knot.</p><h3>Baking</h3><p>Prove 45 minutes, bake at 200°C for 12 to 14 minutes, brush with syrup and sprinkle with pearl sugar.</p>",
+        "image": {
+          "prompt": "Floured hands, no face visible, twisting a strip of cardamom bun dough into a knot on a wooden board, a tray of finished glazed knots nearby",
+          "size": "1536x1024"
+        }
+      },
+      {
+        "slug": "harvest-notes",
+        "title": "Notes from the Huila harvest",
+        "date": "2026-10-12",
+        "tags": [
+          "origin"
+        ],
+        "content_html": "<p>This year’s harvest in Huila came late after a wet spring, and the growers in the La Ceiba group waited for the cherries to ripen fully rather than rush the picking.</p><p>The result is the sweetest lot we’ve bought from them: red apple and panela, with a long cocoa finish. It is our new everyday filter coffee, and it is on subscription now.</p>",
+        "image": {
+          "prompt": "Coffee cherries drying on raised wooden beds in the sun on a green hillside farm, morning mist, no people",
+          "size": "1536x1024"
+        }
+      }
+    ]
+  },
+  "menus": {
+    "main_menu": [
+      {
+        "name": "Coffee",
+        "type": "category",
+        "value": "coffee",
+        "items": [
+          {
+            "name": "Single origin",
+            "type": "category",
+            "value": "single-origin",
+            "items": []
+          },
+          {
+            "name": "Blends",
+            "type": "category",
+            "value": "blends",
+            "items": []
+          },
+          {
+            "name": "Subscriptions",
+            "type": "page",
+            "value": "subscriptions",
+            "items": []
+          }
+        ]
+      },
+      {
+        "name": "Pastries",
+        "type": "category",
+        "value": "pastries",
+        "items": []
+      },
+      {
+        "name": "Bread",
+        "type": "category",
+        "value": "bread",
+        "items": []
+      },
+      {
+        "name": "Cakes",
+        "type": "category",
+        "value": "cakes",
+        "items": []
+      },
+      {
+        "name": "Pantry",
+        "type": "category",
+        "value": "pantry",
+        "items": []
+      },
+      {
+        "name": "Gifts",
+        "type": "category",
+        "value": "gifts",
+        "items": []
+      },
+      {
+        "name": "Visit us",
+        "type": "page",
+        "value": "visit",
+        "items": []
+      }
+    ],
+    "footer_menu": [
+      {
+        "name": "Shop",
+        "type": "heading",
+        "value": "",
+        "items": [
+          {
+            "name": "All products",
+            "type": "url",
+            "value": "/products",
+            "items": []
+          },
+          {
+            "name": "Coffee",
+            "type": "category",
+            "value": "coffee",
+            "items": []
+          },
+          {
+            "name": "Pastries",
+            "type": "category",
+            "value": "pastries",
+            "items": []
+          },
+          {
+            "name": "Gift card",
+            "type": "product",
+            "value": "gift-card",
+            "items": []
+          }
+        ]
+      },
+      {
+        "name": "Wrenfold",
+        "type": "heading",
+        "value": "",
+        "items": [
+          {
+            "name": "Our story",
+            "type": "page",
+            "value": "about",
+            "items": []
+          },
+          {
+            "name": "Visit us",
+            "type": "page",
+            "value": "visit",
+            "items": []
+          },
+          {
+            "name": "Subscriptions",
+            "type": "page",
+            "value": "subscriptions",
+            "items": []
+          },
+          {
+            "name": "From the kitchen",
+            "type": "url",
+            "value": "/blogs/kitchen",
+            "items": []
+          }
+        ]
+      },
+      {
+        "name": "Help",
+        "type": "heading",
+        "value": "",
+        "items": [
+          {
+            "name": "Allergens and ingredients",
+            "type": "page",
+            "value": "allergens",
+            "items": []
+          },
+          {
+            "name": "Search",
+            "type": "search",
+            "value": "",
+            "items": []
+          }
+        ]
+      }
+    ]
+  },
+  "home_images": [
+    {
+      "key": "hero",
+      "size": "1024x1024",
+      "use": "home: welcome_hero (id \"hero\") setting image; split layout crops it to 4:5 on desktop and 4:3 on phones, so keep the subject centred",
+      "alt": "Sourdough, croissants and a black coffee on the bakery counter at dawn",
+      "prompt": "A bakery counter at dawn: a crusty sourdough loaf, a tray of golden croissants and a cup of black coffee beside a terracotta pour-over dripper, flour dust in the light, subject centred"
+    },
+    {
+      "key": "origin",
+      "size": "1024x1024",
+      "use": "home: origin_story (id \"story\") setting image; also page.about origin_story (id \"story\")",
+      "alt": "Ripe red and yellow coffee cherries on a misty hillside farm",
+      "prompt": "Ripe red and yellow coffee cherries on a branch with glossy leaves on a misty hillside farm in soft morning light, no people"
+    },
+    {
+      "key": "shop_quarry_lane",
+      "size": "1536x1024",
+      "use": "locations (home id \"visit\", page.visit id \"shops\", page.about id \"shops\"): shops[0].image (Quarry Lane)",
+      "alt": "The Quarry Lane bakehouse counter, with loaves on the shelves behind",
+      "prompt": "Inside a small neighbourhood bakery early in the morning: a wooden counter, loaves of bread on shelves behind it, pendant lights, a blank chalkboard, empty of people"
+    },
+    {
+      "key": "shop_harbor_street",
+      "size": "1536x1024",
+      "use": "locations (home id \"visit\", page.visit id \"shops\", page.about id \"shops\"): shops[1].image (Harbor Street café)",
+      "alt": "Window tables at the Harbor Street café, looking out over the water",
+      "prompt": "A bright small café corner by a large window overlooking a harbour, a few small wooden tables with stoneware cups, plants, empty of people"
+    }
+  ],
+  "theme_settings": {
+    "order_cutoff": "Order by 2pm for next-day pickup. Cakes need two days."
+  },
+  "theme_settings_notes": {
+    "store_settings": "Shipping services in Swell: \"Pick up at Quarry Lane\" (pickup: true, $0), \"Local delivery\" (zone of postcodes within 5 miles, $6, free over $40), \"Standard shipping\" (US, $7, free over $50). Pickup location: Quarry Lane in settings.shipments.locations. Theme settings brand announcement: \"Order by 2pm for tomorrow's pickup\".",
+    "header (group) service-bar": "items: [{icon: pin, text: \"Order ahead, pick up at Quarry Lane\", href: \"/pages/visit\"}, {icon: sparkle, text: \"Coffee subscriptions: save 10%\", href: \"/pages/subscriptions\"}]; shipping: show.",
+    "footer (group) footer": "tagline: \"Slow bread and small-batch coffee from Quarry Lane.\"; note: \"41 Quarry Lane, Port Alden, ME\".",
+    "home hero (welcome_hero)": "image: home_images.hero; eyebrow: \"Wrenfold Bakehouse & Roastery\"; heading: \"Bread from 4am, coffee roasted Tuesday\"; text: \"Order by 2pm and pick it up warm tomorrow, or have coffee delivered on a schedule that suits you.\"; primary_href: \"/categories/pastries\"; secondary_label: \"Visit us\", secondary_href: \"/pages/visit\"; points: [{icon: clock, text: \"Order by 2pm for tomorrow\"}, {icon: truck, text: \"Coffee ships Mon and Thu\"}]; stamp: \"Baked daily since 2014\".",
+    "home menu (menu_board)": "group1_heading \"Coffee\", group1_products {from: collection, collection: coffee, limit: 4}; group2_heading \"Pastries\", group2_products {from: collection, collection: pastries, limit: 4}; group3_heading \"Bread\", group3_products {from: collection, collection: bread, limit: 4}; group4_heading \"Pantry\", group4_products {from: collection, collection: pantry, limit: 4}.",
+    "home subscribe (subscription_plans)": "product: \"huila-washed\"; perks: [{text: \"Roasted the week it ships\"}]; link_label: \"All subscriptions\", link_href: \"/pages/subscriptions\".",
+    "home story (origin_story)": "image: home_images.origin; heading: \"Coffee from people we know\"; text: \"We visit the growers we buy from and pay well above the market for ripe, carefully dried coffee.\"; quote: \"We wait for every cherry to turn deep red before we pick.\"; quote_by: \"Marisol, La Ceiba growers group\"; facts: [{label: Region, value: \"Huila, Colombia\"}, {label: Altitude, value: \"1,750 m\"}, {label: \"Partners since\", value: \"2019\"}]; link_label: \"Shop single origins\", link_href: \"/categories/single-origin\". Same image and copy on page.about (id \"story\").",
+    "home gift-cards (gift_card_band)": "product: \"gift-card\".",
+    "home visit, page.visit shops, page.about shops (locations)": "shops: [{\"name\": \"Quarry Lane bakehouse\", \"image\": \"home_images.shop_quarry_lane\", \"address\": \"41 Quarry Lane\\nPort Alden, ME 04699\", \"hours\": \"Tue–Fri | 7am – 3pm\\nSat–Sun | 7am – 1pm\\nMonday | Closed\", \"phone\": \"(207) 555-0142\", \"note\": \"Order pickup at the side window. Free parking behind the bakehouse.\", \"pickup\": \"yes\", \"map_href\": \"\"}, {\"name\": \"Harbor Street café\", \"image\": \"home_images.shop_harbor_street\", \"address\": \"7 Harbor Street\\nPort Alden, ME 04699\", \"hours\": \"Daily | 7am – 4pm\", \"phone\": \"(207) 555-0187\", \"note\": \"Coffee, pastries and window seats by the water. No order pickup here.\", \"pickup\": \"no\", \"map_href\": \"\"}] (image: the uploaded home_images file).",
+    "home journal (recipe_feature)": "shop: show; products {from: products, products: [huila-washed, ceramic-dripper, paper-filters]} (the featured post is the newest: \"A better pour-over at home\").",
+    "product overview (product_overview)": "points: [{icon: clock, text: \"Bakes ready for pickup from 7am\"}, {icon: truck, text: \"Coffee ships Monday and Thursday\"}]; details: [{title: \"Pickup and delivery\", body: \"Bakes: pickup at Quarry Lane or local delivery within 5 miles, Tuesday to Saturday. Coffee and pantry goods ship within the US.\"}].",
+    "page.visit how (pickup_delivery)": "pickup_note: \"Ready in about 2 hours\"; delivery_text: \"We deliver within 5 miles of Quarry Lane, Tuesday to Saturday, 9am to noon.\"; delivery_note: \"Free over $40\"; shipping_note: \"Coffee ships Monday and Thursday\". The cutoff line is the theme setting order_cutoff (theme_settings), shown here and on every product page.",
+    "cakes": "The \"Pickup date\" option is a required short-text option today; when Core's ProductForm dates lands, product_overview needs its dates setting pointed at that option (lead time 2 days, closed Mondays)."
+  },
+  "section_content": [
+    {
+      "groups": [
+        "header"
+      ],
+      "sections": {
+        "announcement": {
+          "text": "Order by 2pm for tomorrow's pickup"
+        },
+        "service-bar": {
+          "items": [
+            {
+              "icon": "pin",
+              "text": "Order ahead, pick up at Quarry Lane",
+              "href": "/pages/visit"
+            },
+            {
+              "icon": "sparkle",
+              "text": "Coffee subscriptions: save 10%",
+              "href": "/pages/subscriptions"
+            }
+          ],
+          "shipping": "show"
+        }
+      }
+    },
+    {
+      "groups": [
+        "footer"
+      ],
+      "sections": {
+        "footer": {
+          "tagline": "Slow bread and small-batch coffee from Quarry Lane.",
+          "note": "41 Quarry Lane, Port Alden, ME"
+        }
+      }
+    },
+    {
+      "templates": [
+        "home"
+      ],
+      "sections": {
+        "hero": {
+          "image": {
+            "$image": "hero"
+          },
+          "eyebrow": "Wrenfold Bakehouse & Roastery",
+          "heading": "Bread from 4am, coffee roasted Tuesday",
+          "text": "Order by 2pm and pick it up warm tomorrow, or have coffee delivered on a schedule that suits you.",
+          "primary_href": "/categories/pastries",
+          "secondary_label": "Visit us",
+          "secondary_href": "/pages/visit",
+          "points": [
+            {
+              "icon": "clock",
+              "text": "Order by 2pm for tomorrow"
+            },
+            {
+              "icon": "truck",
+              "text": "Coffee ships Mon and Thu"
+            }
+          ],
+          "stamp": "Baked daily since 2014"
+        },
+        "menu": {
+          "group1_heading": "Coffee",
+          "group1_products": {
+            "from": "collection",
+            "collection": "coffee",
+            "limit": 4
+          },
+          "group2_heading": "Pastries",
+          "group2_products": {
+            "from": "collection",
+            "collection": "pastries",
+            "limit": 4
+          },
+          "group3_heading": "Bread",
+          "group3_products": {
+            "from": "collection",
+            "collection": "bread",
+            "limit": 4
+          },
+          "group4_heading": "Pantry",
+          "group4_products": {
+            "from": "collection",
+            "collection": "pantry",
+            "limit": 4
+          }
+        },
+        "subscribe": {
+          "product": "huila-washed",
+          "perks": [
+            {
+              "text": "Roasted the week it ships"
+            }
+          ],
+          "link_label": "All subscriptions",
+          "link_href": "/pages/subscriptions"
+        },
+        "story": {
+          "image": {
+            "$image": "origin"
+          },
+          "heading": "Coffee from people we know",
+          "text": "We visit the growers we buy from and pay well above the market for ripe, carefully dried coffee.",
+          "quote": "We wait for every cherry to turn deep red before we pick.",
+          "quote_by": "Marisol, La Ceiba growers group",
+          "facts": [
+            {
+              "label": "Region",
+              "value": "Huila, Colombia"
+            },
+            {
+              "label": "Altitude",
+              "value": "1,750 m"
+            },
+            {
+              "label": "Partners since",
+              "value": "2019"
+            }
+          ],
+          "link_label": "Shop single origins",
+          "link_href": "/categories/single-origin"
+        },
+        "gift-cards": {
+          "product": "gift-card"
+        },
+        "visit": {
+          "shops": [
+            {
+              "name": "Quarry Lane bakehouse",
+              "image": {
+                "$image": "shop_quarry_lane"
+              },
+              "address": "41 Quarry Lane\nPort Alden, ME 04699",
+              "hours": "Tue–Fri | 7am – 3pm\nSat–Sun | 7am – 1pm\nMonday | Closed",
+              "phone": "(207) 555-0142",
+              "note": "Order pickup at the side window. Free parking behind the bakehouse.",
+              "pickup": "yes",
+              "map_href": ""
+            },
+            {
+              "name": "Harbor Street café",
+              "image": {
+                "$image": "shop_harbor_street"
+              },
+              "address": "7 Harbor Street\nPort Alden, ME 04699",
+              "hours": "Daily | 7am – 4pm",
+              "phone": "(207) 555-0187",
+              "note": "Coffee, pastries and window seats by the water. No order pickup here.",
+              "pickup": "no",
+              "map_href": ""
+            }
+          ]
+        },
+        "journal": {
+          "shop": "show",
+          "products": {
+            "from": "products",
+            "products": [
+              "huila-washed",
+              "ceramic-dripper",
+              "paper-filters"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "templates": [
+        "product"
+      ],
+      "sections": {
+        "overview": {
+          "points": [
+            {
+              "icon": "clock",
+              "text": "Bakes ready for pickup from 7am"
+            },
+            {
+              "icon": "truck",
+              "text": "Coffee ships Monday and Thursday"
+            }
+          ],
+          "details": [
+            {
+              "title": "Pickup and delivery",
+              "body": "Bakes: pickup at Quarry Lane or local delivery within 5 miles, Tuesday to Saturday. Coffee and pantry goods ship within the US."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "templates": [
+        "page.visit"
+      ],
+      "sections": {
+        "shops": {
+          "shops": [
+            {
+              "name": "Quarry Lane bakehouse",
+              "image": {
+                "$image": "shop_quarry_lane"
+              },
+              "address": "41 Quarry Lane\nPort Alden, ME 04699",
+              "hours": "Tue–Fri | 7am – 3pm\nSat–Sun | 7am – 1pm\nMonday | Closed",
+              "phone": "(207) 555-0142",
+              "note": "Order pickup at the side window. Free parking behind the bakehouse.",
+              "pickup": "yes",
+              "map_href": ""
+            },
+            {
+              "name": "Harbor Street café",
+              "image": {
+                "$image": "shop_harbor_street"
+              },
+              "address": "7 Harbor Street\nPort Alden, ME 04699",
+              "hours": "Daily | 7am – 4pm",
+              "phone": "(207) 555-0187",
+              "note": "Coffee, pastries and window seats by the water. No order pickup here.",
+              "pickup": "no",
+              "map_href": ""
+            }
+          ]
+        },
+        "how": {
+          "pickup_note": "Ready in about 2 hours",
+          "delivery_text": "We deliver within 5 miles of Quarry Lane, Tuesday to Saturday, 9am to noon.",
+          "delivery_note": "Free over $40",
+          "shipping_note": "Coffee ships Monday and Thursday"
+        }
+      }
+    },
+    {
+      "templates": [
+        "page.about"
+      ],
+      "sections": {
+        "story": {
+          "image": {
+            "$image": "origin"
+          },
+          "heading": "Coffee from people we know",
+          "text": "We visit the growers we buy from and pay well above the market for ripe, carefully dried coffee.",
+          "quote": "We wait for every cherry to turn deep red before we pick.",
+          "quote_by": "Marisol, La Ceiba growers group",
+          "facts": [
+            {
+              "label": "Region",
+              "value": "Huila, Colombia"
+            },
+            {
+              "label": "Altitude",
+              "value": "1,750 m"
+            },
+            {
+              "label": "Partners since",
+              "value": "2019"
+            }
+          ],
+          "link_label": "Shop single origins",
+          "link_href": "/categories/single-origin"
+        },
+        "shops": {
+          "shops": [
+            {
+              "name": "Quarry Lane bakehouse",
+              "image": {
+                "$image": "shop_quarry_lane"
+              },
+              "address": "41 Quarry Lane\nPort Alden, ME 04699",
+              "hours": "Tue–Fri | 7am – 3pm\nSat–Sun | 7am – 1pm\nMonday | Closed",
+              "phone": "(207) 555-0142",
+              "note": "Order pickup at the side window. Free parking behind the bakehouse.",
+              "pickup": "yes",
+              "map_href": ""
+            },
+            {
+              "name": "Harbor Street café",
+              "image": {
+                "$image": "shop_harbor_street"
+              },
+              "address": "7 Harbor Street\nPort Alden, ME 04699",
+              "hours": "Daily | 7am – 4pm",
+              "phone": "(207) 555-0187",
+              "note": "Coffee, pastries and window seats by the water. No order pickup here.",
+              "pickup": "no",
+              "map_href": ""
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

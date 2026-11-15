@@ -1,0 +1,24 @@
+{
+  "id": "galley",
+  "name": "Galley",
+  "type": "theme",
+  "version": "0.1.0",
+  "description": "A warm theme for coffee roasters, bakeries and specialty food shops",
+  "full_description": "A warm theme for coffee roasters, bakeries and specialty food shops: menu-style product lists, subscribe and save, pickup and delivery, shop locations and hours, origin stories and tasting notes.",
+  "preview_src": "assets/preview.png",
+  "preview_mobile_src": "assets/preview-mobile.png",
+  "theme": {
+    "storefront": {
+      "app": "wave"
+    },
+    "listing": {
+      "industries": ["food_drink"],
+      "styles": ["warm"],
+      "features": ["subscriptions", "menu", "pickup", "locations", "quick_add", "filters", "gift_cards", "gift_message", "ingredients", "journal"],
+      "catalog_sizes": ["few", "some"],
+      "best_for": "Coffee roasters, bakeries and specialty food shops with pickup and subscriptions",
+      "demo_url": "https://wrenfold-demo--v3fxt2sd.swell.store/__demo"
+    },
+    "apps": []
+  }
+}
