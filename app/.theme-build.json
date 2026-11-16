@@ -3,7 +3,9 @@
   "core": "../../theme-core",
   "theme": "../../theme-food",
   "files": {
-    "swell.json": "1a33395e7f169123404b7d97aa8fe3f57750ac3ff9a5ef37289f7a5bfa46e5d5",
+    ".gitignore": "733961d725dbb9949a0c56081b74be6b056cdca54a228e40141b6d051dd63ecb",
+    "DESCRIPTION.md": "63a59cf374853224ea881d60b794cbbe79cf62d1be8aeb989e54dac8df765841",
+    "swell.json": "c4f7e3d36e995149a42ee389f39f7e8834de5284a8e2d9ca19d93a63dc2d1c14",
     "theme/blocks/collection_card.tsx": "ad37d0f7982a46f931a5ea0cd1cb215a4186e41ac147c1dd4e3e099ab72f94f8",
     "theme/blocks/hotspot.tsx": "b6384925cc674f15cc1fb1e4c30edb10e668bcbdc4c84a7633f6fd219f21ba94",
     "theme/blocks/link_column.tsx": "3d3bec86078dcf702fc8368d0ac8f1941217064b09350e060946e2dc6f04e8a8",
