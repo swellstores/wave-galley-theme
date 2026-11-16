@@ -9,9 +9,9 @@ import { Container, Eyebrow, Heading, Icon, Image, sectionColours, safeUrl } fro
 export const schema = {
   label: 'Origin and producer story',
   fields: [
-    { id: 'eyebrow', type: 'text', label: 'Eyebrow', default: 'Where it comes from' },
-    { id: 'heading', type: 'text', label: 'Heading', default: 'Know who grows it' },
-    { id: 'text', type: 'textarea', label: 'Story', default: 'We buy from people we know by name, and we tell you where everything comes from.' },
+    { id: 'eyebrow', type: 'text', label: 'Eyebrow', default: 'About us' },
+    { id: 'heading', type: 'text', label: 'Heading', default: 'Our story' },
+    { id: 'text', type: 'textarea', label: 'Story', default: 'Learn more about who we are and where our food comes from.' },
     { id: 'image', type: 'image', label: 'Photo' },
     { id: 'quote', type: 'textarea', label: 'Quote' },
     { id: 'quote_by', type: 'text', label: 'Who said it' },

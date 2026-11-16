@@ -13,7 +13,7 @@ import { Container, Eyebrow, Heading, Icon, Image, Price, QuickAdd, sectionColou
 export const schema = {
   label: 'Menu board',
   fields: [
-    { id: 'eyebrow', type: 'text', label: 'Eyebrow', default: 'Fresh today' },
+    { id: 'eyebrow', type: 'text', label: 'Eyebrow', default: '' },
     { id: 'heading', type: 'text', label: 'Heading', default: 'On the menu' },
     { id: 'text', type: 'textarea', label: 'Text under the heading' },
     { id: 'group1_heading', type: 'text', label: 'Group 1: name', default: 'Popular' },

@@ -5,8 +5,8 @@
       "id": "hero",
       "type": "welcome_hero",
       "props": {
-        "heading": "Good food, made with care",
-        "text": "Browse what is fresh this week and order online.",
+        "heading": "Discover our menu",
+        "text": "Browse the menu and order online.",
         "primary_label": "Browse the menu",
         "primary_href": "/products",
         "secondary_label": "Visit us",
@@ -20,7 +20,7 @@
       "id": "menu",
       "type": "menu_board",
       "props": {
-        "eyebrow": "Fresh today",
+        "eyebrow": "",
         "heading": "On the menu",
         "text": "",
         "group1_heading": "Popular",
@@ -108,9 +108,9 @@
       "id": "story",
       "type": "origin_story",
       "props": {
-        "eyebrow": "Where it comes from",
-        "heading": "Know who grows it",
-        "text": "We buy from people we know by name, and we tell you where everything comes from.",
+        "eyebrow": "About us",
+        "heading": "Our story",
+        "text": "Learn more about who we are and where our food comes from.",
         "facts": [],
         "layout": "left",
         "tone": "page"
@@ -127,7 +127,7 @@
         },
         "tone": "oat",
         "eyebrow": "Gift cards",
-        "heading": "Give something delicious",
+        "heading": "Give a gift card",
         "text": "For birthdays, thank-yous and every day in between.",
         "button_label": "Choose an amount",
         "layout": "left"

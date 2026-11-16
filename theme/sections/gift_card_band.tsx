@@ -12,7 +12,7 @@ export const schema = {
     { id: 'product', type: 'product', label: 'Gift card product (else the first in the list below)' },
     { id: 'products', type: 'product_list', label: 'Where to look for a gift card', max: 24, default: { from: 'all', sort: 'featured', limit: 24 } },
     { id: 'eyebrow', type: 'text', label: 'Eyebrow', default: 'Gift cards' },
-    { id: 'heading', type: 'text', label: 'Heading', default: 'Give something delicious' },
+    { id: 'heading', type: 'text', label: 'Heading', default: 'Give a gift card' },
     { id: 'text', type: 'textarea', label: 'Text', default: 'For birthdays, thank-yous and every day in between.' },
     { id: 'button_label', type: 'text', label: 'Button label', default: 'Choose an amount' },
     { id: 'layout', type: 'select', label: 'Card side', options: ['left', 'right'], default: 'left' },

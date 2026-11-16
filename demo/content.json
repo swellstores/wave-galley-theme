@@ -2990,6 +2990,32 @@
           ]
         }
       }
+    },
+    {
+      "templates": [
+        "home"
+      ],
+      "sections": {
+        "menu": {
+          "eyebrow": "Fresh today"
+        },
+        "story": {
+          "eyebrow": "Where it comes from"
+        },
+        "gift-cards": {
+          "heading": "Give something delicious"
+        }
+      }
+    },
+    {
+      "templates": [
+        "page.about"
+      ],
+      "sections": {
+        "story": {
+          "eyebrow": "Where it comes from"
+        }
+      }
     }
   ]
 }

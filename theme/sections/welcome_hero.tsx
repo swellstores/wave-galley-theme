@@ -12,8 +12,8 @@ export const schema = {
   label: 'Welcome hero',
   fields: [
     { id: 'eyebrow', type: 'text', label: 'Eyebrow' },
-    { id: 'heading', type: 'text', label: 'Heading', default: 'Good food, made with care' },
-    { id: 'text', type: 'textarea', label: 'Text', default: 'Browse what is fresh this week and order online.' },
+    { id: 'heading', type: 'text', label: 'Heading', default: 'Discover our menu' },
+    { id: 'text', type: 'textarea', label: 'Text', default: 'Browse the menu and order online.' },
     { id: 'image', type: 'image', label: 'Photo' },
     { id: 'primary_label', type: 'text', label: 'First link label', default: 'Browse the menu' },
     { id: 'primary_href', type: 'url', label: 'First link', default: '/products' },
