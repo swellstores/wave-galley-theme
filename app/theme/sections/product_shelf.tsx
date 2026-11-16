@@ -159,7 +159,7 @@ export default function ProductShelf(p: Props) {
   const showAdd = ts.quick_add !== false;
   const showHint = ts.subscribe_hint !== false;
   const swap = ts.card_photo_hover !== false;
-  const sizes = cols >= 4 ? '(max-width: 900px) 50vw, 300px' : cols === 3 ? '(max-width: 900px) 50vw, 400px' : '(max-width: 900px) 50vw, 600px';
+  const sizes = cols >= 4 ? '(max-width: 900px) calc(50vw - 30px), 300px' : cols === 3 ? '(max-width: 900px) calc(50vw - 30px), 400px' : '(max-width: 900px) calc(50vw - 30px), 600px';
 
   const hint = (x: ProductData) => {
     if (!showHint) return null;

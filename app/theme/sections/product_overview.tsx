@@ -147,7 +147,7 @@ export default function ProductOverview(p: Props) {
         <div className="po-grid">
           <div className="po-gallery">
             <div className="uk-media po-main">
-              {main ? <Image image={main} sizes="(max-width: 900px) 100vw, 600px" priority variantImage /> : <Icon name="bag" size={72} />}
+              {main ? <Image image={main} sizes="(max-width: 900px) calc(100vw - 48px), 600px" priority variantImage /> : <Icon name="bag" size={72} />}
             </div>
             {photos.length > 1 ? (
               <ul className="po-thumbs" aria-label={t('product_page.photos') || undefined}>

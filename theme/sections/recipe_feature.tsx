@@ -76,7 +76,7 @@ export default function RecipeFeature(p: Props) {
         ) : null}
         <div className="rf-main">
           {first.image ? (
-            <a className="uk-media rf-photo" href={first.url} tabIndex={-1} aria-hidden="true"><Image image={first.image} alt="" sizes="(max-width: 900px) 100vw, 600px" /></a>
+            <a className="uk-media rf-photo" href={first.url} tabIndex={-1} aria-hidden="true"><Image image={first.image} alt="" sizes="(max-width: 900px) calc(100vw - 48px), 600px" /></a>
           ) : (
             <div className="rf-art" aria-hidden="true"><Icon name="leaf" size={56} /></div>
           )}
