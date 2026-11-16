@@ -3,7 +3,7 @@ import type { ImageData } from 'ui-kit';
 import { Container, Eyebrow, Heading, Icon, Image, sectionColours, safeUrl } from 'ui-kit';
 
 // Where it comes from: the merchant's story of a farm, a producer, a mill or the bakery itself. A photo (or the theme's
-// pattern in the store's colours), the story, a quote with who said it, a few facts (Region, Altitude, Since…) and a
+// pattern in the store's colors), the story, a quote with who said it, a few facts (Region, Altitude, Since…) and a
 // link to the products. All the merchant's own words; product facts belong on the product (attributes), where the
 // product page's details show them. Nothing without a heading or text.
 export const schema = {
@@ -27,9 +27,9 @@ export const schema = {
     { id: 'link_href', type: 'url', label: 'Link' },
     { id: 'layout', type: 'select', label: 'Photo side', options: ['left', 'right'], default: 'left' },
     { id: 'tone', type: 'select', label: 'Background', options: ['page', 'oat', 'paper', 'terracotta'], default: 'page' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 

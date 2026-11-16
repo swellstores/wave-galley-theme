@@ -61,7 +61,7 @@
         "steps": [
           {
             "icon": "box",
-            "title": "Pick your favourite",
+            "title": "Pick your favorite",
             "text": "Choose from everything we make by subscription."
           },
           {
@@ -87,7 +87,7 @@
       "id": "favourites",
       "type": "product_shelf",
       "props": {
-        "eyebrow": "Customer favourites",
+        "eyebrow": "Customer favorites",
         "heading": "Best sellers",
         "products": {
           "from": "all",

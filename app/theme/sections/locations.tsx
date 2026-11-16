@@ -33,9 +33,9 @@ export const schema = {
     { id: 'contact', type: 'select', label: 'With no shops: the store\'s phone and email', options: ['show', 'hide'], default: 'show' },
     { id: 'anchor', type: 'text', label: 'Anchor name (links to #name land here)', default: 'visit' },
     { id: 'tone', type: 'select', label: 'Background', options: ['oat', 'page', 'paper'], default: 'oat' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 

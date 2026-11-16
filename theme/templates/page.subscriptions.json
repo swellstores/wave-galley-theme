@@ -22,12 +22,12 @@
         "anchor": "plans",
         "tone": "green",
         "eyebrow": "Subscribe and save",
-        "heading": "Your favourites, on repeat",
+        "heading": "Your favorites, on repeat",
         "text": "Choose what you love and how often it comes. Pause or cancel from your account.",
         "steps": [
           {
             "icon": "box",
-            "title": "Pick your favourite",
+            "title": "Pick your favorite",
             "text": "Choose from everything we make by subscription."
           },
           {

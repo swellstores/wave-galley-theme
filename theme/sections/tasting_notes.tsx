@@ -1,11 +1,11 @@
 import type { ProductData, SiteInfo, Translate } from 'ui-kit';
 import { Container, Heading, sectionColours } from 'ui-kit';
 
-// The product's own facts, from its attributes in Swell: its flavour notes as chips, attributes the merchant lists as
+// The product's own facts, from its attributes in Swell: its flavor notes as chips, attributes the merchant lists as
 // scales (each with its steps in order, e.g. Roast: Light, Medium, Dark; the product's value fills the scale to its
 // step, read out as "Roast: Medium, 2 of 3"), and every other visible attribute as a fact (origin, producer, process,
 // altitude, variety). Attributes shown elsewhere on the page (diet tags, ingredients, allergens) are left out. Nothing
-// when the product has none of these. The flavour notes' and diet tags' attribute names are the theme's own settings
+// when the product has none of these. The flavor notes' and diet tags' attribute names are the theme's own settings
 // (site.theme_settings: notes_attribute, diet_attribute).
 export const schema = {
   label: 'Tasting notes and facts',
@@ -29,9 +29,9 @@ export const schema = {
     { id: 'fact_names', type: 'text', label: 'Facts to show when listed (names, separated by commas)' },
     { id: 'exclude', type: 'text', label: 'Attributes never shown here (names, separated by commas)', default: 'Dietary, Ingredients, Allergens' },
     { id: 'tone', type: 'select', label: 'Background', options: ['oat', 'page', 'paper'], default: 'oat' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 

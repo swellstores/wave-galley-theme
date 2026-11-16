@@ -30,7 +30,7 @@
         },
         {
           "id": "notes_attribute", "label": "Tasting notes", "type": "text", "default": "Tasting notes",
-          "description": "A product attribute's name. Its values show under the product's name, and as flavour chips on the product page. Leave it empty for none."
+          "description": "A product attribute's name. Its values show under the product's name, and as flavor chips on the product page. Leave it empty for none."
         }
       ]
     },

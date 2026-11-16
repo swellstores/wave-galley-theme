@@ -24,7 +24,7 @@ export const schema = {
         { id: 'text', type: 'text', label: 'Text' },
       ],
       default: [
-        { icon: 'box', title: 'Pick your favourite', text: 'Choose from everything we make by subscription.' },
+        { icon: 'box', title: 'Pick your favorite', text: 'Choose from everything we make by subscription.' },
         { icon: 'clock', title: 'Set how often', text: 'Every plan shows how often it arrives and what it costs.' },
         { icon: 'check', title: 'Stay in control', text: 'Pause or cancel from your account.' },
       ],
@@ -41,9 +41,9 @@ export const schema = {
     { id: 'link_label', type: 'text', label: 'Link label' },
     { id: 'link_href', type: 'url', label: 'Link' },
     { id: 'anchor', type: 'text', label: 'Anchor name (links to #name land here)', default: 'subscribe' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 
@@ -103,7 +103,7 @@ type IconName = (typeof ICONS)[number];
 const isIcon = (v: unknown): v is IconName => typeof v === 'string' && (ICONS as readonly string[]).includes(v);
 const plansOf = (p: ProductData | null | undefined) => (p && typeof p.id === 'string' ? p.purchase?.subscription?.plans ?? [] : []);
 
-// The food pattern: beans, leaves and crumbs drawn in the band's own colour (decorative).
+// The food pattern: beans, leaves and crumbs drawn in the band's own color (decorative).
 function Pattern({ id }: { id: string }) {
   return (
     <svg className="art" aria-hidden="true" focusable="false">

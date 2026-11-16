@@ -5,7 +5,7 @@ import { Container, Eyebrow, Icon, Image, sectionColours, safeUrl } from 'ui-kit
 // The home page's welcome: a warm headline, a line of text, two links (the menu and the shop), up to three short facts
 // with icons (the merchant's own: "Order by 2pm for tomorrow", "Free local delivery over $40") and an optional round
 // stamp. Split: the words beside a large rounded photo; overlay: the words over a full-width photo behind a soft scrim.
-// Without a photo it draws a plate on the theme's pattern, in the store's colours, so a new store looks finished. The
+// Without a photo it draws a plate on the theme's pattern, in the store's colors, so a new store looks finished. The
 // heading is the page's h1 on the home page, an h2 elsewhere.
 const ICONS = ['clock', 'pin', 'truck', 'leaf', 'heart', 'gift', 'sparkle', 'check'] as const;
 export const schema = {
@@ -30,9 +30,9 @@ export const schema = {
     { id: 'stamp', type: 'text', label: 'Round stamp (a few words, e.g. Baked daily)' },
     { id: 'layout', type: 'select', label: 'Layout', options: ['split', 'overlay'], default: 'split' },
     { id: 'tone', type: 'select', label: 'Background (split)', options: ['oat', 'page', 'paper'], default: 'oat' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 
@@ -94,7 +94,7 @@ type Props = {
 type IconName = (typeof ICONS)[number];
 const isIcon = (v: unknown): v is IconName => typeof v === 'string' && (ICONS as readonly string[]).includes(v);
 
-// The theme's pattern and a plate with a sprig and a bean on it, in the store's colours (decorative).
+// The theme's pattern and a plate with a sprig and a bean on it, in the store's colors (decorative).
 function Art({ id }: { id: string }) {
   return (
     <div className="hero-art" aria-hidden="true">

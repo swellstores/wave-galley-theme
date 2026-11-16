@@ -2,7 +2,7 @@ import { useId } from 'react';
 import type { ProductData, ProductList, SiteInfo, Translate } from 'ui-kit';
 import { Container, Eyebrow, Heading, Icon, Price, sectionColours } from 'ui-kit';
 
-// Gift cards: the store's own gift card product (Swell's gift card type), drawn as a card in the store's colours with
+// Gift cards: the store's own gift card product (Swell's gift card type), drawn as a card in the store's colors with
 // the store's name, its amounts (the product's first option's values, else its price) and a link to choose one. The
 // product is the one picked here, else the first gift card among the list (by default the store's featured products).
 // Nothing when the store sells no gift card.
@@ -17,9 +17,9 @@ export const schema = {
     { id: 'button_label', type: 'text', label: 'Button label', default: 'Choose an amount' },
     { id: 'layout', type: 'select', label: 'Card side', options: ['left', 'right'], default: 'left' },
     { id: 'tone', type: 'select', label: 'Background', options: ['page', 'oat', 'paper'], default: 'page' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 
