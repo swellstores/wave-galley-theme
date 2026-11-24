@@ -489,12 +489,16 @@
   "footer": {
     "$label": "Footer",
     "$notes": {
-      "currency": "Currency picker label in the footer",
-      "change_currency": "Button that changes the currency in the footer",
+      "currency": "Currency heading in the language and currency switcher (footer, and the header when shown)",
+      "change_currency": "Button that changed the currency in the footer (no longer shown: the switcher changes it in one click)",
       "payment_methods": "Payment methods list name in the footer (screen readers)",
-      "powered_by": "Credit in the footer's bottom line, a link to swell.is (empty: no credit)"
+      "powered_by": "Credit in the footer's bottom line, a link to swell.is (empty: no credit)",
+      "language": "Language heading in the language and currency switcher (footer, and the header when shown)",
+      "localization": "Name of the language and currency switcher, for screen readers"
     },
     "currency": "Currency",
+    "language": "Language",
+    "localization": "Language and currency",
     "change_currency": "Change",
     "payment_methods": "Payment methods",
     "powered_by": "Powered by Swell"

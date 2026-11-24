@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import { CartLink, Container, Icon, NavMenu, Notice, sectionColours } from 'ui-kit';
+import { CartLink, Container, Icon, LocalizationMenu, NavMenu, Notice, sectionColours } from 'ui-kit';
 import type { MenuData, SiteInfo, Translate } from 'ui-kit';
 
 export const schema = {
@@ -8,6 +8,9 @@ export const schema = {
     { id: 'menu', type: 'menu', label: 'Menu', default: 'main_menu' },
     { id: 'layout', type: 'select', label: 'Layout', options: ['left', 'centered'], default: 'left' },
     { id: 'over_hero', type: 'select', label: 'Over the home page\'s first section (a full-width hero image)', options: ['no', 'yes'], default: 'no' },
+    // the shopper's language and currency switcher, here too (the footer always has it); shown only to stores with two or
+    // more languages or currencies
+    { id: 'localization', type: 'select', label: 'Language and currency switcher', options: ['hide', 'show'], default: 'hide' },
     { id: 'menu_label', type: 'text', label: 'Menu button label', retired: true },
     { id: 'search_label', type: 'text', label: 'Search label', retired: true },
     { id: 'account_label', type: 'text', label: 'Account label', retired: true },
@@ -25,7 +28,7 @@ export const schema = {
 
 type Props = {
   t: Translate;
-  menu?: MenuData | null; layout?: string; over_hero?: string; background_colour?: string; text_colour?: string; accent_colour?: string;  site?: SiteInfo; blocks: ReactElement[];
+  menu?: MenuData | null; layout?: string; over_hero?: string; localization?: string; background_colour?: string; text_colour?: string; accent_colour?: string;  site?: SiteInfo; blocks: ReactElement[];
 };
 
 // A text's width at 16 px, generously: 16 px a CJK or other full-width character, 20 an emoji, 10.5 a capital, 8 any
@@ -93,7 +96,7 @@ export const styles = `
 @media (min-width: 901px) { & { --hdr-logo-shrink: 0; } & .uk-menu-list > li > .uk-nav-link { white-space: nowrap; } }
 `;
 
-export default function Header({ t, menu, site, blocks, layout, over_hero, ...colours }: Props) {
+export default function Header({ t, menu, site, blocks, layout, over_hero, localization, ...colours }: Props) {
   const name = site?.store.name ?? '';
   const logo = site?.brand.logo ?? null;
   const width = site?.brand.logo_width ?? null;
@@ -126,6 +129,9 @@ export default function Header({ t, menu, site, blocks, layout, over_hero, ...co
       <Icon name="search" size={20} />
     </button>
   );
+  const switcher = localization === 'show' ? (
+    <span className="uk-hide-sm"><LocalizationMenu site={site} align="end" labels={{ language: t('footer.language'), currency: t('footer.currency'), label: t('footer.localization') }} /></span>
+  ) : null;
   const accountLink = account ? (
     <a href="/account" aria-label={t('account.title') || 'Account'} style={{ display: 'inline-grid', placeItems: 'center', width: 'clamp(32px, 10vw, 40px)', height: 40, borderRadius: 'var(--uk-radius-pill)', color: 'var(--uk-color-ink)' }}>
       <Icon name="user" size={20} />
@@ -156,6 +162,7 @@ export default function Header({ t, menu, site, blocks, layout, over_hero, ...co
               {centered ? logoLink : <div className={fold || undefined} style={{ display: 'flex', alignItems: 'center', minWidth: 0 }}><NavMenu menu={menu} label={t('navigation.menu')}>{blocks.map((b) => <li key={b.key}>{b}</li>)}</NavMenu></div>}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4 }}>
                 {centered ? null : <form action="/search" role="search" aria-label={t('search.search') || 'Search'} style={{ display: 'flex', alignItems: 'center' }}>{searchButton}</form>}
+                {switcher}
                 {accountLink}
                 <CartLink label={t('cart.title')} />
               </div>
@@ -193,6 +200,7 @@ export default function Header({ t, menu, site, blocks, layout, over_hero, ...co
                   <Icon name="search" size={20} />
                 </button>
               </form>
+              {switcher}
               {account ? (
                 <a href="/account" aria-label={t('account.title') || 'Account'} style={{ display: 'inline-grid', placeItems: 'center', width: 'clamp(32px, 10vw, 40px)', height: 40, borderRadius: 'var(--uk-radius-pill)', color: 'var(--uk-color-ink)' }}>
                   <Icon name="user" size={20} />

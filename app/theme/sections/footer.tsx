@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import { Container, Field, Icon, LocalizationForm, NewsletterFields, newsletterOpen, Notice, PaymentIcons, paymentMarks, safeUrl, sectionColours, telHref } from 'ui-kit';
+import { Container, Field, Icon, LocalizationMenu, NewsletterFields, newsletterOpen, Notice, PaymentIcons, paymentMarks, safeUrl, sectionColours, telHref } from 'ui-kit';
 import type { MenuData, MenuItem, SiteInfo, Translate } from 'ui-kit';
 
 export const schema = {
@@ -108,7 +108,8 @@ export default function Footer({ t, menu, layout, brand, show_payments, show_ema
   const payments = show_payments === 'hide' ? [] : paymentMarks(store?.payment_methods);
   const credit = t('footer.powered_by');
   const signup = newsletter === 'show' && newsletterOpen(site);
-  const currencies = (store?.currencies ?? []).length >= 2;
+  // the shopper's language and currency switcher: a store with two or more languages or currencies
+  const currencies = (store?.currencies ?? []).length >= 2 || (site?.languages ?? []).length >= 2;
   // nothing to show (an empty store, nothing typed in): no footer at all
   const shown = name || tagline || note || contact.email || contact.phone || currencies || items.length || blocks.length || signup || policies.length || links.length || payments.length;
   if (!shown) return null;
@@ -143,7 +144,7 @@ export default function Footer({ t, menu, layout, brand, show_payments, show_ema
                 ) : null}
               </address>
             ) : null}
-            <LocalizationForm site={site} label={t('footer.currency')} submit={t('footer.change_currency')} />
+            <LocalizationMenu site={site} up labels={{ language: t('footer.language'), currency: t('footer.currency'), label: t('footer.localization') }} />
           </div>
           {items.length || blocks.length ? (
             <nav aria-label={menu?.name || undefined} style={{ display: centered ? 'flex' : 'grid', flexWrap: centered ? 'wrap' : undefined, justifyContent: centered ? 'center' : undefined, gridTemplateColumns: centered ? undefined : 'repeat(auto-fit, minmax(140px, 1fr))', gap: 'var(--uk-space-6)' }}>
