@@ -1,42 +1,25 @@
 {
-	"id": "galley",
-	"name": "Galley",
-	"type": "theme",
-	"version": "1.0.4",
-	"description": "A warm theme for coffee roasters, bakeries and specialty food shops",
-	"support_email": "support@swell.is",
-	"documentation_url": "https://developers.swell.is/app-guides/wave",
-	"preview_src": "assets/preview.png",
-	"preview_mobile_src": "assets/preview-mobile.png",
-	"theme": {
-		"storefront": {
-			"app": "wave"
-		},
-		"listing": {
-			"industries": [
-				"food_drink"
-			],
-			"styles": [
-				"warm"
-			],
-			"features": [
-				"subscriptions",
-				"menu",
-				"pickup",
-				"locations",
-				"quick_add",
-				"filters",
-				"gift_cards",
-				"ingredients",
-				"journal"
-			],
-			"catalog_sizes": [
-				"few",
-				"some"
-			],
-			"best_for": "Coffee roasters, bakeries and specialty food shops with pickup and subscriptions",
-			"demo_url": "https://wrenfold-demo--v3fxt2sd--preview.swell.store/__demo"
-		},
-		"apps": []
-	}
+  "id": "galley",
+  "name": "Galley",
+  "type": "theme",
+  "version": "1.0.4",
+  "description": "A warm theme for coffee roasters, bakeries and specialty food shops",
+  "support_email": "support@swell.is",
+  "documentation_url": "https://developers.swell.is/app-guides/wave",
+  "preview_src": "assets/preview.png",
+  "preview_mobile_src": "assets/preview-mobile.png",
+  "theme": {
+    "storefront": {
+      "app": "wave"
+    },
+    "listing": {
+      "industries": ["food_drink"],
+      "styles": ["warm"],
+      "features": ["subscriptions", "menu", "pickup", "locations", "quick_add", "filters", "gift_cards", "ingredients", "journal"],
+      "catalog_sizes": ["few", "some"],
+      "best_for": "Coffee roasters, bakeries and specialty food shops with pickup and subscriptions",
+      "demo_url": "https://wrenfold-demo--v3fxt2sd--preview.swell.store/__demo"
+    },
+    "apps": []
+  }
 }

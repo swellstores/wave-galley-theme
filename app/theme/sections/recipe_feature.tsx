@@ -4,7 +4,8 @@ import { Container, DateText, Eyebrow, Heading, Icon, Image, SellList, sectionCo
 // From the kitchen: the store's latest post (a recipe, a brew guide, a note from the bakery) large, with its photo, date,
 // title and summary, the products the merchant picks for it beside it, each with a one-click add ("Shop the
 // ingredients", switched on here), and the next posts below as small cards. Posts and products come from the store (a
-// blog, or the latest posts; picked products). Nothing without a post.
+// blog, or the latest posts; picked products). Nothing without a post. A post without a photo gets the theme's placeholder
+// art in its media box, in the store's colors, like every other image box (2026-11-23 usability test: a plain block).
 export const schema = {
   label: 'Recipe and journal feature',
   fields: [
@@ -26,7 +27,7 @@ export const styles = `
 & .rf-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: var(--uk-space-6); }
 & .rf-main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--uk-space-7); align-items: start; }
 & .rf-photo { display: block; aspect-ratio: 4 / 3; border-radius: var(--uk-radius-lg); }
-& .rf-art { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: var(--uk-radius-lg); background: var(--uk-color-accent-soft); color: var(--uk-color-accent); }
+& .rf-art { aspect-ratio: 4 / 3; border-radius: var(--uk-radius-lg); }
 & .rf-date { margin: 0 0 var(--uk-space-2); font-size: var(--uk-text-sm); color: var(--uk-color-text-muted); }
 & .rf-title { margin: 0 0 var(--uk-space-3); font-family: var(--uk-font-heading); font-size: var(--uk-heading-md); font-weight: 600; line-height: 1.15; }
 & .rf-title a, & .rf-card-title a { color: var(--uk-color-heading); text-decoration: none; }
@@ -78,7 +79,7 @@ export default function RecipeFeature(p: Props) {
           {first.image ? (
             <a className="uk-media rf-photo" href={first.url} tabIndex={-1} aria-hidden="true"><Image image={first.image} alt="" sizes="(max-width: 900px) calc(100vw - 48px), 600px" /></a>
           ) : (
-            <div className="rf-art" aria-hidden="true"><Icon name="leaf" size={56} /></div>
+            <div className="uk-media rf-art" aria-hidden="true"><span className="uk-media-icon" style={{ display: 'inline-grid', color: 'var(--uk-color-accent)' }}><Icon name="leaf" size={56} /></span></div>
           )}
           <div>
             {first.published_at ? <p className="rf-date"><DateText iso={first.published_at} locale={p.site?.locale} /></p> : null}
