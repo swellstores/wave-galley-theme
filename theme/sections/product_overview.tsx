@@ -79,7 +79,7 @@ export const styles = `
 & .po-box .uk-product-info > div:not([data-block]):not(.uk-product-rows) { display: grid; gap: var(--uk-space-4); }
 & .po-box .uk-product-info > div:not([data-block]) > [data-block]:empty, & .po-box .uk-product-info > div:not([data-block]):not(:has(> [data-block]:not(:empty))) { display: none; }
 & .po-box .uk-product-trail { margin-bottom: 0; }
-& .po-box [data-block-type="product_title"] > .uk-heading { margin: 0 !important; }
+& .po-box [data-block-type="product_title"] > .uk-heading { margin: 0; }
 & .po-box .uk-product-info > [data-block-type="product_price"] ~ :is([data-block-type="variant_picker"], [data-block-type="purchase_options"], [data-block-type="product_addons"], [data-block-type="product_quantity"], [data-block-type="add_to_cart"]) { margin-top: calc(var(--uk-space-5) - var(--uk-space-4)); }
 & .po-noqty [data-block-type="product_quantity"] { display: none !important; }
 & .po-box [data-block-type="pickup_note"] { gap: var(--uk-space-4); }

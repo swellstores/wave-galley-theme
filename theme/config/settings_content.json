@@ -39,7 +39,7 @@
       "label": "Product page",
       "fields": [
         {
-          "id": "purchase_default", "label": "Chosen first when a product sells both ways", "type": "radio", "default": "subscription",
+          "id": "purchase_default", "label": "Chosen first when a product sells both ways", "type": "radio", "default": "subscription", "retired": true,
           "options": [
             { "value": "subscription", "label": "Subscribe" },
             { "value": "standard", "label": "Buy once" }
