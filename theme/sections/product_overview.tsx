@@ -1,44 +1,61 @@
 import type { ReactElement } from 'react';
-import type { ProductData, ProductList, SiteInfo, Translate } from 'ui-kit';
-import { Breadcrumbs, Container, Heading, Icon, Image, ProductForm, RichText, SellList } from 'ui-kit';
+import type { ProductData, SiteInfo, Translate } from 'ui-kit';
+import { Container, Icon, Image, pricesHiddenFor, ProductInfo } from 'ui-kit';
 
 // A food product's page top: its photos beside a buy box made for food. Everything about the product comes from the
-// store: name, photos, price and options, subscription plans (Subscribe chosen first when it has them), the line under
-// the name and the diet tags (two attributes the merchant names), "Pickup only" (a product tag the merchant names, with
-// the merchant's line about collecting), its up-sells ("Goes well with", one-click add), its cross-sells as add-ons in
-// the form, its description, bundle items, ingredients and allergens (two attributes, folded), then the merchant's own
-// promises and notes for every product. The photo switch, variant prices and the cart drawer are the platform's (the
-// ui-kit hooks). Only the page's own product gets the page's h1 and the primary form. Nothing without a product.
-// The theme's own settings (site.theme_settings): the diet tags', tasting notes' and pickup tag's names, the choice made
-// first, the quantity box, and the store's order cutoff line, shown under the form as the merchant wrote it.
+// store. The buy box is blocks (2026-11-25), in the order the merchant sets: by default the trail, the name, the
+// tasting line and the diet tags (two attributes the theme settings name), the rating (a reviews app's), the price,
+// options, purchase choices (the theme setting's choice first: Subscribe unless set otherwise), its cross-sells as
+// add-ons, the quantity and buy buttons (one product form wherever they sit: ui-kit ProductInfo), the store's order
+// cutoff line and "Pickup only" (a product tag the theme setting names, with the merchant's line about collecting), its
+// up-sells ("Goes well with", one-click add), the description, bundle items, then folds for ingredients and allergens
+// (two attributes); promises, notes (collapsible rows), text and app blocks go anywhere. The buy buttons can be hidden,
+// never removed. The photo switch, variant prices and the cart drawer are the platform's (the ui-kit hooks). Only the
+// page's own product gets the page's h1 and the primary form. The theme setting "Quantity box" still hides the
+// Quantity block. Nothing but the blocks without a product. The retired fields are what blocks hold now; a template
+// from before blocks gets the default blocks and its old values for them are not shown.
 export const schema = {
   label: 'Product (photos and buy box)',
   fields: [
     { id: 'product', type: 'product', label: 'Product', default: 'current' },
-    { id: 'pairs', type: 'product_list', label: 'Goes well with (the product\'s up-sells)', max: 4, default: { from: 'up_sells', limit: 3 } },
-    { id: 'addons', type: 'product_list', label: 'Add-ons in the form (the product\'s cross-sells)', max: 2, default: { from: 'cross_sells', limit: 2 } },
-    { id: 'ingredients_attribute', type: 'text', label: 'Ingredients: product attribute', default: 'Ingredients' },
-    { id: 'allergens_attribute', type: 'text', label: 'Allergens: product attribute', default: 'Allergens' },
-    { id: 'pickup_text', type: 'text', label: 'Line for pickup-only items', default: 'Collect it from our shop.' },
-    { id: 'pickup_href', type: 'url', label: 'Link for pickup-only items (your shops)', default: '/#visit' },
+    { id: 'pairs', type: 'product_list', label: 'Goes well with (the product\'s up-sells)', max: 4, retired: true },
+    { id: 'addons', type: 'product_list', label: 'Add-ons in the form (the product\'s cross-sells)', max: 2, retired: true },
+    { id: 'ingredients_attribute', type: 'text', label: 'Ingredients: product attribute', retired: true },
+    { id: 'allergens_attribute', type: 'text', label: 'Allergens: product attribute', retired: true },
+    { id: 'pickup_text', type: 'text', label: 'Line for pickup-only items', retired: true },
+    { id: 'pickup_href', type: 'url', label: 'Link for pickup-only items (your shops)', retired: true },
     {
-      id: 'points', type: 'list', label: 'Promises on every product (your own)', max: 4,
+      id: 'points', type: 'list', label: 'Promises on every product (your own)', max: 4, retired: true,
       item: [
         { id: 'icon', type: 'select', label: 'Icon', options: ['leaf', 'clock', 'truck', 'heart', 'check', 'gift'], default: 'check' },
         { id: 'text', type: 'text', label: 'Text' },
       ],
-      default: [],
     },
     {
-      id: 'details', type: 'list', label: 'Notes on every product (storage, shipping; put product facts in Swell)', max: 6,
+      id: 'details', type: 'list', label: 'Notes on every product (storage, shipping; put product facts in Swell)', max: 6, retired: true,
       item: [
         { id: 'title', type: 'text', label: 'Title' },
         { id: 'body', type: 'textarea', label: 'Text' },
       ],
-      default: [],
     },
   ],
-  blocks: { types: ['text'], max: 4 },
+  blocks: {
+    types: [
+      'product_breadcrumbs', 'product_title', 'tasting_line', 'product_rating', 'diet_tags', 'product_price', 'variant_picker', 'purchase_choice', 'product_addons',
+      'product_quantity', 'add_to_cart', 'pickup_note', 'goes_well', 'promises', 'product_description', 'bundle_items', 'food_facts', 'collapsible_row',
+      'text', 'app_block',
+    ],
+    max: 30,
+    default: [
+      { type: 'product_breadcrumbs' }, { type: 'product_title' }, { type: 'tasting_line' }, { type: 'product_rating' }, { type: 'diet_tags' },
+      { type: 'product_price' }, { type: 'variant_picker' }, { type: 'purchase_choice' }, { type: 'product_addons', props: { products: { from: 'cross_sells', limit: 2 } } },
+      { type: 'product_quantity' }, { type: 'add_to_cart' },
+      { type: 'pickup_note', props: { pickup_text: 'Collect it from our shop.', pickup_href: '/#visit' } },
+      { type: 'goes_well', props: { products: { from: 'up_sells', limit: 3 } } }, { type: 'product_description' }, { type: 'bundle_items' },
+      { type: 'food_facts', props: { ingredients_attribute: 'Ingredients', allergens_attribute: 'Allergens' } },
+    ],
+    required: ['add_to_cart'],
+  },
 } as const;
 
 export const styles = `
@@ -49,8 +66,13 @@ export const styles = `
 & .po-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
 & .po-thumb { display: block; aspect-ratio: 1 / 1; border-radius: var(--uk-radius-sm); box-shadow: inset 0 0 0 2px transparent; }
 & .po-thumb[aria-current="true"] { box-shadow: 0 0 0 2px var(--uk-color-accent); }
-& .po-box { display: grid; gap: var(--uk-space-4); }
-& .po-box > .uk-heading { margin: 0; }
+& .po-box .uk-product-info > div:not([data-block]):not(.uk-product-rows) { display: grid; gap: var(--uk-space-4); }
+& .po-box .uk-product-info > div:not([data-block]) > [data-block]:empty, & .po-box .uk-product-info > div:not([data-block]):not(:has(> [data-block]:not(:empty))) { display: none; }
+& .po-box [data-block-type="product_breadcrumbs"] > div { margin-bottom: 0 !important; }
+& .po-box [data-block-type="product_title"] > .uk-heading { margin: 0 !important; }
+& .po-box .uk-product-info > [data-block-type="product_price"] ~ :is([data-block-type="variant_picker"], [data-block-type="purchase_choice"], [data-block-type="purchase_options"], [data-block-type="product_addons"], [data-block-type="product_quantity"], [data-block-type="add_to_cart"]) { margin-top: calc(var(--uk-space-5) - var(--uk-space-4)); }
+& .po-noqty [data-block-type="product_quantity"] { display: none !important; }
+& .po-box [data-block-type="pickup_note"] { gap: var(--uk-space-4); }
 & .po-box .uk-plans { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); padding-left: 0; gap: 8px; }
 & .po-box .uk-plans > .uk-check { align-items: flex-start; padding: 10px 12px; border-radius: var(--uk-radius-sm); box-shadow: inset 0 0 0 1px var(--uk-color-line-strong); background: var(--uk-color-surface); }
 & .po-box .uk-plans > .uk-check:has(input:checked) { box-shadow: inset 0 0 0 2px var(--uk-color-accent); background: var(--uk-color-accent-soft); }
@@ -59,8 +81,8 @@ export const styles = `
 & .po-notes { margin: -4px 0 0; font-size: var(--uk-text-lg); color: var(--uk-color-text-muted); }
 & .po-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 & .po-tag { display: inline-flex; align-items: center; min-height: 26px; padding: 0 11px; border-radius: var(--uk-radius-pill); background: color-mix(in srgb, var(--uk-color-highlight) 12%, var(--uk-color-bg)); color: var(--uk-color-highlight); font-size: 13px; font-weight: 700; }
-& .po-rating { display: flex; align-items: center; gap: 10px; margin: -4px 0 0; font-size: var(--uk-text-sm); color: var(--uk-color-text-muted); }
-& .po-rating > span:first-child { display: inline-flex; gap: 2px; color: var(--uk-color-highlight); }
+& .po-box [data-block-type="product_rating"] .uk-stars { display: inline-flex; gap: 2px; color: var(--uk-color-highlight); }
+& .po-box [data-block-type="product_rating"] .uk-stars svg[fill="none"] { display: none; }
 & .po-box .uk-product-price { font-size: var(--uk-text-xl); }
 & .po-pickup { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; align-items: center; margin: 0; padding: var(--uk-space-3) var(--uk-space-4); border-radius: var(--uk-radius-md); background: var(--uk-color-accent-soft); color: var(--uk-color-accent-strong); font-size: var(--uk-text-sm); }
 & .po-pickup .uk-icon { grid-row: span 2; }
@@ -69,13 +91,14 @@ export const styles = `
 & .po-cutoff { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--uk-text-sm); font-weight: 700; color: var(--uk-color-ink); }
 & .po-cutoff .uk-icon { flex: none; color: var(--uk-color-accent-text, var(--uk-color-accent)); }
 & .po-sub { margin: 0 0 var(--uk-space-3); font-size: var(--uk-text-sm); font-weight: 800; color: var(--uk-color-heading); }
-& .po-points { display: grid; gap: var(--uk-space-3); margin: 0; padding: var(--uk-space-4); border-radius: var(--uk-radius-md); background: var(--uk-color-muted-bg); list-style: none; font-size: var(--uk-text-sm); color: var(--uk-color-ink); }
-& .po-points li { display: flex; align-items: center; gap: 10px; }
-& .po-points .uk-icon { color: var(--uk-color-accent-text, var(--uk-color-accent)); }
-& .po-desc { color: var(--uk-color-text-muted); }
-& .po-desc > :last-child { margin-bottom: 0; }
+& .po-box [data-block-type="promises"] ul { color: var(--uk-color-ink) !important; }
+& .po-box [data-block-type="promises"] li > span { color: var(--uk-color-accent-text, var(--uk-color-accent)) !important; }
+& .po-box [data-block-type="product_description"] > div { font-size: inherit !important; }
+& .po-box [data-block-type="product_description"] > div > :last-child { margin-bottom: 0; }
 & .po-folds { border-top: 1px solid var(--uk-color-line); }
-& .po-bundle { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+& .po-box .uk-product-info > [data-block-type="food_facts"]:not(:empty) + .uk-product-rows { margin-top: calc(-1 * var(--uk-space-4)); border-top: 0; }
+& .po-box [data-block-type="bundle_items"] h2 { margin-bottom: var(--uk-space-3) !important; font-weight: 800 !important; }
+& .po-box [data-block-type="bundle_items"] ul { font-size: inherit !important; }
 @media (prefers-reduced-motion: no-preference) { & .po-thumb, & .po-box .uk-plans > .uk-check { transition: box-shadow .2s ease, background-color .2s ease; } }
 @media (max-width: 900px) {
   & .po-grid { grid-template-columns: minmax(0, 1fr); }
@@ -86,22 +109,9 @@ export const styles = `
 `;
 
 type Props = {
-  blocks?: ReactElement[]; // core text blocks, under the buy box
-  t: Translate; site?: SiteInfo; product?: ProductData | null; pairs?: ProductList | null; addons?: ProductList | null;
-  ingredients_attribute?: string; allergens_attribute?: string; pickup_text?: string;
-  pickup_href?: string; points?: { icon?: string; text?: string }[]; details?: { title?: string; body?: string }[];
+  blocks?: ReactElement[]; // the buy box's blocks
+  t: Translate; site?: SiteInfo; product?: ProductData | null;
 };
-const ICONS = ['leaf', 'clock', 'truck', 'heart', 'check', 'gift'] as const;
-type IconName = (typeof ICONS)[number];
-const isIcon = (v: unknown): v is IconName => typeof v === 'string' && (ICONS as readonly string[]).includes(v);
-const norm = (s: string | undefined) => (s ?? '').trim().toLowerCase();
-function attr(p: ProductData, name: string | undefined, listed = false): string[] {
-  const n = norm(name);
-  if (!n) return [];
-  const a = (Array.isArray(p.attributes) ? p.attributes : []).find((x) => x && norm(x.name) === n);
-  const values = a && Array.isArray(a.values) ? a.values.filter((v): v is string => typeof v === 'string' && !!v.trim()).map((v) => v.trim()) : [];
-  return listed ? values.flatMap((v) => v.split(/\s*[,;·]\s*/)).filter(Boolean).slice(0, 10) : values;
-}
 
 export default function ProductOverview(p: Props) {
   const { t } = p;
@@ -110,36 +120,7 @@ export default function ProductOverview(p: Props) {
   const own = p.site?.page.kind === 'product' && item.url === p.site.page.path;
   const main = item.selected?.image ?? item.image;
   const photos = Array.isArray(item.images) ? item.images : [];
-  // the theme's settings (every one, defaults filled in); a value of the wrong kind, or none, is the default
-  const ts = p.site?.theme_settings ?? {};
-  const words = (id: string, fallback: string) => {
-    const v = ts[id];
-    return typeof v === 'string' ? v : fallback;
-  };
-  const tagsAttribute = words('diet_attribute', 'Dietary');
-  const pickupTag = words('pickup_tag', 'pickup-only');
-  const cutoff = words('order_cutoff', '').trim();
-  const notes = attr(item, words('notes_attribute', 'Tasting notes'), true);
-  const tags = attr(item, tagsAttribute, true);
-  const ingredients = attr(item, p.ingredients_attribute);
-  const allergens = attr(item, p.allergens_attribute);
-  const pickup = !!norm(pickupTag) && (Array.isArray(item.tags) ? item.tags : []).some((x) => norm(x) === norm(pickupTag));
-  const points = (p.points ?? []).filter((x) => x && x.text);
-  const details = (p.details ?? []).filter((d) => d && (d.title || d.body));
-  const rating = item.rating && t('product.rating') ? item.rating : null;
-  const labels = {
-    add: t('product.add_to_cart'), sold_out: t('product.sold_out'), unavailable: t('product.unavailable'), preorder: t('product.preorder'), backorder: t('product.backorder'),
-    was: t('product.was'), now: t('product.now'), quantity: ts.quantity_box === false ? '' : t('common.quantity'), purchase: t('product.purchase_options'), one_time: t('product.one_time'),
-    subscribe: t('product.subscribe'), trial: t('product.trial'), save: (percent: number) => t('product.save', { percent }),
-    delivered: (every: string) => t('product.delivered', { every }), billed: (every: string) => t('product.billed', { every }),
-    payments: (count: number) => t('product.payments', { count }), trial_then: (days: string, price: string) => t('product.trial_then', { days, price }),
-    promise: t('product.promise'), addons: t('product.addons'), addon: (name: string, price: string) => t('product.addon', { name, price }),
-  };
-  const folds = [
-    ingredients.length && t('product_page.ingredients') ? { title: t('product_page.ingredients'), body: ingredients.join(', ') } : null,
-    allergens.length && t('product_page.allergens') ? { title: t('product_page.allergens'), body: allergens.join(', ') } : null,
-    ...details.map((d) => ({ title: d.title ?? '', body: d.body ?? '' })),
-  ].filter((x): x is { title: string; body: string } => !!x);
+  const hidden = pricesHiddenFor(p.site, t('product.sign_in_prices'), { label: t('product.prices_pending'), href: p.site?.theme_settings?.apply_page });
   const photoName = (i: number, alt: string | undefined) => (alt && alt !== item.name ? alt : t('product.photo', { number: i + 1 }) || `${item.name} ${i + 1}`);
   return (
     <section className="po">
@@ -161,68 +142,8 @@ export default function ProductOverview(p: Props) {
               </ul>
             ) : null}
           </div>
-          <div className="po-box">
-            <Breadcrumbs items={[t('navigation.home') ? { name: t('navigation.home'), url: '/' } : null, item.category, { name: item.name, url: item.url }]} label={t('navigation.breadcrumb')} />
-            <Heading level={own ? 1 : 2} size="xl">{item.name}</Heading>
-            {notes.length ? <p className="po-notes">{notes.join(' · ')}</p> : null}
-            {rating ? (
-              <p className="po-rating">
-                <span aria-hidden="true">{Array.from({ length: Math.round(Math.min(5, Math.max(0, rating.average))) }, (_, i) => <Icon key={i} name="star" size={16} />)}</span>
-                <span>{t('product.rating', { average: String(Math.round(rating.average * 10) / 10), count: String(rating.count) })}</span>
-              </p>
-            ) : null}
-            {tags.length ? (
-              <ul className="po-tags" aria-label={tagsAttribute || undefined}>
-                {tags.map((x) => <li key={x} className="po-tag">{x}</li>)}
-              </ul>
-            ) : null}
-            <ProductForm
-              product={item} labels={labels} primary={own} locale={p.site?.locale} addons={p.addons}
-              purchaseDefault={ts.purchase_default === 'standard' ? 'standard' : 'subscription'}
-            />
-            {p.blocks}
-            {cutoff ? <p className="po-cutoff"><Icon name="clock" size={18} /><span>{cutoff}</span></p> : null}
-            {pickup && t('menu.pickup_only') ? (
-              <p className="po-pickup">
-                <Icon name="pin" size={22} />
-                <strong>{t('menu.pickup_only')}</strong>
-                <span>
-                  {p.pickup_text}
-                  {p.pickup_text && p.pickup_href && t('product_page.see_shops') ? ' ' : null}
-                  {p.pickup_href && t('product_page.see_shops') ? <a href={p.pickup_href}>{t('product_page.see_shops')}</a> : null}
-                </span>
-              </p>
-            ) : null}
-            {p.pairs?.items?.length ? (
-              <div>
-                {t('product_page.goes_well') ? <h2 className="po-sub">{t('product_page.goes_well')}</h2> : null}
-                <SellList list={p.pairs} labels={{ add: t('product.quick_add'), choose: t('product.choose'), was: t('product.was'), now: t('product.now'), sold_out: t('product.sold_out') }} />
-              </div>
-            ) : null}
-            {points.length ? (
-              <ul className="po-points">
-                {points.map((x, i) => <li key={i}><Icon name={isIcon(x.icon) ? x.icon : 'check'} size={18} />{x.text}</li>)}
-              </ul>
-            ) : null}
-            {item.description.length ? <div className="po-desc"><RichText value={item.description} /></div> : null}
-            {item.bundle.length && t('product.bundle') ? (
-              <div>
-                <h2 className="po-sub">{t('product.bundle')}</h2>
-                <ul className="po-bundle">
-                  {item.bundle.map((b, i) => <li key={i}>{`${b.quantity} × `}{b.url ? <a href={b.url} style={{ color: 'inherit', textUnderlineOffset: 3 }}>{b.name}</a> : b.name}</li>)}
-                </ul>
-              </div>
-            ) : null}
-            {folds.length ? (
-              <div className="po-folds">
-                {folds.map((d, i) => (
-                  <details key={i} className="uk-disclosure">
-                    <summary>{d.title}<Icon name="chevron" size={18} /></summary>
-                    <p style={{ whiteSpace: 'pre-line' }}>{d.body}</p>
-                  </details>
-                ))}
-              </div>
-            ) : null}
+          <div className={p.site?.theme_settings?.quantity_box === false ? 'po-box po-noqty' : 'po-box'}>
+            <ProductInfo product={item} primary={own} locale={p.site?.locale} pricesHidden={hidden} blocks={p.blocks} style={{ gap: 'var(--uk-space-4)' }} />
           </div>
         </div>
       </Container>

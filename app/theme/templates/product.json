@@ -5,22 +5,106 @@
       "id": "overview",
       "type": "product_overview",
       "props": {
-        "product": "current",
-        "pairs": {
-          "from": "up_sells",
-          "limit": 3
+        "product": "current"
+      },
+      "blocks": [
+        {
+          "id": "product_breadcrumbs",
+          "type": "product_breadcrumbs",
+          "props": {}
         },
-        "addons": {
-          "from": "cross_sells",
-          "limit": 2
+        {
+          "id": "product_title",
+          "type": "product_title",
+          "props": {}
         },
-        "ingredients_attribute": "Ingredients",
-        "allergens_attribute": "Allergens",
-        "pickup_text": "Collect it from our shop.",
-        "pickup_href": "/#visit",
-        "points": [],
-        "details": []
-      }
+        {
+          "id": "tasting_line",
+          "type": "tasting_line",
+          "props": {}
+        },
+        {
+          "id": "product_rating",
+          "type": "product_rating",
+          "props": {}
+        },
+        {
+          "id": "diet_tags",
+          "type": "diet_tags",
+          "props": {}
+        },
+        {
+          "id": "product_price",
+          "type": "product_price",
+          "props": {}
+        },
+        {
+          "id": "variant_picker",
+          "type": "variant_picker",
+          "props": {}
+        },
+        {
+          "id": "purchase_choice",
+          "type": "purchase_choice",
+          "props": {}
+        },
+        {
+          "id": "product_addons",
+          "type": "product_addons",
+          "props": {
+            "products": {
+              "from": "cross_sells",
+              "limit": 2
+            }
+          }
+        },
+        {
+          "id": "product_quantity",
+          "type": "product_quantity",
+          "props": {}
+        },
+        {
+          "id": "add_to_cart",
+          "type": "add_to_cart",
+          "props": {}
+        },
+        {
+          "id": "pickup_note",
+          "type": "pickup_note",
+          "props": {
+            "pickup_text": "Collect it from our shop.",
+            "pickup_href": "/#visit"
+          }
+        },
+        {
+          "id": "goes_well",
+          "type": "goes_well",
+          "props": {
+            "products": {
+              "from": "up_sells",
+              "limit": 3
+            }
+          }
+        },
+        {
+          "id": "product_description",
+          "type": "product_description",
+          "props": {}
+        },
+        {
+          "id": "bundle_items",
+          "type": "bundle_items",
+          "props": {}
+        },
+        {
+          "id": "food_facts",
+          "type": "food_facts",
+          "props": {
+            "ingredients_attribute": "Ingredients",
+            "allergens_attribute": "Allergens"
+          }
+        }
+      ]
     },
     {
       "id": "tasting",
