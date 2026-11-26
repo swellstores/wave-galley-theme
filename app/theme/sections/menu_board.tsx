@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
 import type { ProductData, ProductList, SiteInfo, Translate } from 'ui-kit';
-import { Container, Eyebrow, Heading, Icon, Image, Price, QuickAdd, sectionColours, safeUrl } from 'ui-kit';
+import { Container, Eyebrow, Heading, Icon, Image, Price, QuickAdd, sectionColours, safeUrl, Stars } from 'ui-kit';
 
 // A counter menu: up to four named groups (Coffee, Pastries, Breads, Cakes), each its own list of the store's products
 // (a category, picked products, the newest or best selling), side by side on wide screens. Each item: a small round
 // photo, its name, a dotted leader and the price, the line under the name (a product attribute the merchant names, e.g.
-// Tasting notes, else the start of its description), its diet tags (another attribute, e.g. Dietary), "Subscribe & save"
+// Tasting notes, else the start of its description), its rating (a reviews app's), its diet tags (another attribute, e.g. Dietary), "Subscribe & save"
 // (its own plans), "Pickup only" (a product tag the merchant names), and a quick add, or "Sold out". The first group
 // always shows; groups 2 to 4 show once they have a name (so an unused group stays out, even where the editor fills an
 // unset list with samples). A group with no products is left out; nothing at all without products. The attribute and
@@ -50,6 +50,7 @@ export const styles = `
 & .mb-body { display: grid; gap: 4px; min-width: 0; }
 & .mb-sub { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
 & .mb-info { display: grid; gap: 6px; flex: 1 1 220px; min-width: 0; }
+& .mb-stars { display: flex; align-items: center; gap: 6px; margin: 0; font-size: var(--uk-text-xs); font-weight: 600; color: var(--uk-color-text-muted); }
 & .mb-add { flex: none; }
 & .mb-line { display: flex; align-items: baseline; gap: 8px; }
 & .mb-name { font-family: var(--uk-font-heading); font-size: 19px; font-weight: 600; line-height: 1.25; color: var(--uk-color-heading); text-decoration: none; border-radius: 4px; }
@@ -95,6 +96,19 @@ function planSaving(p: ProductData): number | null {
   const plans = p.purchase?.subscription?.plans ?? [];
   if (!plans.length) return null;
   return Math.max(0, ...plans.map((x) => (typeof x.savings === 'number' ? x.savings : 0)));
+}
+// A reviews app's rating (product.rating): five stars and the count, read out as one line; nothing without a rating.
+function Rating({ p, t, className }: { p: ProductData; t: Translate; className: string }) {
+  const r = p.rating;
+  if (!r || !(r.count > 0)) return null;
+  const words = t('product.rated', { average: Math.round(r.average * 10) / 10, count: r.count });
+  return (
+    <p className={className}>
+      <Stars average={r.average} size={14} />
+      <span aria-hidden="true">{`(${r.count})`}</span>
+      {words ? <span className="uk-visually-hidden">{words}</span> : null}
+    </p>
+  );
 }
 // A heading of the given level (2 to 4).
 function H({ level, children }: { level: number; children?: ReactNode }) {
@@ -155,6 +169,7 @@ export default function MenuBoard(p: Props) {
           <div className="mb-sub">
             <div className="mb-info">
               {notes.length ? <p className="mb-desc">{notes.join(' · ')}</p> : desc ? <p className="mb-desc">{desc}</p> : null}
+              <Rating p={x} t={t} className="mb-stars" />
               {tags.length || hint || pickup ? (
                 <div className="mb-meta">
                   {tags.length ? <ul className="mb-tags" aria-label={tagsAttribute || undefined}>{tags.map((v) => <li key={v} className="mb-tag">{v}</li>)}</ul> : null}

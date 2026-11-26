@@ -13,7 +13,7 @@ import { Container, Icon, Image, pricesHiddenFor, ProductInfo } from 'ui-kit';
 // never removed. The photo switch, variant prices and the cart drawer are the platform's (the ui-kit hooks). Only the
 // page's own product gets the page's h1 and the primary form. The theme setting "Quantity box" still hides the
 // Quantity block. Nothing but the blocks without a product. The retired fields are what blocks hold now; a template
-// from before blocks gets the default blocks and its old values for them are not shown.
+// from before blocks gets the default blocks with its old values carried into them (migrate).
 export const schema = {
   label: 'Product (photos and buy box)',
   fields: [
@@ -55,6 +55,14 @@ export const schema = {
       { type: 'food_facts', props: { ingredients_attribute: 'Ingredients', allergens_attribute: 'Allergens' } },
     ],
     required: ['add_to_cart'],
+    migrate: [
+      { block: 'product_addons', props: { products: 'addons' } },
+      { block: 'pickup_note', props: { pickup_text: 'pickup_text', pickup_href: 'pickup_href' } },
+      { block: 'goes_well', props: { products: 'pairs' } },
+      { add: 'promises', props: { points: 'points' }, after: 'goes_well' },
+      { block: 'food_facts', props: { ingredients_attribute: 'ingredients_attribute', allergens_attribute: 'allergens_attribute' } },
+      { add: 'collapsible_row', items: 'details', props: { title: 'title', text: 'body' }, set: { open: 'closed' }, after: 'food_facts' },
+    ],
   },
 } as const;
 
@@ -68,7 +76,7 @@ export const styles = `
 & .po-thumb[aria-current="true"] { box-shadow: 0 0 0 2px var(--uk-color-accent); }
 & .po-box .uk-product-info > div:not([data-block]):not(.uk-product-rows) { display: grid; gap: var(--uk-space-4); }
 & .po-box .uk-product-info > div:not([data-block]) > [data-block]:empty, & .po-box .uk-product-info > div:not([data-block]):not(:has(> [data-block]:not(:empty))) { display: none; }
-& .po-box [data-block-type="product_breadcrumbs"] > div { margin-bottom: 0 !important; }
+& .po-box .uk-product-trail { margin-bottom: 0; }
 & .po-box [data-block-type="product_title"] > .uk-heading { margin: 0 !important; }
 & .po-box .uk-product-info > [data-block-type="product_price"] ~ :is([data-block-type="variant_picker"], [data-block-type="purchase_choice"], [data-block-type="purchase_options"], [data-block-type="product_addons"], [data-block-type="product_quantity"], [data-block-type="add_to_cart"]) { margin-top: calc(var(--uk-space-5) - var(--uk-space-4)); }
 & .po-noqty [data-block-type="product_quantity"] { display: none !important; }
