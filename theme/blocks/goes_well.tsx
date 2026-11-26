@@ -18,7 +18,7 @@ export default function GoesWell({ t, products }: Props) {
   return (
     <div>
       {t('product_page.goes_well') ? <h2 className="po-sub">{t('product_page.goes_well')}</h2> : null}
-      <SellList list={products} labels={{ add: t('product.quick_add'), choose: t('product.choose'), was: t('product.was'), now: t('product.now'), sold_out: t('product.sold_out') }} />
+      <SellList list={products} labels={{ add: t('product.quick_add'), choose: t('product.choose'), was: t('product.was'), now: t('product.now'), sold_out: t('product.sold_out'), rating: (average, count) => t('product.rated', { average, count }) }} />
     </div>
   );
 }

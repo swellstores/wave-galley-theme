@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import type { ReactNode } from 'react';
 import type { ProductData, ProductList, SiteInfo, Translate } from 'ui-kit';
-import { ActiveFilters, Badge, Container, Eyebrow, FilterForm, Heading, Icon, Image, Pagination, Price, QuickAdd, SortSelect, sectionColours, Stars } from 'ui-kit';
+import { ActiveFilters, Badge, CardRating, Container, Eyebrow, FilterForm, Heading, Icon, Image, Pagination, Price, QuickAdd, SortSelect, sectionColours } from 'ui-kit';
 
 // The store's products as a shelf of cards (grid) or as a counter menu (menu): name, a dotted leader and the price on
 // one line, the short description under it, a reviews app's rating (stars and the count; nothing without one), the
@@ -53,7 +53,7 @@ export const styles = `
 & .card-name { margin: 0; font-family: var(--uk-font-heading); font-size: 19px; font-weight: 600; line-height: 1.25; letter-spacing: -.005em; color: var(--uk-color-heading); }
 & .card-notes { margin: 0; font-size: var(--uk-text-sm); color: var(--uk-color-text-muted); }
 & .card-price { margin: 2px 0 0; font-size: var(--uk-text-md); color: var(--uk-color-ink); }
-& .stars { display: flex; align-items: center; gap: 6px; margin: 0; font-size: var(--uk-text-xs); font-weight: 600; color: var(--uk-color-text-muted); }
+& .uk-card-rating { margin: 0; font-weight: 600; line-height: inherit; }
 & .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 & .tag { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: var(--uk-radius-pill); background: color-mix(in srgb, var(--uk-color-highlight) 12%, var(--uk-color-bg)); color: var(--uk-color-highlight); font-size: 12.5px; font-weight: 700; line-height: 1; }
 & .hint { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: var(--uk-text-xs); font-weight: 700; color: var(--uk-color-highlight); }
@@ -127,19 +127,6 @@ const hasTag = (p: ProductData, tag: string | undefined) => {
   const want = (tag ?? '').trim().toLowerCase();
   return !!want && (Array.isArray(p.tags) ? p.tags : []).some((x) => typeof x === 'string' && x.trim().toLowerCase() === want);
 };
-// A reviews app's rating (product.rating): five stars and the count, read out as one line; nothing without a rating.
-function Rating({ p, t, className }: { p: ProductData; t: Translate; className: string }) {
-  const r = p.rating;
-  if (!r || !(r.count > 0)) return null;
-  const words = t('product.rated', { average: Math.round(r.average * 10) / 10, count: r.count });
-  return (
-    <p className={className}>
-      <Stars average={r.average} size={14} />
-      <span aria-hidden="true">{`(${r.count})`}</span>
-      {words ? <span className="uk-visually-hidden">{words}</span> : null}
-    </p>
-  );
-}
 // A heading of the given level (2 to 4).
 function H({ level, className, children }: { level: number; className?: string; children?: ReactNode }) {
   if (level <= 2) return <h2 className={className}>{children}</h2>;
@@ -212,7 +199,7 @@ export default function ProductShelf(p: Props) {
           <H level={itemLevel} className="card-name">{x.name}</H>
           {notes.length ? <p className="card-notes">{notes.join(' · ')}</p> : null}
           <p className="card-price"><Price price={x.price} compare={x.compare_at} labels={saleWords} /></p>
-          <Rating p={x} t={t} className="stars" />
+          <CardRating rating={x.rating} label={(average, count) => t('product.rated', { average, count })} />
         </a>
         {hint(x)}
         {tags(x)}
@@ -243,7 +230,7 @@ export default function ProductShelf(p: Props) {
           <div className="menu-sub">
             <div className="menu-info">
               {notes.length ? <p className="menu-desc">{notes.join(' · ')}</p> : desc ? <p className="menu-desc">{desc}</p> : null}
-              <Rating p={x} t={t} className="stars" />
+              <CardRating rating={x.rating} label={(average, count) => t('product.rated', { average, count })} />
               {meta.length ? <div className="menu-meta">{meta}</div> : null}
             </div>
             <div className="menu-add">

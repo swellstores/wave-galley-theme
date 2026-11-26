@@ -5,7 +5,7 @@ import { Container, Icon, Image, pricesHiddenFor, ProductInfo } from 'ui-kit';
 // A food product's page top: its photos beside a buy box made for food. Everything about the product comes from the
 // store. The buy box is blocks (2026-11-25), in the order the merchant sets: by default the trail, the name, the
 // tasting line and the diet tags (two attributes the theme settings name), the rating (a reviews app's), the price,
-// options, purchase choices (the theme setting's choice first: Subscribe unless set otherwise), its cross-sells as
+// options, purchase options (Subscribe chosen first unless the block says otherwise), its cross-sells as
 // add-ons, the quantity and buy buttons (one product form wherever they sit: ui-kit ProductInfo), the store's order
 // cutoff line and "Pickup only" (a product tag the theme setting names, with the merchant's line about collecting), its
 // up-sells ("Goes well with", one-click add), the description, bundle items, then folds for ingredients and allergens
@@ -13,7 +13,8 @@ import { Container, Icon, Image, pricesHiddenFor, ProductInfo } from 'ui-kit';
 // never removed. The photo switch, variant prices and the cart drawer are the platform's (the ui-kit hooks). Only the
 // page's own product gets the page's h1 and the primary form. The theme setting "Quantity box" still hides the
 // Quantity block. Nothing but the blocks without a product. The retired fields are what blocks hold now; a template
-// from before blocks gets the default blocks with its old values carried into them (migrate).
+// from before blocks gets the default blocks with its old values carried into them (migrate), and its Purchase options
+// block starts on Buy once when the theme setting "Chosen first when a product sells both ways" says so.
 export const schema = {
   label: 'Product (photos and buy box)',
   fields: [
@@ -41,14 +42,14 @@ export const schema = {
   ],
   blocks: {
     types: [
-      'product_breadcrumbs', 'product_title', 'tasting_line', 'product_rating', 'diet_tags', 'product_price', 'variant_picker', 'purchase_choice', 'product_addons',
+      'product_breadcrumbs', 'product_title', 'tasting_line', 'product_rating', 'diet_tags', 'product_price', 'variant_picker', 'purchase_options', 'product_addons',
       'product_quantity', 'add_to_cart', 'pickup_note', 'goes_well', 'promises', 'product_description', 'bundle_items', 'food_facts', 'collapsible_row',
       'text', 'app_block',
     ],
     max: 30,
     default: [
       { type: 'product_breadcrumbs' }, { type: 'product_title' }, { type: 'tasting_line' }, { type: 'product_rating' }, { type: 'diet_tags' },
-      { type: 'product_price' }, { type: 'variant_picker' }, { type: 'purchase_choice' }, { type: 'product_addons', props: { products: { from: 'cross_sells', limit: 2 } } },
+      { type: 'product_price' }, { type: 'variant_picker' }, { type: 'purchase_options', props: { first: 'subscribe' } }, { type: 'product_addons', props: { products: { from: 'cross_sells', limit: 2 } } },
       { type: 'product_quantity' }, { type: 'add_to_cart' },
       { type: 'pickup_note', props: { pickup_text: 'Collect it from our shop.', pickup_href: '/#visit' } },
       { type: 'goes_well', props: { products: { from: 'up_sells', limit: 3 } } }, { type: 'product_description' }, { type: 'bundle_items' },
@@ -56,6 +57,7 @@ export const schema = {
     ],
     required: ['add_to_cart'],
     migrate: [
+      { block: 'purchase_options', when: { $settings: { purchase_default: 'standard' } }, set: { first: 'one_time' } },
       { block: 'product_addons', props: { products: 'addons' } },
       { block: 'pickup_note', props: { pickup_text: 'pickup_text', pickup_href: 'pickup_href' } },
       { block: 'goes_well', props: { products: 'pairs' } },
@@ -78,7 +80,7 @@ export const styles = `
 & .po-box .uk-product-info > div:not([data-block]) > [data-block]:empty, & .po-box .uk-product-info > div:not([data-block]):not(:has(> [data-block]:not(:empty))) { display: none; }
 & .po-box .uk-product-trail { margin-bottom: 0; }
 & .po-box [data-block-type="product_title"] > .uk-heading { margin: 0 !important; }
-& .po-box .uk-product-info > [data-block-type="product_price"] ~ :is([data-block-type="variant_picker"], [data-block-type="purchase_choice"], [data-block-type="purchase_options"], [data-block-type="product_addons"], [data-block-type="product_quantity"], [data-block-type="add_to_cart"]) { margin-top: calc(var(--uk-space-5) - var(--uk-space-4)); }
+& .po-box .uk-product-info > [data-block-type="product_price"] ~ :is([data-block-type="variant_picker"], [data-block-type="purchase_options"], [data-block-type="product_addons"], [data-block-type="product_quantity"], [data-block-type="add_to_cart"]) { margin-top: calc(var(--uk-space-5) - var(--uk-space-4)); }
 & .po-noqty [data-block-type="product_quantity"] { display: none !important; }
 & .po-box [data-block-type="pickup_note"] { gap: var(--uk-space-4); }
 & .po-box .uk-plans { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); padding-left: 0; gap: 8px; }
@@ -99,14 +101,14 @@ export const styles = `
 & .po-cutoff { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--uk-text-sm); font-weight: 700; color: var(--uk-color-ink); }
 & .po-cutoff .uk-icon { flex: none; color: var(--uk-color-accent-text, var(--uk-color-accent)); }
 & .po-sub { margin: 0 0 var(--uk-space-3); font-size: var(--uk-text-sm); font-weight: 800; color: var(--uk-color-heading); }
-& .po-box [data-block-type="promises"] ul { color: var(--uk-color-ink) !important; }
-& .po-box [data-block-type="promises"] li > span { color: var(--uk-color-accent-text, var(--uk-color-accent)) !important; }
+& .po-box .uk-promises { color: var(--uk-color-ink); }
+& .po-box .uk-promise-icon { color: var(--uk-color-accent-text, var(--uk-color-accent)); }
 & .po-box [data-block-type="product_description"] > div { font-size: inherit !important; }
 & .po-box [data-block-type="product_description"] > div > :last-child { margin-bottom: 0; }
 & .po-folds { border-top: 1px solid var(--uk-color-line); }
 & .po-box .uk-product-info > [data-block-type="food_facts"]:not(:empty) + .uk-product-rows { margin-top: calc(-1 * var(--uk-space-4)); border-top: 0; }
-& .po-box [data-block-type="bundle_items"] h2 { margin-bottom: var(--uk-space-3) !important; font-weight: 800 !important; }
-& .po-box [data-block-type="bundle_items"] ul { font-size: inherit !important; }
+& .po-box .uk-bundle-heading { margin-bottom: var(--uk-space-3); font-weight: 800; }
+& .po-box .uk-bundle-items { font-size: inherit; }
 @media (prefers-reduced-motion: no-preference) { & .po-thumb, & .po-box .uk-plans > .uk-check { transition: box-shadow .2s ease, background-color .2s ease; } }
 @media (max-width: 900px) {
   & .po-grid { grid-template-columns: minmax(0, 1fr); }

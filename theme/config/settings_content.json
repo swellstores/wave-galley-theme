@@ -44,7 +44,7 @@
             { "value": "subscription", "label": "Subscribe" },
             { "value": "standard", "label": "Buy once" }
           ],
-          "description": "The product page's buy box starts on this choice. The Subscribe and save band has its own."
+          "description": "For product pages from before the buy box took blocks: their Purchase options start on this choice. After a save, each product page's Purchase options block keeps its own Chosen first. The Subscribe and save band has its own."
         },
         { "id": "quantity_box", "label": "Quantity box", "type": "toggle", "default": true }
       ]

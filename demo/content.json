@@ -2908,9 +2908,11 @@
               "props": {}
             },
             {
-              "id": "purchase_choice",
-              "type": "purchase_choice",
-              "props": {}
+              "id": "purchase_options",
+              "type": "purchase_options",
+              "props": {
+                "first": "subscribe"
+              }
             },
             {
               "id": "product_addons",

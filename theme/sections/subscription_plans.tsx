@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import type { ProductData, ProductList, SiteInfo, Translate } from 'ui-kit';
-import { Container, Eyebrow, Heading, Icon, Image, ProductForm, sectionColours, Stars } from 'ui-kit';
+import { CardRating, Container, Eyebrow, Heading, Icon, Image, ProductForm, sectionColours } from 'ui-kit';
 
 // Subscribe and save: how it works (the merchant's steps and perks) beside a product's own subscription plans, bought
 // in place with ui-kit's ProductForm, Subscribe chosen first, every plan with its frequency, price and saving from
@@ -73,7 +73,7 @@ export const styles = `
 & .sub-name { margin: 0; font-family: var(--uk-font-heading); font-size: var(--uk-heading-sm); font-weight: 600; line-height: 1.2; }
 & .sub-name a { color: var(--uk-color-heading); text-decoration: none; }
 & .sub-name a:hover { color: var(--uk-color-accent-text, var(--uk-color-accent)); }
-& .sub-stars { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: var(--uk-text-xs); font-weight: 600; color: var(--uk-color-text-muted); }
+& .uk-card-rating { font-weight: 600; line-height: inherit; }
 & .sub-save { display: inline-flex; margin-top: 6px; padding: 5px 10px; border-radius: var(--uk-radius-pill); background: color-mix(in srgb, var(--uk-color-highlight) 14%, var(--uk-color-surface)); color: var(--uk-color-highlight); font-size: 12.5px; font-weight: 800; }
 & .sub-card .uk-plans { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); padding-left: 0; gap: 8px; }
 & .sub-card .uk-plans > .uk-check { align-items: flex-start; padding: 10px 12px; border-radius: var(--uk-radius-sm); box-shadow: inset 0 0 0 1px var(--uk-color-line-strong); background: var(--uk-color-bg); }
@@ -104,19 +104,6 @@ type IconName = (typeof ICONS)[number];
 const isIcon = (v: unknown): v is IconName => typeof v === 'string' && (ICONS as readonly string[]).includes(v);
 const plansOf = (p: ProductData | null | undefined) => (p && typeof p.id === 'string' ? p.purchase?.subscription?.plans ?? [] : []);
 
-// A reviews app's rating (product.rating): five stars and the count, read out as one line; nothing without a rating.
-function Rating({ p, t, className }: { p: ProductData; t: Translate; className: string }) {
-  const r = p.rating;
-  if (!r || !(r.count > 0)) return null;
-  const words = t('product.rated', { average: Math.round(r.average * 10) / 10, count: r.count });
-  return (
-    <p className={className}>
-      <Stars average={r.average} size={14} />
-      <span aria-hidden="true">{`(${r.count})`}</span>
-      {words ? <span className="uk-visually-hidden">{words}</span> : null}
-    </p>
-  );
-}
 // The food pattern: beans, leaves and crumbs drawn in the band's own color (decorative).
 function Pattern({ id }: { id: string }) {
   return (
@@ -199,7 +186,7 @@ export default function SubscriptionPlans(p: Props) {
                 </a>
                 <div>
                   <h3 className="sub-name"><a href={item.url}>{item.name}</a></h3>
-                  <Rating p={item} t={t} className="sub-stars" />
+                  <CardRating rating={item.rating} label={(average, count) => t('product.rated', { average, count })} />
                   {best > 0 && t('subscribe.save_up_to') ? <span className="sub-save">{t('subscribe.save_up_to', { percent: best })}</span> : null}
                 </div>
               </div>

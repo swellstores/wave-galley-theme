@@ -62,7 +62,7 @@ export default function RecipeFeature(p: Props) {
   const tone = p.tone === 'oat' ? 'var(--uk-color-muted-bg)' : p.tone === 'paper' ? 'var(--uk-color-surface)' : undefined;
   const link = { href: safeUrl(p.link_href) || '/blogs' };
   const level = p.heading ? 3 : 2;
-  const labels = { add: t('product.quick_add'), choose: t('product.choose'), was: t('product.was'), now: t('product.now'), sold_out: t('product.sold_out') };
+  const labels = { add: t('product.quick_add'), choose: t('product.choose'), was: t('product.was'), now: t('product.now'), sold_out: t('product.sold_out'), rating: (average: number, count: number) => t('product.rated', { average, count }) };
   return (
     <section style={{ padding: 'var(--uk-section-sm) 0', background: tone, ...sectionColours(p) }}>
       <Container>
