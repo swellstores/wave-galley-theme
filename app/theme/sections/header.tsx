@@ -11,6 +11,9 @@ export const schema = {
     // the shopper's language and currency switcher, here too (the footer always has it); shown only to stores with two or
     // more languages or currencies
     { id: 'localization', type: 'select', label: 'Language and currency switcher', options: ['hide', 'show'], default: 'hide' },
+    // the cart icon: the cart page, or the cart drawer (ui-kit CartLink opens="drawer"; while the theme's cart setting
+    // opens the drawer after an add, off the cart page; without the script, the cart page)
+    { id: 'cart_link', type: 'select', label: 'Cart icon opens', options: ['page', 'drawer'], default: 'page' },
     { id: 'menu_label', type: 'text', label: 'Menu button label', retired: true },
     { id: 'search_label', type: 'text', label: 'Search label', retired: true },
     { id: 'account_label', type: 'text', label: 'Account label', retired: true },
@@ -28,7 +31,7 @@ export const schema = {
 
 type Props = {
   t: Translate;
-  menu?: MenuData | null; layout?: string; over_hero?: string; localization?: string; background_colour?: string; text_colour?: string; accent_colour?: string;  site?: SiteInfo; blocks: ReactElement[];
+  menu?: MenuData | null; layout?: string; over_hero?: string; localization?: string; cart_link?: string; background_colour?: string; text_colour?: string; accent_colour?: string;  site?: SiteInfo; blocks: ReactElement[];
 };
 
 // A text's width at 16 px, generously: 16 px a CJK or other full-width character, 20 an emoji, 10.5 a capital, 8 any
@@ -96,7 +99,7 @@ export const styles = `
 @media (min-width: 901px) { & { --hdr-logo-shrink: 0; } & .uk-menu-list > li > .uk-nav-link { white-space: nowrap; } }
 `;
 
-export default function Header({ t, menu, site, blocks, layout, over_hero, localization, ...colours }: Props) {
+export default function Header({ t, menu, site, blocks, layout, over_hero, localization, cart_link, ...colours }: Props) {
   const name = site?.store.name ?? '';
   const logo = site?.brand.logo ?? null;
   const width = site?.brand.logo_width ?? null;
@@ -164,7 +167,7 @@ export default function Header({ t, menu, site, blocks, layout, over_hero, local
                 {centered ? null : <form action="/search" role="search" aria-label={t('search.search') || 'Search'} style={{ display: 'flex', alignItems: 'center' }}>{searchButton}</form>}
                 {switcher}
                 {accountLink}
-                <CartLink label={t('cart.title')} />
+                <CartLink label={t('cart.title')} opens={cart_link === 'drawer' ? 'drawer' : undefined} />
               </div>
             </div>
             {centered ? (
@@ -206,7 +209,7 @@ export default function Header({ t, menu, site, blocks, layout, over_hero, local
                   <Icon name="user" size={20} />
                 </a>
               ) : null}
-              <CartLink label={t('cart.title')} />
+              <CartLink label={t('cart.title')} opens={cart_link === 'drawer' ? 'drawer' : undefined} />
             </div>
           </div>
         </Container>
