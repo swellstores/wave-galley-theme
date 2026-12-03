@@ -100,6 +100,7 @@ export const styles = `
   & .card-name { font-size: 17px; }
   & .menu-thumb { width: 56px; height: 56px; }
 }
+@media (hover:none){& .card-alt{display:none}}
 `;
 
 type Props = {

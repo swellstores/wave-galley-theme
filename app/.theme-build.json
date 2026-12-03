@@ -83,7 +83,7 @@
     "theme/sections/product_details.tsx": "8a37833623540ea114cbd6055a14cdadeb7f7973e93a61f03dd5dd9a7402232a",
     "theme/sections/product_grid.tsx": "223979e378acd4e02f254216fdaaaed3f4a3f3eda8d77e4ab851e138fe7460b6",
     "theme/sections/product_overview.tsx": "5b44a83172b3799cd1db31d33c0c6b914f31ae10ca961de76fd537b013d11be2",
-    "theme/sections/product_shelf.tsx": "b7151dc59425f42e2ebe7bddd35db6d30d7c47f7ce2b70246ca5d375f894385a",
+    "theme/sections/product_shelf.tsx": "41b9851d92e28c07b2231d633b4ccaa85fb92817edf78e2a919c46d016649956",
     "theme/sections/recipe_feature.tsx": "baa5e8dc8f648bf0324916a6920b997234f4e62e2f6eb8b7a40985344491f632",
     "theme/sections/search_results.tsx": "657cbdbcb71e0c70c44a6ddb51cd49f7735fbf21770cfc5e83b7c2bd5f62081f",
     "theme/sections/search_suggest.tsx": "6654aecf63b1cec798793fb54f4cd0d7cd6e8f63717484dcdc54c5366b3eff63",
