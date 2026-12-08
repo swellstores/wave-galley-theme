@@ -15,3 +15,5 @@ Galley is a warm theme for coffee roasters, bakeries and specialty food shops: p
 **Light and accessible.** Galley adds no JavaScript of its own: menus, quick add and subscribing work as plain links and forms. Images load lazily with their sizes set, motion stops for shoppers who ask for reduced motion, and the shipped colors meet WCAG AA contrast.
 
 **Good to know.** Pickup is a shipping service you set up in Swell, chosen at Swell's checkout, which doesn't enforce the pickup-only tag. Shops and hours are typed into the theme, not read from your Swell locations, and there is no stock per shop, open-now status, live countdown or pickup date picker yet. Tasting notes, diet tags and allergens need those product attributes set up. There is no mega menu, quick view, photo zoom, nutrition table or gift message field.
+
+**Free and open source.** Galley costs nothing to install, customize or publish, and [its source is on GitHub](https://github.com/swellstores/wave-galley-theme) under the MIT license.

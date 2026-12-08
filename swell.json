@@ -6,6 +6,7 @@
   "description": "A warm theme for coffee roasters, bakeries and specialty food shops",
   "support_email": "support@swell.is",
   "documentation_url": "https://developers.swell.is/app-guides/wave",
+  "repository_url": "https://github.com/swellstores/wave-galley-theme",
   "preview_src": "assets/preview.png",
   "preview_mobile_src": "assets/preview-mobile.png",
   "theme": {
