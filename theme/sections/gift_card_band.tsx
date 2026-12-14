@@ -9,7 +9,7 @@ import { Container, Eyebrow, Heading, Icon, Price, sectionColours } from 'ui-kit
 export const schema = {
   label: 'Gift cards',
   fields: [
-    { id: 'product', type: 'product', label: 'Gift card product (else the first in the list below)' },
+    { id: 'product', type: 'product', label: 'Gift card product', help: 'Leave empty to use the first one in the list below.' },
     { id: 'products', type: 'product_list', label: 'Where to look for a gift card', max: 24, default: { from: 'all', sort: 'featured', limit: 24 } },
     { id: 'eyebrow', type: 'text', label: 'Eyebrow', default: 'Gift cards' },
     { id: 'heading', type: 'text', label: 'Heading', default: 'Give a gift card' },

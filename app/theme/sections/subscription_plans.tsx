@@ -14,7 +14,7 @@ export const schema = {
     { id: 'eyebrow', type: 'text', label: 'Eyebrow', default: 'Subscribe and save' },
     { id: 'heading', type: 'text', label: 'Heading', default: 'Never run out' },
     { id: 'text', type: 'textarea', label: 'Text', default: 'Choose what you love and how often it comes. Pause or cancel from your account.' },
-    { id: 'product', type: 'product', label: 'Product (sold by subscription)', default: 'first' },
+    { id: 'product', type: 'product', label: 'Product', help: 'Sold by subscription.', default: 'first' },
     { id: 'products', type: 'product_list', label: 'Else the first of these sold by subscription', max: 24, default: { from: 'all', sort: 'featured', limit: 24 } },
     {
       id: 'steps', type: 'list', label: 'How it works', max: 4,
@@ -30,7 +30,7 @@ export const schema = {
       ],
     },
     {
-      id: 'perks', type: 'list', label: 'Perks (your own promises)', max: 4,
+      id: 'perks', type: 'list', label: 'Perks', help: 'These are your own promises.', max: 4,
       item: [{ id: 'text', type: 'text', label: 'Perk' }],
       default: [],
     },
@@ -40,7 +40,7 @@ export const schema = {
     { id: 'pattern', type: 'select', label: 'Pattern', options: ['show', 'hide'], default: 'show' },
     { id: 'link_label', type: 'text', label: 'Link label' },
     { id: 'link_href', type: 'url', label: 'Link' },
-    { id: 'anchor', type: 'text', label: 'Anchor name (links to #name land here)', default: 'subscribe' },
+    { id: 'anchor', type: 'text', label: 'Anchor name', help: 'Links to #name land here.', default: 'subscribe' },
     { id: 'background_colour', type: 'color', label: 'Background color' },
     { id: 'text_colour', type: 'color', label: 'Text color' },
     { id: 'accent_colour', type: 'color', label: 'Accent color' },

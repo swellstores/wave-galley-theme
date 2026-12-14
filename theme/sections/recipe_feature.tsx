@@ -11,7 +11,7 @@ export const schema = {
   fields: [
     { id: 'eyebrow', type: 'text', label: 'Eyebrow', default: 'From the kitchen' },
     { id: 'heading', type: 'text', label: 'Heading', default: 'Recipes and stories' },
-    { id: 'posts', type: 'blog_posts', label: 'Posts (the first is featured)', max: 3, default: { from: 'latest', limit: 3 } },
+    { id: 'posts', type: 'blog_posts', label: 'Posts', help: 'The first one is featured.', max: 3, default: { from: 'latest', limit: 3 } },
     { id: 'shop', type: 'select', label: 'Products to buy beside the featured post', options: ['hide', 'show'], default: 'hide' },
     { id: 'products', type: 'product_list', label: 'Those products', max: 4 },
     { id: 'link_label', type: 'text', label: 'Link label', default: 'All posts' },

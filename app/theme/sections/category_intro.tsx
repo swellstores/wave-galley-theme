@@ -8,8 +8,8 @@ export const schema = {
   label: 'Category introduction',
   fields: [
     { id: 'collection', type: 'collection', label: 'Category', default: 'current' },
-    { id: 'heading', type: 'text', label: 'Heading (when there is no category)', default: 'The menu' },
-    { id: 'text', type: 'textarea', label: 'Text (when there is no category)' },
+    { id: 'heading', type: 'text', label: 'Heading', help: 'Shown when the page has no category.', default: 'The menu' },
+    { id: 'text', type: 'textarea', label: 'Text', help: 'Shown when the page has no category.' },
     { id: 'show_image', type: 'select', label: 'Category photo', options: ['show', 'hide'], default: 'show' },
     { id: 'show_children', type: 'select', label: 'Subcategories', options: ['show', 'hide'], default: 'show' },
     { id: 'tone', type: 'select', label: 'Background', options: ['oat', 'page'], default: 'oat' },

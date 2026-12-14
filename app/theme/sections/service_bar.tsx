@@ -10,7 +10,7 @@ export const schema = {
   label: 'Pickup and delivery bar',
   fields: [
     {
-      id: 'items', type: 'list', label: 'Prompts (your own)', max: 4,
+      id: 'items', type: 'list', label: 'Prompts', help: 'These are your own.', max: 4,
       item: [
         { id: 'icon', type: 'select', label: 'Icon', options: ['pin', 'truck', 'sparkle', 'clock', 'gift', 'box', 'leaf', 'heart', 'phone', 'check'], default: 'check' },
         { id: 'text', type: 'text', label: 'Text' },
@@ -21,7 +21,7 @@ export const schema = {
         { icon: 'sparkle', text: 'Subscribe and save', href: '/#subscribe' },
       ],
     },
-    { id: 'shipping', type: 'select', label: 'Where the store ships (from Swell)', options: ['show', 'hide'], default: 'show' },
+    { id: 'shipping', type: 'select', label: 'Where the store ships', help: 'Comes from Swell.', options: ['show', 'hide'], default: 'show' },
     { id: 'tone', type: 'select', label: 'Background', options: ['oat', 'page', 'green'], default: 'oat' },
     { id: 'background_colour', type: 'color', label: 'Background color' },
     { id: 'text_colour', type: 'color', label: 'Text color' },

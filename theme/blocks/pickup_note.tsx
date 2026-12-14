@@ -9,7 +9,7 @@ export const schema = {
   icon: 'package',
   fields: [
     { id: 'pickup_text', type: 'text', label: 'Line for pickup-only items', default: 'Collect it from our shop.' },
-    { id: 'pickup_href', type: 'url', label: 'Link for pickup-only items (your shops)', default: '/#visit' },
+    { id: 'pickup_href', type: 'url', label: 'Link for pickup-only items', help: 'Points to your shops.', default: '/#visit' },
   ],
 } as const;
 
