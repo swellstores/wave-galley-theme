@@ -39,7 +39,7 @@ export const styles = `
 & .tn-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--uk-space-7) var(--uk-space-8); align-items: start; margin-top: var(--uk-space-5); }
 & .tn-label { margin: 0 0 var(--uk-space-3); font-size: 12.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--uk-color-text-muted); }
 & .tn-notes { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
-& .tn-note { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 8px; border-radius: var(--uk-radius-pill); background: var(--uk-color-surface); box-shadow: inset 0 0 0 1px var(--uk-color-line); font-family: var(--uk-font-heading); font-size: 18px; font-weight: 600; color: var(--uk-color-heading); }
+& .tn-note { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; padding-inline-start: 8px; border-radius: var(--uk-radius-pill); background: var(--uk-color-surface); box-shadow: inset 0 0 0 1px var(--uk-color-line); font-family: var(--uk-font-heading); font-size: 18px; font-weight: 600; color: var(--uk-color-heading); }
 & .tn-dot { width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--uk-color-accent-soft) 0 30%, var(--uk-color-accent) 31% 100%); }
 & .tn-note:nth-child(3n+2) .tn-dot { background: radial-gradient(circle at 35% 35%, var(--uk-color-surface) 0 30%, var(--uk-color-highlight) 31% 100%); }
 & .tn-note:nth-child(3n) .tn-dot { background: radial-gradient(circle at 35% 35%, var(--uk-color-surface) 0 30%, var(--uk-color-sale) 31% 100%); }
@@ -134,7 +134,7 @@ export default function TastingNotes(p: Props) {
               {facts.map((a) => (
                 <div key={a.id} className="tn-fact">
                   <dt>{a.name}</dt>
-                  <dd>{a.values.filter((v) => typeof v === 'string' && v.trim()).join(', ')}</dd>
+                  <dd><bdi>{a.values.filter((v) => typeof v === 'string' && v.trim()).join(', ')}</bdi></dd>
                 </div>
               ))}
             </dl>

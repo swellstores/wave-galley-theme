@@ -34,7 +34,7 @@ export const styles = `
 @media (max-width: 700px) {
   & .ci-grid { grid-template-columns: minmax(0, 1fr); }
   & .ci-photo { display: none; }
-  & .ci-chips { flex-wrap: nowrap; margin-right: calc(var(--uk-gutter) * -1); padding-right: var(--uk-gutter); overflow-x: auto; scrollbar-width: none; }
+  & .ci-chips { flex-wrap: nowrap; margin-inline-end: calc(var(--uk-gutter) * -1); padding-inline-end: var(--uk-gutter); overflow-x: auto; scrollbar-width: none; }
   & .ci-chips li { flex: none; }
 }
 `;

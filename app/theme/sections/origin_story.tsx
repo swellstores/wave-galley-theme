@@ -47,8 +47,8 @@ export const styles = `
 & .os-art .art { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .14; }
 & .os-art .os-icon { position: relative; display: grid; place-items: center; width: 38%; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--uk-color-bg) 14%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--uk-color-bg) 40%, transparent); }
 & .os-text { max-width: 36em; margin: 0; font-size: var(--uk-text-lg); line-height: 1.6; color: var(--uk-color-text-muted); white-space: pre-line; }
-& .os-quote { margin: var(--uk-space-6) 0 0; padding: 0 0 0 var(--uk-space-5); border-left: 3px solid var(--uk-color-accent); }
-& .os.is-terracotta .os-quote { border-left-color: var(--uk-color-bg); }
+& .os-quote { margin: var(--uk-space-6) 0 0; padding: 0; padding-inline-start: var(--uk-space-5); border-inline-start: 3px solid var(--uk-color-accent); }
+& .os.is-terracotta .os-quote { border-inline-start-color: var(--uk-color-bg); }
 & .os-quote p { margin: 0; font-family: var(--uk-font-heading); font-size: var(--uk-heading-sm); font-weight: 500; line-height: 1.35; color: var(--uk-color-heading); }
 & .os-quote footer { margin-top: var(--uk-space-2); font-size: var(--uk-text-sm); font-weight: 700; color: var(--uk-color-text-muted); }
 & .os-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 0 var(--uk-space-5); margin: var(--uk-space-6) 0 0; }

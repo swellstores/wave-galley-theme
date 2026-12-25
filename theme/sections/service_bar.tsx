@@ -43,7 +43,7 @@ export const styles = `
 @media (prefers-reduced-motion: no-preference) { & a.bar-item { transition: text-decoration-color .2s ease; } }
 @media (max-width: 900px) {
   & .bar .uk-container { padding: 0; }
-  & .bar-list { justify-content: flex-start; gap: 24px; padding: 0 var(--uk-gutter); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; mask-image: linear-gradient(90deg, transparent 0, currentColor 16px, currentColor calc(100% - 24px), transparent 100%); }
+  & .bar-list { justify-content: flex-start; gap: 24px; padding: 0 var(--uk-gutter); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; mask-image: linear-gradient(calc(90deg * var(--uk-dir, 1)), transparent 0, currentColor 16px, currentColor calc(100% - 24px), transparent 100%); }
   & .bar-list li { scroll-snap-align: start; }
   & .bar-item { min-height: 40px; font-size: var(--uk-text-xs); }
 }

@@ -83,7 +83,7 @@ export const styles = `
 & .po-box .uk-product-info > [data-block-type="product_price"] ~ :is([data-block-type="variant_picker"], [data-block-type="purchase_options"], [data-block-type="product_addons"], [data-block-type="product_quantity"], [data-block-type="add_to_cart"]) { margin-top: calc(var(--uk-space-5) - var(--uk-space-4)); }
 & .po-noqty [data-block-type="product_quantity"] { display: none !important; }
 & .po-box [data-block-type="pickup_note"] { gap: var(--uk-space-4); }
-& .po-box .uk-plans { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); padding-left: 0; gap: 8px; }
+& .po-box .uk-plans { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); padding-inline-start: 0; gap: 8px; }
 & .po-box .uk-plans > .uk-check { align-items: flex-start; padding: 10px 12px; border-radius: var(--uk-radius-sm); box-shadow: inset 0 0 0 1px var(--uk-color-line-strong); background: var(--uk-color-surface); }
 & .po-box .uk-plans > .uk-check:has(input:checked) { box-shadow: inset 0 0 0 2px var(--uk-color-accent); background: var(--uk-color-accent-soft); }
 & .po-box .uk-plans > .uk-check > input { margin-top: 2px; }

@@ -54,11 +54,11 @@ export const styles = `
 & .plate { position: relative; display: grid; place-items: center; width: 64%; aspect-ratio: 1; border-radius: 50%; background: var(--uk-color-bg); color: var(--uk-color-accent); box-shadow: 0 30px 60px color-mix(in srgb, var(--uk-color-ink) 28%, transparent); }
 & .plate::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--uk-color-line-strong); }
 & .plate svg { width: 46%; height: auto; }
-& .stamp { position: absolute; top: -18px; left: -18px; z-index: 1; display: grid; place-items: center; width: 132px; height: 132px; padding: 18px; border-radius: 50%; background: var(--uk-color-highlight); color: var(--uk-color-bg); font-family: var(--uk-font-heading); font-size: 17px; font-weight: 600; line-height: 1.15; text-align: center; transform: rotate(-10deg); box-shadow: 0 10px 24px color-mix(in srgb, var(--uk-color-ink) 22%, transparent); }
+& .stamp { position: absolute; top: -18px; inset-inline-start: -18px; z-index: 1; display: grid; place-items: center; width: 132px; height: 132px; padding: 18px; border-radius: 50%; background: var(--uk-color-highlight); color: var(--uk-color-bg); font-family: var(--uk-font-heading); font-size: 17px; font-weight: 600; line-height: 1.15; text-align: center; transform: rotate(calc(-10deg * var(--uk-dir, 1))); box-shadow: 0 10px 24px color-mix(in srgb, var(--uk-color-ink) 22%, transparent); }
 & .stamp::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 1.5px dashed color-mix(in srgb, var(--uk-color-bg) 60%, transparent); }
 & .hero.is-overlay { display: grid; min-height: min(78vh, 760px); padding: 0; background: var(--uk-color-accent-strong); }
 & .hero.is-overlay > .uk-media, & .hero.is-overlay > .hero-art { grid-area: 1 / 1; aspect-ratio: auto; border-radius: 0; }
-& .hero.is-overlay .scrim { grid-area: 1 / 1; z-index: 1; background: linear-gradient(90deg, color-mix(in srgb, var(--uk-color-heading) 72%, transparent) 0%, color-mix(in srgb, var(--uk-color-heading) 30%, transparent) 60%, transparent 100%); }
+& .hero.is-overlay .scrim { grid-area: 1 / 1; z-index: 1; background: linear-gradient(calc(90deg * var(--uk-dir, 1)), color-mix(in srgb, var(--uk-color-heading) 72%, transparent) 0%, color-mix(in srgb, var(--uk-color-heading) 30%, transparent) 60%, transparent 100%); }
 & .hero.is-overlay .hero-over { grid-area: 1 / 1; z-index: 2; align-self: end; padding: var(--uk-section-lg) 0 var(--uk-section-md); --uk-color-heading: var(--uk-color-bg); --uk-color-text-muted: color-mix(in srgb, var(--uk-color-bg) 88%, transparent); --uk-color-accent-text: var(--uk-color-bg); }
 & .hero.is-overlay .hero-over .hero-copy { max-width: 620px; }
 & .hero.is-overlay .uk-button--secondary { color: var(--uk-color-bg); }
@@ -72,12 +72,12 @@ export const styles = `
   & .stamp { animation: settle .8s cubic-bezier(.2, .7, .2, 1) .25s both; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-@keyframes settle { from { opacity: 0; transform: rotate(-30deg) scale(.8); } }
+@keyframes settle { from { opacity: 0; transform: rotate(calc(-30deg * var(--uk-dir, 1))) scale(.8); } }
 @media (max-width: 900px) {
   & .hero-grid { grid-template-columns: minmax(0, 1fr); gap: var(--uk-space-6); }
   & .hero-photo, & .hero-art { aspect-ratio: 4 / 3; }
   & .hero.is-overlay { min-height: 560px; }
-  & .stamp { width: 104px; height: 104px; padding: 14px; font-size: 14px; top: -14px; left: auto; right: 10px; }
+  & .stamp { width: 104px; height: 104px; padding: 14px; font-size: 14px; top: -14px; inset-inline: auto 10px; }
 }
 @media (max-width: 560px) {
   & .hero-links .uk-button { flex: 1 1 100%; }

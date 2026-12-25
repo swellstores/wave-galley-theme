@@ -48,7 +48,7 @@ export const styles = `
 & .card-photo .uk-image { transition: none; }
 & .card-alt { position: absolute; inset: 0; opacity: 0; }
 & .card-alt img { width: 100%; height: 100%; object-fit: cover; }
-& .card-badges { position: absolute; top: 10px; left: 10px; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; }
+& .card-badges { position: absolute; top: 10px; inset-inline-start: 10px; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; }
 & .card-badges .uk-badge--sale { color: var(--uk-color-bg); }
 & .card-name { margin: 0; font-family: var(--uk-font-heading); font-size: 19px; font-weight: 600; line-height: 1.25; letter-spacing: -.005em; color: var(--uk-color-heading); }
 & .card-notes { margin: 0; font-size: var(--uk-text-sm); color: var(--uk-color-text-muted); }
@@ -292,7 +292,7 @@ export default function ProductShelf(p: Props) {
                 {chosen ? `${t('filter.button')} (${chosen})` : t('filter.button')}
                 <Icon name="chevron" size={18} />
               </summary>
-              <div style={{ maxWidth: 640 }}>{form}</div>
+              {form}
             </details>
             <ActiveFilters list={list} labels={{ remove: t('filter.remove') }} anchor={anchor} />
           </>

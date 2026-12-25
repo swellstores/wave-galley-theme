@@ -39,7 +39,7 @@ export const schema = {
 export const styles = `
 & .mb-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: var(--uk-space-6); }
 & .mb-intro { max-width: 40em; margin: 0; color: var(--uk-color-text-muted); }
-& .mb { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: var(--uk-space-7) var(--uk-space-8); align-items: start; }
+& .mb { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(min(300px, 100%), (100% - (var(--cols, 2) - 1) * var(--uk-space-8)) / var(--cols, 2)), 1fr)); gap: var(--uk-space-7) var(--uk-space-8); align-items: start; }
 & .mb-group-head { display: flex; align-items: center; gap: 14px; margin: 0 0 var(--uk-space-2); }
 & .mb-group-head h3, & .mb-group-head h2 { margin: 0; font-family: var(--uk-font-heading); font-size: var(--uk-heading-md); font-weight: 600; line-height: 1.15; color: var(--uk-color-heading); }
 & .mb-group-head::after { content: ""; flex: 1; height: 1.5px; background: var(--uk-color-line-strong); }
@@ -52,11 +52,12 @@ export const styles = `
 & .mb-info { display: grid; gap: 6px; flex: 1 1 220px; min-width: 0; }
 & .uk-card-rating { margin: 0; font-weight: 600; line-height: inherit; }
 & .mb-add { flex: none; }
-& .mb-line { display: flex; align-items: baseline; gap: 8px; }
-& .mb-name { font-family: var(--uk-font-heading); font-size: 19px; font-weight: 600; line-height: 1.25; color: var(--uk-color-heading); text-decoration: none; border-radius: 4px; }
+& .mb-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+& .mb-name { flex: 1000 1 7em; max-width: max-content; min-width: 0; overflow-wrap: anywhere; font-family: var(--uk-font-heading); font-size: 19px; font-weight: 600; line-height: 1.25; color: var(--uk-color-heading); text-decoration: none; border-radius: 4px; }
 & .mb-name h3, & .mb-name h4, & .mb-name h2 { margin: 0; font: inherit; color: inherit; }
 & .mb-dots { flex: 1 1 24px; min-width: 24px; border-bottom: 2px dotted var(--uk-color-line-strong); transform: translateY(-5px); }
-& .mb-price { flex: none; font-weight: 700; color: var(--uk-color-ink); }
+& .mb-end { display: flex; flex: 1 0 auto; align-items: baseline; gap: 8px; max-width: 100%; }
+& .mb-price { flex: 0 1 auto; min-width: 0; font-weight: 700; color: var(--uk-color-ink); }
 & .mb-desc { display: -webkit-box; margin: 0; overflow: hidden; font-size: var(--uk-text-sm); color: var(--uk-color-text-muted); -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 & .mb-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 & .mb-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
@@ -150,8 +151,10 @@ export default function MenuBoard(p: Props) {
         <div className="mb-body">
           <div className="mb-line">
             <a className="mb-name" href={x.url}><H level={itemLevel}>{x.name}</H></a>
-            <span className="mb-dots" aria-hidden="true" />
-            <span className="mb-price"><Price price={x.price} compare={x.compare_at} labels={saleWords} /></span>
+            <span className="mb-end">
+              <span className="mb-dots" aria-hidden="true" />
+              <span className="mb-price"><Price price={x.price} compare={x.compare_at} labels={saleWords} /></span>
+            </span>
           </div>
           <div className="mb-sub">
             <div className="mb-info">

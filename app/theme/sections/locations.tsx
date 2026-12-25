@@ -56,9 +56,9 @@ export const styles = `
 & .loc-hours { display: grid; gap: 4px; margin: 0; padding: var(--uk-space-3) 0; border-top: 1px dashed var(--uk-color-line-strong); border-bottom: 1px dashed var(--uk-color-line-strong); font-size: var(--uk-text-sm); }
 & .loc-hours div { display: flex; justify-content: space-between; gap: 12px; }
 & .loc-hours dt { color: var(--uk-color-text-muted); }
-& .loc-hours dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+& .loc-hours dd { margin: 0; font-weight: 700; text-align: end; font-variant-numeric: tabular-nums; }
 & .loc-hours .is-line { justify-content: flex-start; }
-& .loc-hours .is-line dd { font-weight: 400; text-align: left; color: var(--uk-color-text-muted); }
+& .loc-hours .is-line dd { font-weight: 400; text-align: start; color: var(--uk-color-text-muted); }
 & .loc-note { margin: 0; font-size: var(--uk-text-sm); color: var(--uk-color-text-muted); }
 & .loc-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 4px; }
 & .loc-links a { display: inline-flex; align-items: center; gap: 6px; font-size: var(--uk-text-sm); font-weight: 700; color: var(--uk-color-accent-text, var(--uk-color-accent)); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
@@ -66,7 +66,7 @@ export const styles = `
 & .loc-grid.is-wide { grid-template-columns: minmax(0, 1fr); }
 & .loc-grid.is-wide .loc { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: none; }
 & .loc-grid.is-wide .loc-photo, & .loc-grid.is-wide .loc-art { aspect-ratio: auto; height: 100%; min-height: 260px; }
-& .loc-grid .loc.loc--contact { grid-template-columns: auto minmax(0, 1fr); align-items: center; padding-left: var(--uk-space-5); }
+& .loc-grid .loc.loc--contact { grid-template-columns: auto minmax(0, 1fr); align-items: center; padding-inline-start: var(--uk-space-5); }
 & .loc--contact .loc-pin { background: var(--uk-color-accent-soft); color: var(--uk-color-accent); box-shadow: none; }
 @media (max-width: 900px) { & .loc-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); } }
 @media (max-width: 700px) {
@@ -148,7 +148,7 @@ export default function Locations(p: Props) {
                   </div>
                   {address.length ? (
                     <address className="loc-address">
-                      {address.map((l, j) => <span key={j} style={{ display: 'block' }}>{l}</span>)}
+                      {address.map((l, j) => <span key={j} style={{ display: 'block' }}><bdi>{l}</bdi></span>)}
                     </address>
                   ) : null}
                   {hours.length ? (
@@ -163,7 +163,7 @@ export default function Locations(p: Props) {
                   {s.note ? <p className="loc-note">{s.note}</p> : null}
                   {(link.tel && s.phone) || (link.map && p.directions !== 'hide' && t('visit.directions')) ? (
                     <div className="loc-links">
-                      {link.tel && s.phone ? <a href={link.tel}><Icon name="phone" size={16} />{s.phone}</a> : null}
+                      {link.tel && s.phone ? <a href={link.tel}><Icon name="phone" size={16} /><bdi>{s.phone}</bdi></a> : null}
                       {link.map && p.directions !== 'hide' && t('visit.directions') ? (
                         <a href={link.map} target="_blank" rel="noopener">
                           <Icon name="compass" size={16} />{t('visit.directions')}
@@ -184,7 +184,7 @@ export default function Locations(p: Props) {
                 {t('visit.questions') ? <h3 className="loc-name">{t('visit.questions')}</h3> : null}
                 {fallback.name ? <p className="loc-note">{fallback.name}</p> : null}
                 <div className="loc-links">
-                  {fallback.phone && fallback.tel ? <a href={fallback.tel}><Icon name="phone" size={16} />{fallback.phone}</a> : null}
+                  {fallback.phone && fallback.tel ? <a href={fallback.tel}><Icon name="phone" size={16} /><bdi>{fallback.phone}</bdi></a> : null}
                   {fallback.email && fallback.mail ? <a href={fallback.mail}><Icon name="mail" size={16} />{fallback.email}</a> : null}
                 </div>
               </div>

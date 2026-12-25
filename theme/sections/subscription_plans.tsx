@@ -75,7 +75,7 @@ export const styles = `
 & .sub-name a:hover { color: var(--uk-color-accent-text, var(--uk-color-accent)); }
 & .uk-card-rating { font-weight: 600; line-height: inherit; }
 & .sub-save { display: inline-flex; margin-top: 6px; padding: 5px 10px; border-radius: var(--uk-radius-pill); background: color-mix(in srgb, var(--uk-color-highlight) 14%, var(--uk-color-surface)); color: var(--uk-color-highlight); font-size: 12.5px; font-weight: 800; }
-& .sub-card .uk-plans { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); padding-left: 0; gap: 8px; }
+& .sub-card .uk-plans { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); padding-inline-start: 0; gap: 8px; }
 & .sub-card .uk-plans > .uk-check { align-items: flex-start; padding: 10px 12px; border-radius: var(--uk-radius-sm); box-shadow: inset 0 0 0 1px var(--uk-color-line-strong); background: var(--uk-color-bg); }
 & .sub-card .uk-plans > .uk-check:has(input:checked) { box-shadow: inset 0 0 0 2px var(--uk-color-accent); background: var(--uk-color-accent-soft); }
 & .sub-card .uk-plans > .uk-check > input { margin-top: 2px; }
