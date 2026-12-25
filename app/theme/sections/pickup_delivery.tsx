@@ -35,9 +35,10 @@ export const styles = `
 & .pd.is-oat { background: var(--uk-color-muted-bg); }
 & .pd.is-paper { background: var(--uk-color-surface); }
 & .pd-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: var(--uk-space-6); }
+& .pd-head > div { min-width: 0; overflow-wrap: anywhere; }
 & .pd-intro { max-width: 40em; margin: 0; color: var(--uk-color-text-muted); }
 & .pd-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--uk-space-5); margin: 0; padding: 0; list-style: none; }
-& .pd-card { display: grid; align-content: start; gap: var(--uk-space-3); padding: var(--uk-space-5); border-radius: var(--uk-radius-lg); background: var(--uk-color-surface); box-shadow: inset 0 0 0 1px var(--uk-color-line); }
+& .pd-card { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; overflow-wrap: anywhere; gap: var(--uk-space-3); padding: var(--uk-space-5); border-radius: var(--uk-radius-lg); background: var(--uk-color-surface); box-shadow: inset 0 0 0 1px var(--uk-color-line); }
 & .pd.is-paper .pd-card { background: var(--uk-color-bg); }
 & .pd-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--uk-radius-pill); background: var(--uk-color-accent-soft); color: var(--uk-color-accent); }
 & .pd-card:nth-child(2) .pd-icon { background: color-mix(in srgb, var(--uk-color-highlight) 13%, var(--uk-color-surface)); color: var(--uk-color-highlight); }
@@ -75,13 +76,13 @@ export default function PickupDelivery(p: Props) {
   ].filter((c): c is { key: string; icon: 'pin' | 'truck' | 'box'; title: string; text: string; note: string | undefined } => !!c);
   if (!cards.length) return null;
   const colours = sectionColours(p);
-  const tone = colours ? 'page' : p.tone === 'oat' || p.tone === 'paper' ? p.tone : 'page';
-  const head = p.eyebrow || p.heading || p.text || p.link_label;
+  const tone = colours?.background ? 'page' : p.tone === 'oat' || p.tone === 'paper' ? p.tone : 'page';
   const link = { href: safeUrl(p.link_href) };
+  const head = p.eyebrow || p.heading || p.text || (p.link_label && link.href);
   // the theme's setting, as the merchant wrote it; a value of the wrong kind, or none, is no line
   const cutoff = typeof p.site?.theme_settings?.order_cutoff === 'string' ? p.site.theme_settings.order_cutoff.trim() : '';
   return (
-    <section className={`pd is-${tone}`} style={{ ...sectionColours(p) }}>
+    <section className={`pd is-${tone}`} style={{ ...sectionColours(p), '--uk-color-highlight': p.background_colour ? 'var(--uk-color-ink)' : undefined }}>
       <Container>
         {head ? (
           <div className="pd-head">

@@ -57,7 +57,7 @@
         "tone": "green",
         "eyebrow": "Subscribe and save",
         "heading": "Never run out",
-        "text": "Choose what you love and how often it comes. Pause or cancel from your account.",
+        "text": "Choose what you love and how often it comes. Cancel from your account.",
         "steps": [
           {
             "icon": "box",
@@ -72,7 +72,7 @@
           {
             "icon": "check",
             "title": "Stay in control",
-            "text": "Pause or cancel from your account."
+            "text": "Cancel from your account."
           }
         ],
         "perks": [],

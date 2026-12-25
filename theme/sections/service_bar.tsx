@@ -62,6 +62,9 @@ function region(code: string, locale: string | undefined): string {
   }
 }
 
+// a dark color of the merchant's own can't be read on a dark band: with one the section stands on the page's color, as before
+const dim = (c?: string) => !!c && [1, 3, 5].reduce((n, i) => n + parseInt(c.slice(i, i + 2), 16) * (i === 1 ? 0.299 : i === 3 ? 0.587 : 0.114), 0) < 150;
+
 export default function ServiceBar({ t, site, items, shipping, tone, ...colours }: Props) {
   const own = (Array.isArray(items) ? items : []).filter((x) => x && x.text).map((x) => ({ icon: isIcon(x.icon) ? x.icon : 'check' as IconName, text: x.text as string, href: safeUrl(x.href) }));
   const store = site?.store && !site.store.missing ? site.store : null;
@@ -72,9 +75,9 @@ export default function ServiceBar({ t, site, items, shipping, tone, ...colours 
   const list = [...own, ...(ships ? [{ icon: 'truck' as IconName, text: ships, href: undefined }] : [])];
   if (!list.length) return null;
   const style = sectionColours(colours);
-  const look = style ? 'page' : tone === 'page' ? 'page' : tone === 'green' ? 'green' : 'oat';
+  const look = style?.background || dim(style?.color) || dim(style?.['--uk-color-accent']) ? 'page' : tone === 'page' ? 'page' : tone === 'green' ? 'green' : 'oat';
   return (
-    <div className={`bar is-${look}`} style={{ ...sectionColours(colours) }}>
+    <div className={`bar is-${look}`} style={{ ...sectionColours(colours), '--uk-color-accent-text': look === 'green' ? style?.['--uk-color-accent'] ?? style?.color : undefined }}>
       <Container>
         <ul className="bar-list" aria-label={t('visit.bar_label') || undefined}>
           {list.map((x, i) => (

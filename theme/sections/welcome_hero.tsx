@@ -41,11 +41,11 @@ export const styles = `
 & .hero.is-oat { background: var(--uk-color-muted-bg); }
 & .hero.is-paper { background: var(--uk-color-surface); }
 & .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--uk-space-8); align-items: center; }
-& .hero-title { margin: 0 0 var(--uk-space-4); font-family: var(--uk-font-heading); font-size: var(--uk-heading-display); font-weight: var(--uk-font-heading-weight, 600); line-height: 1.02; letter-spacing: -.02em; color: var(--uk-color-heading); text-wrap: balance; }
+& .hero-title { margin: 0 0 var(--uk-space-4); font-family: var(--uk-font-heading); font-size: var(--uk-heading-display); font-weight: var(--uk-font-heading-weight, 600); line-height: 1.02; letter-spacing: -.02em; color: var(--uk-color-heading); text-wrap: balance; overflow-wrap: break-word; }
 & .hero-text { max-width: 30em; margin: 0; font-size: var(--uk-text-lg); line-height: 1.55; color: var(--uk-color-text-muted); }
 & .hero-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--uk-space-6); }
 & .hero-points { display: flex; flex-wrap: wrap; gap: 10px; margin: var(--uk-space-6) 0 0; padding: 0; list-style: none; }
-& .hero-points li { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: var(--uk-radius-pill); background: color-mix(in srgb, var(--uk-color-surface) 78%, transparent); box-shadow: inset 0 0 0 1px var(--uk-color-line); font-size: var(--uk-text-sm); font-weight: 700; color: var(--uk-color-ink); }
+& .hero-points li { display: inline-flex; align-items: center; gap: 8px; min-width: 0; min-height: 36px; padding: 5px 14px; overflow-wrap: anywhere; border-radius: var(--uk-radius-pill); background: color-mix(in srgb, var(--uk-color-surface) 78%, transparent); box-shadow: inset 0 0 0 1px var(--uk-color-line); font-size: var(--uk-text-sm); font-weight: 700; color: var(--uk-color-ink); }
 & .hero-points .uk-icon { color: var(--uk-color-accent-text, var(--uk-color-accent)); }
 & .hero-visual { position: relative; }
 & .hero-photo { aspect-ratio: 4 / 5; border-radius: var(--uk-radius-lg); }
@@ -54,7 +54,10 @@ export const styles = `
 & .plate { position: relative; display: grid; place-items: center; width: 64%; aspect-ratio: 1; border-radius: 50%; background: var(--uk-color-bg); color: var(--uk-color-accent); box-shadow: 0 30px 60px color-mix(in srgb, var(--uk-color-ink) 28%, transparent); }
 & .plate::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--uk-color-line-strong); }
 & .plate svg { width: 46%; height: auto; }
-& .stamp { position: absolute; top: -18px; inset-inline-start: -18px; z-index: 1; display: grid; place-items: center; width: 132px; height: 132px; padding: 18px; border-radius: 50%; background: var(--uk-color-highlight); color: var(--uk-color-bg); font-family: var(--uk-font-heading); font-size: 17px; font-weight: 600; line-height: 1.15; text-align: center; transform: rotate(calc(-10deg * var(--uk-dir, 1))); box-shadow: 0 10px 24px color-mix(in srgb, var(--uk-color-ink) 22%, transparent); }
+& .stamp { position: absolute; top: -18px; inset-inline-start: -18px; z-index: 1; display: grid; place-items: center; width: 132px; height: 132px; padding: 18px; border-radius: 50%; background: var(--uk-color-highlight); color: var(--uk-color-bg); font-family: var(--uk-font-heading); font-size: 17px; font-weight: 600; line-height: 1.15; text-align: center; overflow-wrap: anywhere; transform: rotate(calc(-10deg * var(--uk-dir, 1))); box-shadow: 0 10px 24px color-mix(in srgb, var(--uk-color-ink) 22%, transparent); }
+& .stamp.is-long { padding: 16px; font-size: 13px; }
+& .stamp.is-longer { padding: 18px; font-size: 10.5px; }
+& .stamp > span { max-width: 100%; max-height: 100%; overflow: hidden; }
 & .stamp::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 1.5px dashed color-mix(in srgb, var(--uk-color-bg) 60%, transparent); }
 & .hero.is-overlay { display: grid; min-height: min(78vh, 760px); padding: 0; background: var(--uk-color-accent-strong); }
 & .hero.is-overlay > .uk-media, & .hero.is-overlay > .hero-art { grid-area: 1 / 1; aspect-ratio: auto; border-radius: 0; }
@@ -78,6 +81,8 @@ export const styles = `
   & .hero-photo, & .hero-art { aspect-ratio: 4 / 3; }
   & .hero.is-overlay { min-height: 560px; }
   & .stamp { width: 104px; height: 104px; padding: 14px; font-size: 14px; top: -14px; inset-inline: auto 10px; }
+  & .stamp.is-long { padding: 13px; font-size: 11.5px; }
+  & .stamp.is-longer { padding: 14px; font-size: 9px; }
 }
 @media (max-width: 560px) {
   & .hero-links .uk-button { flex: 1 1 100%; }
@@ -154,7 +159,7 @@ export default function WelcomeHero(p: Props) {
   if (!p.heading && !p.text && !p.image && !points.length) return null;
   if (overlay) {
     return (
-      <section className="hero is-overlay" style={{ ...sectionColours(p) }}>
+      <section className="hero is-overlay" style={{ ...sectionColours(p), '--uk-color-highlight': p.background_colour ? 'var(--uk-color-ink)' : undefined }}>
         {p.image ? <div className="uk-media"><Image image={p.image} sizes="100vw" priority /></div> : <Art id={pid} />}
         <div className="scrim" aria-hidden="true" />
         <div className="hero-over"><Container>{copy}</Container></div>
@@ -162,12 +167,12 @@ export default function WelcomeHero(p: Props) {
     );
   }
   return (
-    <section className={`hero is-${tone}`} style={{ ...sectionColours(p) }}>
+    <section className={`hero is-${tone}`} style={{ ...sectionColours(p), '--uk-color-highlight': p.background_colour ? 'var(--uk-color-ink)' : undefined }}>
       <Container>
         <div className="hero-grid">
           {copy}
           <div className="hero-visual">
-            {p.stamp ? <p className="stamp">{p.stamp}</p> : null}
+            {p.stamp ? <p className={p.stamp.length > 50 ? 'stamp is-longer' : p.stamp.length > 30 ? 'stamp is-long' : 'stamp'}><span>{p.stamp}</span></p> : null}
             {p.image ? <div className="uk-media hero-photo"><Image image={p.image} sizes="(max-width: 900px) 100vw, 560px" priority /></div> : <Art id={pid} />}
           </div>
         </div>

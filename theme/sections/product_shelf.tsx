@@ -39,6 +39,7 @@ export const schema = {
 
 export const styles = `
 & .shelf-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: var(--uk-space-6); }
+& .shelf-head > div { min-width: 0; overflow-wrap: anywhere; }
 & .shelf-intro { max-width: 40em; margin: 0; color: var(--uk-color-text-muted); }
 & .shelf-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: var(--uk-space-4); border-bottom: 1px solid var(--uk-color-line); }
 & .shelf-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--uk-space-7) var(--uk-space-5); margin: 0; padding: 0; list-style: none; }
@@ -49,7 +50,7 @@ export const styles = `
 & .card-alt { position: absolute; inset: 0; opacity: 0; }
 & .card-alt img { width: 100%; height: 100%; object-fit: cover; }
 & .card-badges { position: absolute; top: 10px; inset-inline-start: 10px; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; }
-& .card-badges .uk-badge--sale { color: var(--uk-color-bg); }
+& .card-badges .uk-badge--sale { background: var(--uk-color-sale-price, var(--uk-color-sale)); color: var(--uk-color-bg); }
 & .card-name { margin: 0; font-family: var(--uk-font-heading); font-size: 19px; font-weight: 600; line-height: 1.25; letter-spacing: -.005em; color: var(--uk-color-heading); }
 & .card-notes { margin: 0; font-size: var(--uk-text-sm); color: var(--uk-color-text-muted); }
 & .card-price { margin: 2px 0 0; font-size: var(--uk-text-md); color: var(--uk-color-ink); }
@@ -255,7 +256,7 @@ export default function ProductShelf(p: Props) {
 
 
   return (
-    <section id={main ? anchor : undefined} style={{ padding: `${head ? space : 'var(--uk-space-6)'} 0 ${space}`, background: tone, ...sectionColours(p) }}>
+    <section id={main ? anchor : undefined} style={{ padding: `${head ? space : 'var(--uk-space-6)'} 0 ${space}`, background: tone, ...sectionColours(p), '--uk-color-highlight': p.background_colour ? 'var(--uk-color-ink)' : undefined }}>
       <Container>
         {head ? (
           <div className="shelf-head">

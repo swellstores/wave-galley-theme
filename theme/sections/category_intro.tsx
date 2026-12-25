@@ -55,7 +55,7 @@ export default function CategoryIntro(p: Props) {
   const colours = sectionColours(p);
   const listPage = p.site?.page.kind === 'collection';
   return (
-    <section className={!colours && p.tone !== 'page' ? 'ci is-oat' : 'ci'} style={{ ...sectionColours(p) }}>
+    <section className={!colours?.background && p.tone !== 'page' ? 'ci is-oat' : 'ci'} style={{ ...sectionColours(p) }}>
       <Container>
         <div className="ci-grid">
           <div>

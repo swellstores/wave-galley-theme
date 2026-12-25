@@ -13,7 +13,7 @@ export const schema = {
   fields: [
     { id: 'eyebrow', type: 'text', label: 'Eyebrow', default: 'Subscribe and save' },
     { id: 'heading', type: 'text', label: 'Heading', default: 'Never run out' },
-    { id: 'text', type: 'textarea', label: 'Text', default: 'Choose what you love and how often it comes. Pause or cancel from your account.' },
+    { id: 'text', type: 'textarea', label: 'Text', default: 'Choose what you love and how often it comes. Cancel from your account.' },
     { id: 'product', type: 'product', label: 'Product', help: 'Sold by subscription.', default: 'first' },
     { id: 'products', type: 'product_list', label: 'Else the first of these sold by subscription', max: 24, default: { from: 'all', sort: 'featured', limit: 24 } },
     {
@@ -26,7 +26,7 @@ export const schema = {
       default: [
         { icon: 'box', title: 'Pick your favorite', text: 'Choose from everything we make by subscription.' },
         { icon: 'clock', title: 'Set how often', text: 'Every plan shows how often it arrives and what it costs.' },
-        { icon: 'check', title: 'Stay in control', text: 'Pause or cancel from your account.' },
+        { icon: 'check', title: 'Stay in control', text: 'Cancel from your account.' },
       ],
     },
     {
@@ -57,6 +57,7 @@ export const styles = `
 & .art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; color: var(--uk-color-bg); opacity: .1; }
 & .sub.is-oat .art, & .sub.is-page .art { color: var(--uk-color-accent); opacity: .08; }
 & .sub-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: var(--uk-space-8); align-items: center; }
+& .sub-grid.is-left { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
 & .sub-grid.is-left .sub-copy { order: 2; }
 & .sub-text { max-width: 34em; margin: 0; font-size: var(--uk-text-lg); line-height: 1.55; color: var(--uk-color-text-muted); }
 & .sub-steps { display: grid; gap: var(--uk-space-4); margin: var(--uk-space-6) 0 0; padding: 0; list-style: none; counter-reset: step; }
@@ -84,7 +85,7 @@ export const styles = `
   & .sub-card .uk-plans > .uk-check { transition: box-shadow .2s ease, background-color .2s ease; }
 }
 @media (max-width: 900px) {
-  & .sub-grid { grid-template-columns: minmax(0, 1fr); gap: var(--uk-space-6); }
+  & .sub-grid, & .sub-grid.is-left { grid-template-columns: minmax(0, 1fr); gap: var(--uk-space-6); }
   & .sub-grid.is-left .sub-copy { order: 0; }
 }
 @media (max-width: 560px) {
@@ -128,6 +129,9 @@ function Pattern({ id }: { id: string }) {
   );
 }
 
+// a dark color of the merchant's own can't be read on a dark band: with one the section stands on the page's color, as before
+const dim = (c?: string) => !!c && [1, 3, 5].reduce((n, i) => n + parseInt(c.slice(i, i + 2), 16) * (i === 1 ? 0.299 : i === 3 ? 0.587 : 0.114), 0) < 150;
+
 export default function SubscriptionPlans(p: Props) {
   const { t } = p;
   const pid = `pat${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
@@ -139,8 +143,11 @@ export default function SubscriptionPlans(p: Props) {
   const perks = (Array.isArray(p.perks) ? p.perks : []).map((x) => x?.text).filter((x): x is string => !!x);
   if (!item && !p.link_label) return null;
   const colours = sectionColours(p);
-  const tone = colours ? 'page' : p.tone === 'terracotta' || p.tone === 'oat' || p.tone === 'page' ? p.tone : 'green';
+  const tone = colours?.background || dim(colours?.color) || dim(colours?.['--uk-color-accent']) ? 'page' : p.tone === 'terracotta' || p.tone === 'oat' || p.tone === 'page' ? p.tone : 'green';
   const dark = tone === 'green' || tone === 'terracotta';
+  // on a dark band the text color is the words' own (the card beside them stays light) and the accent color the words' and
+  // the card's: the band keeps its color
+  const accent = dark ? sectionColours({ accent_colour: p.accent_colour }) : undefined;
   const anchor = (p.anchor ?? '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
   const best = item ? Math.max(0, ...plansOf(item).map((x) => (typeof x.savings === 'number' ? x.savings : 0))) : 0;
   const labels = {
@@ -152,11 +159,11 @@ export default function SubscriptionPlans(p: Props) {
     promise: t('product.promise'),
   };
   return (
-    <section id={anchor || undefined} className={`sub is-${tone}${dark ? ' is-dark' : ''}`} style={{ ...sectionColours(p) }}>
+    <section id={anchor || undefined} className={`sub is-${tone}${dark ? ' is-dark' : ''}`} style={{ ...sectionColours(dark ? {} : p), '--uk-color-highlight': p.background_colour ? 'var(--uk-color-ink)' : undefined }}>
       {p.pattern !== 'hide' ? <Pattern id={pid} /> : null}
       <Container>
-        <div className={p.layout === 'left' ? 'sub-grid is-left' : 'sub-grid'}>
-          <div className="sub-copy">
+        <div className={p.layout === 'left' ? 'sub-grid is-left' : 'sub-grid'} style={{ ...sectionColours({ accent_colour: dark ? p.accent_colour : undefined }) }}>
+          <div className="sub-copy" style={{ '--uk-color-bg': dark ? colours?.color : undefined, '--uk-color-accent-text': accent?.['--uk-color-accent'] }}>
             {p.eyebrow ? <Eyebrow>{p.eyebrow}</Eyebrow> : null}
             {p.heading ? <Heading>{p.heading}</Heading> : null}
             {p.text ? <p className="sub-text">{p.text}</p> : null}

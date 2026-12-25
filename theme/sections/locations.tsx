@@ -117,7 +117,7 @@ export default function Locations(p: Props) {
   const cols = Math.min(Math.max(Number(p.columns) || 3, 1), 3, Math.max(shops.length, 1));
   const head = p.eyebrow || p.heading || p.text;
   return (
-    <section id={anchor || undefined} style={{ padding: 'var(--uk-section-md) 0', background: tone, ...sectionColours(p) }}>
+    <section id={anchor || undefined} style={{ padding: 'var(--uk-section-md) 0', background: tone, ...sectionColours(p), '--uk-color-highlight': p.background_colour ? 'var(--uk-color-ink)' : undefined }}>
       <Container>
         {head ? (
           <div className="loc-head">

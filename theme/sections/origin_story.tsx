@@ -52,7 +52,7 @@ export const styles = `
 & .os-quote p { margin: 0; font-family: var(--uk-font-heading); font-size: var(--uk-heading-sm); font-weight: 500; line-height: 1.35; color: var(--uk-color-heading); }
 & .os-quote footer { margin-top: var(--uk-space-2); font-size: var(--uk-text-sm); font-weight: 700; color: var(--uk-color-text-muted); }
 & .os-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 0 var(--uk-space-5); margin: var(--uk-space-6) 0 0; }
-& .os-facts div { padding: var(--uk-space-3) 0; border-top: 1px solid var(--uk-color-line-strong); }
+& .os-facts div { min-width: 0; overflow-wrap: anywhere; padding: var(--uk-space-3) 0; border-top: 1px solid var(--uk-color-line-strong); }
 & .os-facts dt { font-size: var(--uk-text-xs); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--uk-color-text-muted); }
 & .os-facts dd { margin: 4px 0 0; font-family: var(--uk-font-heading); font-size: 19px; font-weight: 600; color: var(--uk-color-heading); }
 & .os-link { display: inline-block; margin-top: var(--uk-space-6); }
@@ -68,15 +68,20 @@ type Props = {
   link_label?: string; link_href?: string; layout?: string; tone?: string; background_colour?: string; text_colour?: string; accent_colour?: string;
 };
 
+// a dark color of the merchant's own can't be read on a dark band: with one the section stands on the page's color, as before
+const dim = (c?: string) => !!c && [1, 3, 5].reduce((n, i) => n + parseInt(c.slice(i, i + 2), 16) * (i === 1 ? 0.299 : i === 3 ? 0.587 : 0.114), 0) < 150;
+
 export default function OriginStory(p: Props) {
   const pid = `os${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   if (!p.heading && !p.text) return null;
   const facts = (Array.isArray(p.facts) ? p.facts : []).filter((f) => f && f.label && f.value);
   const link = { href: safeUrl(p.link_href) };
   const colours = sectionColours(p);
-  const tone = colours ? 'page' : p.tone === 'oat' || p.tone === 'paper' || p.tone === 'terracotta' ? p.tone : 'page';
+  const tone = colours?.background || dim(colours?.color) || dim(colours?.['--uk-color-accent']) ? 'page' : p.tone === 'oat' || p.tone === 'paper' || p.tone === 'terracotta' ? p.tone : 'page';
+  // on terracotta the merchant's text and accent colors are the words' own: the band keeps its color
+  const words = tone === 'terracotta' ? colours : undefined;
   return (
-    <section className={`os is-${tone}`} style={{ ...sectionColours(p) }}>
+    <section className={`os is-${tone}`} style={{ ...sectionColours(words ? {} : p) }}>
       <Container>
         <div className={p.layout === 'right' ? 'os-grid is-right' : 'os-grid'}>
           <div className="os-visual">
@@ -101,7 +106,7 @@ export default function OriginStory(p: Props) {
               </div>
             )}
           </div>
-          <div className="os-copy">
+          <div className="os-copy" style={{ '--uk-color-bg': words?.color, '--uk-color-accent-text': words?.['--uk-color-accent'] }}>
             {p.eyebrow ? <Eyebrow>{p.eyebrow}</Eyebrow> : null}
             {p.heading ? <Heading>{p.heading}</Heading> : null}
             {p.text ? <p className="os-text">{p.text}</p> : null}

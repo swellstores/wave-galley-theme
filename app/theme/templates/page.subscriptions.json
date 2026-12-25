@@ -23,7 +23,7 @@
         "tone": "green",
         "eyebrow": "Subscribe and save",
         "heading": "Your favorites, on repeat",
-        "text": "Choose what you love and how often it comes. Pause or cancel from your account.",
+        "text": "Choose what you love and how often it comes. Cancel from your account.",
         "steps": [
           {
             "icon": "box",
@@ -38,7 +38,7 @@
           {
             "icon": "check",
             "title": "Stay in control",
-            "text": "Pause or cancel from your account."
+            "text": "Cancel from your account."
           }
         ],
         "perks": [],
@@ -77,8 +77,8 @@
         "heading": "Subscription questions",
         "items": [
           {
-            "question": "How do I pause or cancel?",
-            "answer": "Sign in, open Subscriptions in your account and choose the subscription: you can pause, resume or cancel it there."
+            "question": "How do I cancel?",
+            "answer": "Sign in, open Subscriptions in your account and choose the subscription: you can cancel it there."
           },
           {
             "question": "When am I charged?",

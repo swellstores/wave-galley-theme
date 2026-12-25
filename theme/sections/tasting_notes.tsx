@@ -96,7 +96,7 @@ export default function TastingNotes(p: Props) {
   const tone = p.tone === 'page' ? undefined : p.tone === 'paper' ? 'var(--uk-color-surface)' : 'var(--uk-color-muted-bg)';
   const left = notes.length || scales.length;
   return (
-    <section style={{ padding: 'var(--uk-section-sm) 0', background: tone, ...sectionColours(p) }}>
+    <section style={{ padding: 'var(--uk-section-sm) 0', background: tone, ...sectionColours(p), '--uk-color-highlight': p.background_colour ? 'var(--uk-color-ink)' : undefined }}>
       <Container>
         {p.heading ? <Heading level={2} size="lg">{p.heading}</Heading> : null}
         <div className="tn-grid" style={{ gridTemplateColumns: left && facts.length ? undefined : 'minmax(0, 1fr)' }}>

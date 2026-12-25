@@ -69,6 +69,10 @@ export const schema = {
 } as const;
 
 export const styles = `
+& .no-item{padding:var(--uk-section-sm) 0}
+& .no-item:not(:has([data-block]>*)){display:none}
+& .no-item [data-block]:empty{display:none}
+& .no-item .uk-container>div{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--uk-space-4);max-width:640px}
 & .po { padding: var(--uk-space-6) 0 var(--uk-section-sm); }
 & .po-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
 & .po-gallery { position: sticky; top: calc(var(--uk-header-sticky, 0px) + 24px); display: grid; gap: 12px; }
@@ -126,7 +130,8 @@ type Props = {
 export default function ProductOverview(p: Props) {
   const { t } = p;
   const item = p.product && typeof p.product === 'object' ? p.product : null;
-  if (!item) return <>{p.blocks}</>; // no product: the merchant's text blocks alone
+  // no product (none chosen, or a deleted one): the blocks that need none, within the page's width
+  if (!item) return p.blocks ? <section className="no-item"><Container><div>{p.blocks}</div></Container></section> : null;
   const own = p.site?.page.kind === 'product' && item.url === p.site.page.path;
   const main = item.selected?.image ?? item.image;
   const photos = Array.isArray(item.images) ? item.images : [];

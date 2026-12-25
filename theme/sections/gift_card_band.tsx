@@ -60,7 +60,7 @@ export default function GiftCardBand(p: Props) {
   if (!item) return null;
   const amounts = (item.options ?? []).find((o) => o && o.input === 'choice' && Array.isArray(o.values) && o.values.length)?.values.slice(0, 6) ?? [];
   const colours = sectionColours(p);
-  const tone = colours ? 'page' : p.tone === 'oat' || p.tone === 'paper' ? p.tone : 'page';
+  const tone = colours?.background ? 'page' : p.tone === 'oat' || p.tone === 'paper' ? p.tone : 'page';
   const store = p.site?.store && !p.site.store.missing ? p.site.store.name : '';
   return (
     <section className={`gc is-${tone}`} style={{ ...sectionColours(p) }}>

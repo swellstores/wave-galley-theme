@@ -25,6 +25,7 @@ export const schema = {
 
 export const styles = `
 & .rf-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: var(--uk-space-6); }
+& .rf-head > div { min-width: 0; overflow-wrap: anywhere; }
 & .rf-main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--uk-space-7); align-items: start; }
 & .rf-photo { display: block; aspect-ratio: 4 / 3; border-radius: var(--uk-radius-lg); }
 & .rf-art { aspect-ratio: 4 / 3; border-radius: var(--uk-radius-lg); }

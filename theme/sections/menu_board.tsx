@@ -18,7 +18,7 @@ export const schema = {
     { id: 'text', type: 'textarea', label: 'Text under the heading' },
     { id: 'group1_heading', type: 'text', label: 'Group 1: name', default: 'Popular' },
     { id: 'group1_products', type: 'product_list', label: 'Group 1: products', max: 24, default: { from: 'all', sort: 'best_selling', limit: 4 } },
-    { id: 'group2_heading', type: 'text', label: 'Group 2: name', default: 'New' },
+    { id: 'group2_heading', type: 'text', label: 'Group 2: name', default: 'New', help: 'The group shows once it has a name.' },
     { id: 'group2_products', type: 'product_list', label: 'Group 2: products', max: 24, default: { from: 'all', sort: 'newest', limit: 4 } },
     { id: 'group3_heading', type: 'text', label: 'Group 3: name', help: 'The group shows once it has a name.' },
     { id: 'group3_products', type: 'product_list', label: 'Group 3: products', max: 24 },
@@ -38,13 +38,15 @@ export const schema = {
 
 export const styles = `
 & .mb-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: var(--uk-space-6); }
+& .mb-head > div { min-width: 0; overflow-wrap: anywhere; }
 & .mb-intro { max-width: 40em; margin: 0; color: var(--uk-color-text-muted); }
 & .mb { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(min(300px, 100%), (100% - (var(--cols, 2) - 1) * var(--uk-space-8)) / var(--cols, 2)), 1fr)); gap: var(--uk-space-7) var(--uk-space-8); align-items: start; }
 & .mb-group-head { display: flex; align-items: center; gap: 14px; margin: 0 0 var(--uk-space-2); }
-& .mb-group-head h3, & .mb-group-head h2 { margin: 0; font-family: var(--uk-font-heading); font-size: var(--uk-heading-md); font-weight: 600; line-height: 1.15; color: var(--uk-color-heading); }
+& .mb-group-head h3, & .mb-group-head h2 { min-width: 0; margin: 0; overflow-wrap: anywhere; font-family: var(--uk-font-heading); font-size: var(--uk-heading-md); font-weight: 600; line-height: 1.15; color: var(--uk-color-heading); }
 & .mb-group-head::after { content: ""; flex: 1; height: 1.5px; background: var(--uk-color-line-strong); }
 & .mb-list { margin: 0; padding: 0; list-style: none; }
 & .mb-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; padding: var(--uk-space-4) 0; border-bottom: 1px dashed var(--uk-color-line-strong); }
+& .mb-item.no-thumb { grid-template-columns: minmax(0, 1fr); }
 & .mb-item:last-child { border-bottom: 0; }
 & .mb-thumb { width: 64px; height: 64px; border-radius: var(--uk-radius-pill); }
 & .mb-body { display: grid; gap: 4px; min-width: 0; }
@@ -142,12 +144,12 @@ export default function MenuBoard(p: Props) {
     const hint = save === null ? '' : save > 0 ? t('menu.subscribe_save', { percent: save }) : t('menu.subscribe');
     const pickup = !!norm(pickupTag) && (Array.isArray(x.tags) ? x.tags : []).some((y) => norm(y) === norm(pickupTag)) && t('menu.pickup_only');
     return (
-      <li key={x.id} className={out ? 'mb-item is-out' : 'mb-item'}>
+      <li key={x.id} className={`mb-item${out ? ' is-out' : ''}${p.images === 'hide' ? ' no-thumb' : ''}`}>
         {p.images !== 'hide' ? (
           <a className="uk-media mb-thumb" href={x.url} tabIndex={-1} aria-hidden="true">
             {x.image ? <Image image={x.image} alt="" width={128} height={128} sizes="64px" /> : <Icon name="bag" size={24} />}
           </a>
-        ) : <span />}
+        ) : null}
         <div className="mb-body">
           <div className="mb-line">
             <a className="mb-name" href={x.url}><H level={itemLevel}>{x.name}</H></a>
@@ -178,7 +180,7 @@ export default function MenuBoard(p: Props) {
   };
 
   return (
-    <section style={{ padding: 'var(--uk-section-sm) 0', background: tone, ...sectionColours(p) }}>
+    <section style={{ padding: 'var(--uk-section-sm) 0', background: tone, ...sectionColours(p), '--uk-color-highlight': p.background_colour ? 'var(--uk-color-ink)' : undefined }}>
       <Container>
         {head ? (
           <div className="mb-head">
